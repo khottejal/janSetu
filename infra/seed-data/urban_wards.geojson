@@ -1,0 +1,56 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "hierarchyType": "URBAN",
+        "stateCode": "MH",
+        "districtCode": "MUM",
+        "districtName": "Mumbai Suburban",
+        "officeCode": "KW",
+        "wardName": "Ward K-West Municipal Office",
+        "mlaConstituency": "Andheri West (MLA)",
+        "mpConstituency": "Mumbai North West (MP)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[72.815, 19.105], [72.860, 19.105], [72.860, 19.150], [72.815, 19.150], [72.815, 19.105]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hierarchyType": "URBAN",
+        "stateCode": "MH",
+        "districtCode": "MUM",
+        "districtName": "Mumbai Suburban",
+        "officeCode": "L",
+        "wardName": "Ward L Municipal Office",
+        "mlaConstituency": "Kurla (MLA)",
+        "mpConstituency": "Mumbai North Central (MP)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[72.865, 19.058], [72.905, 19.058], [72.905, 19.095], [72.865, 19.095], [72.865, 19.058]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hierarchyType": "URBAN",
+        "stateCode": "MH",
+        "districtCode": "MUM",
+        "districtName": "Mumbai City",
+        "officeCode": "FS",
+        "wardName": "Ward F-South Municipal Office",
+        "mlaConstituency": "Shivadi (MLA)",
+        "mpConstituency": "Mumbai South (MP)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[72.835, 18.990], [72.862, 18.990], [72.862, 19.020], [72.835, 19.020], [72.835, 18.990]]]
+      }
+    }
+  ]
+}

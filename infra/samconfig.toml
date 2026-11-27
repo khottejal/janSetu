@@ -1,0 +1,14 @@
+version = 0.1
+
+[default.deploy.parameters]
+stack_name = "jansetu-base-dev"
+resolve_s3 = true
+s3_prefix = "jansetu-base-dev"
+region = "ap-south-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM CAPABILITY_NAMED_IAM"
+parameter_overrides = "StageName=\"dev\" AlertEmail=\"khottejal9@gmail.com\""
+image_repositories = []
+
+[default.global.parameters]
+region = "ap-south-1"

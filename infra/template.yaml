@@ -1,0 +1,354 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: JanSetu Step Zero Shared Free-Tier Serverless Base Infrastructure
+
+Parameters:
+  StageName:
+    Type: String
+    Default: dev
+  AlertEmail:
+    Type: String
+    Description: Email address to receive Zero-Cost CloudWatch SRE & DLQ alerts
+
+Globals:
+  Function:
+    Runtime: nodejs20.x
+    Timeout: 10
+    MemorySize: 256
+    Tracing: Active
+    Environment:
+      Variables:
+        DYNAMO_TABLE_NAME: !Ref JanSetuMasterTable
+        EVENT_BUS_NAME: !Ref JanSetuEventBus
+        RAW_BUCKET: !Ref MediaRawBucket
+        PROCESSED_BUCKET: !Ref MediaProcessedBucket
+
+Resources:
+  # =====================================================================
+  # 1. SINGLE-TABLE DYNAMODB (15 ACCESS PATTERNS + TTL CACHE)
+  # =====================================================================
+  JanSetuMasterTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "JanSetuMasterTable-${StageName}"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: PK
+          AttributeType: S
+        - AttributeName: SK
+          AttributeType: S
+        - AttributeName: GSI1_PK
+          AttributeType: S
+        - AttributeName: GSI1_SK
+          AttributeType: S
+        - AttributeName: GSI2_PK
+          AttributeType: S
+        - AttributeName: GSI2_SK
+          AttributeType: S
+        - AttributeName: GSI3_PK
+          AttributeType: S
+        - AttributeName: GSI3_SK
+          AttributeType: S
+      KeySchema:
+        - AttributeName: PK
+          KeyType: HASH
+        - AttributeName: SK
+          KeyType: RANGE
+      GlobalSecondaryIndexes:
+        # GSI-1: Dept Head (DEPT#<dept>#<dist>), Office Head (OFFICE#<officeId>), Fraud Queue (ADMIN#FRAUD_QUEUE)
+        - IndexName: GSI-1
+          KeySchema:
+            - AttributeName: GSI1_PK
+              KeyType: HASH
+            - AttributeName: GSI1_SK
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+        # GSI-2: Geohash Spatial Queries (GEO#<geohash5>)
+        - IndexName: GSI-2
+          KeySchema:
+            - AttributeName: GSI2_PK
+              KeyType: HASH
+            - AttributeName: GSI2_SK
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+        # GSI-3: Sparse SLA Scanner (SLA#PENDING + epoch deadline)
+        - IndexName: GSI-3
+          KeySchema:
+            - AttributeName: GSI3_PK
+              KeyType: HASH
+            - AttributeName: GSI3_SK
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+
+  # =====================================================================
+  # 2. AMAZON S3 BUCKETS (DIRECT PRESIGNED UPLOAD + CORS + 7-DAY CLEANUP)
+  # =====================================================================
+  MediaRawBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "jansetu-media-raw-${AWS::AccountId}-${StageName}"
+      CorsConfiguration:
+        CorsRules:
+          - AllowedHeaders: ['*']
+            AllowedMethods: [GET, PUT, HEAD]
+            AllowedOrigins: ['*']
+            ExposedHeaders: [ETag]
+            MaxAge: 3600
+      LifecycleConfiguration:
+        Rules:
+          - Id: ExpireRawMedia7Days
+            Status: Enabled
+            ExpirationInDays: 7
+
+  MediaProcessedBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "jansetu-media-processed-${AWS::AccountId}-${StageName}"
+      CorsConfiguration:
+        CorsRules:
+          - AllowedHeaders: ['*']
+            AllowedMethods: [GET, HEAD]
+            AllowedOrigins: ['*']
+            MaxAge: 3600
+
+  # =====================================================================
+  # 3. AMAZON COGNITO (CITIZEN POOL + OFFICER/ADMIN POOL)
+  # =====================================================================
+  CitizenUserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub "jansetu-citizens-${StageName}"
+      UsernameAttributes: [phone_number]
+      AutoVerifiedAttributes: [email]
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireLowercase: false
+          RequireNumbers: false
+          RequireSymbols: false
+          RequireUppercase: false
+
+  CitizenUserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: jansetu-citizen-pwa
+      UserPoolId: !Ref CitizenUserPool
+      GenerateSecret: false
+      ExplicitAuthFlows:
+        - ALLOW_CUSTOM_AUTH
+        - ALLOW_USER_PASSWORD_AUTH
+        - ALLOW_ADMIN_USER_PASSWORD_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+
+  OfficerUserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub "jansetu-officers-${StageName}"
+      UsernameAttributes: [email]
+      AutoVerifiedAttributes: [email]
+      Schema:
+        - Name: email
+          Required: true
+          Mutable: true
+        - Name: role
+          AttributeDataType: String
+          Mutable: true
+        - Name: deptCode
+          AttributeDataType: String
+          Mutable: true
+        - Name: officeId
+          AttributeDataType: String
+          Mutable: true
+        - Name: districtCode
+          AttributeDataType: String
+          Mutable: true
+
+  OfficerUserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: jansetu-officer-portal
+      UserPoolId: !Ref OfficerUserPool
+      GenerateSecret: false
+      ExplicitAuthFlows:
+        - ALLOW_USER_PASSWORD_AUTH
+        - ALLOW_ADMIN_USER_PASSWORD_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+
+  # =====================================================================
+  # 4. EVENTBRIDGE BUS + SCHEDULER ROLE + SQS + DEAD LETTER QUEUE (DLQ)
+  # =====================================================================
+  JanSetuEventBus:
+    Type: AWS::Events::EventBus
+    Properties:
+      Name: !Sub "jansetu-bus-${StageName}"
+
+  NotificationDLQ:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub "jansetu-notification-dlq-${StageName}"
+      MessageRetentionPeriod: 604800
+
+  NotificationQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub "jansetu-notification-queue-${StageName}"
+      VisibilityTimeout: 60
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt NotificationDLQ.Arn
+        maxReceiveCount: 3
+
+  NotificationQueuePolicy:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      Queues:
+        - !Ref NotificationQueue
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: events.amazonaws.com
+            Action: sqs:SendMessage
+            Resource: !GetAtt NotificationQueue.Arn
+
+  JanSetuDomainEventsToSqsRule:
+    Type: AWS::Events::Rule
+    Properties:
+      EventBusName: !Ref JanSetuEventBus
+      EventPattern:
+        source:
+          - prefix: "jansetu."
+      Targets:
+        - Id: NotificationQueueTarget
+          Arn: !GetAtt NotificationQueue.Arn
+
+  EventBridgeSchedulerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "jansetu-scheduler-role-${StageName}"
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: scheduler.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: InvokeVotingAndSlaLambdas
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - lambda:InvokeFunction
+                Resource: !Sub "arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:jansetu-*"
+
+  # =====================================================================
+  # 5. SHARED HTTP API GATEWAY + LIVE HEALTH SMOKE LAMBDA + 7-DAY LOGS
+  # =====================================================================
+  JanSetuHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: $default
+      CorsConfiguration:
+        AllowOrigins: ['*']
+        AllowMethods: [GET, POST, PUT, DELETE, OPTIONS]
+        AllowHeaders: [Content-Type, Authorization, X-Correlation-ID]
+        MaxAge: 600
+
+  HealthCheckLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/jansetu-health-${StageName}"
+      RetentionInDays: 7
+
+  HealthCheckFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: HealthCheckLogGroup
+    Properties:
+      FunctionName: !Sub "jansetu-health-${StageName}"
+      Handler: index.handler
+      InlineCode: |
+        exports.handler = async (event) => {
+          const cid = (event.headers && (event.headers["x-correlation-id"] || event.headers["X-Correlation-ID"])) || `corr-${Date.now()}`;
+          return {
+            statusCode: 200,
+            headers: { "Content-Type": "application/json", "X-Correlation-ID": cid },
+            body: JSON.stringify({
+              success: true,
+              statusCode: 200,
+              message: "JanSetu Step Zero infrastructure is live.",
+              data: { table: process.env.DYNAMO_TABLE_NAME, bus: process.env.EVENT_BUS_NAME },
+              error: null,
+              metadata: { timestamp: new Date().toISOString(), correlationId: cid, path: "/v1/public/health", version: "v1" }
+            })
+          };
+        };
+      Events:
+        HealthGet:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref JanSetuHttpApi
+            Path: /v1/public/health
+            Method: GET
+
+  # =====================================================================
+  # 6. ZERO-COST SRE OBSERVABILITY ALARMS (SNS + CLOUDWATCH)
+  # =====================================================================
+  SreAlertTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: !Sub "jansetu-sre-alerts-${StageName}"
+      Subscription:
+        - Protocol: email
+          Endpoint: !Ref AlertEmail
+
+  NotificationDlqAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub "JanSetu-DLQ-NotEmpty-${StageName}"
+      AlarmDescription: Alerts team immediately if any async notification/escalation message enters DLQ.
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions:
+        - Name: QueueName
+          Value: !GetAtt NotificationDLQ.QueueName
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      AlarmActions:
+        - !Ref SreAlertTopic
+
+Outputs:
+  ApiUrl:
+    Value: !Sub "https://${JanSetuHttpApi}.execute-api.${AWS::Region}.amazonaws.com"
+  DynamoTableName:
+    Value: !Ref JanSetuMasterTable
+  RawBucketName:
+    Value: !Ref MediaRawBucket
+  ProcessedBucketName:
+    Value: !Ref MediaProcessedBucket
+  CitizenPoolId:
+    Value: !Ref CitizenUserPool
+  CitizenClientId:
+    Value: !Ref CitizenUserPoolClient
+  OfficerPoolId:
+    Value: !Ref OfficerUserPool
+  OfficerClientId:
+    Value: !Ref OfficerUserPoolClient
+  EventBusName:
+    Value: !Ref JanSetuEventBus
+  NotificationQueueUrl:
+    Value: !Ref NotificationQueue
+  SchedulerRoleArn:
+    Value: !GetAtt EventBridgeSchedulerRole.Arn
+  SreTopicArn:
+    Value: !Ref SreAlertTopic

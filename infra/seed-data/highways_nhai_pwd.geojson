@@ -1,0 +1,18 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "ownerType": "NHAI",
+        "officeCode": "NH48",
+        "roadName": "Western Express Highway (NH-48)",
+        "dlpActive": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[72.8535, 19.1000], [72.8548, 19.1200], [72.8562, 19.1450]]
+      }
+    }
+  ]
+}
