@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
+    overscroll-behavior-y: contain;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Manrope", "Noto Sans Devanagari", "Inter", sans-serif;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keep Leaflet controls & markers below floating PWA chrome (z-20..z-50) */
+.leaflet-container {
+  font-family: "Inter", "Noto Sans Devanagari", sans-serif;
+  z-index: 1;
+}
+.leaflet-pane {
+  z-index: 1;
+}
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 10;
+}
+
+/* Reopened flashing red double-ring animation */
+@keyframes reopenedRing {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.pin-reopened-ring {
+  animation: reopenedRing 1.7s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+/* Custom Leaflet MarkerCluster override for daylight high contrast */
+.jansetu-cluster-icon {
+  background: transparent;
+  border: none;
+}
+.jansetu-pin-icon {
+  background: transparent;
+  border: none;
+}

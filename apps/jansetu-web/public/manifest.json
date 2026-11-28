@@ -1,0 +1,14 @@
+{
+  "short_name": "JanSetu",
+  "name": "JanSetu Civic Intelligence",
+  "description": "Location-first civic intelligence & democratic accountability platform",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8F9FF",
+  "theme_color": "#001B2E",
+  "icons": [
+    { "src": "/icons/icon-192.svg", "type": "image/svg+xml", "sizes": "192x192", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.svg", "type": "image/svg+xml", "sizes": "512x512", "purpose": "any maskable" }
+  ]
+}
