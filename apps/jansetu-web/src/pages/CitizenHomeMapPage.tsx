@@ -1,0 +1,526 @@
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { CATEGORY_LIST } from "../constants/categories";
+import { extractApiError } from "../config/apiClient";
+import { haversineMeters } from "../hooks/useGeolocation";
+import { useTranslator } from "../i18n/translations";
+import { supportCivicIssue } from "../services/issueApi";
+import { fetchActiveMapPins } from "../services/publicApi";
+import type {
+  AuthUser,
+  DepartmentCode,
+  GeoJsonPinFeature,
+  Locale,
+} from "../types/api";
+import { StitchHeader } from "../components/common/BrandHeader";
+import { StatusBadge } from "../components/common/StatusBadge";
+import { CivicMap } from "../components/map/CivicMap";
+
+interface CitizenHomeMapPageProps {
+  locale: Locale;
+  onLocaleChange: (loc: Locale) => void;
+  user: AuthUser | null;
+  userLat: number;
+  userLng: number;
+  gpsAccuracy: number;
+  isWeakSignal: boolean;
+  onRecenterGps: () => void;
+  onSimulateRegion: (lat: number, lng: number, acc?: number) => void;
+  onOpenAuth: (reason?: string, tab?: "CITIZEN" | "OFFICER") => void;
+  onOpenNewReport: () => void;
+  onApiError: (msg: string, code?: string, corrId?: string) => void;
+  refreshSignal: number;
+  onPinsCountUpdate: (verifyCount: number) => void;
+}
+
+export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
+  locale,
+  onLocaleChange,
+  user,
+  userLat,
+  userLng,
+  gpsAccuracy,
+  isWeakSignal,
+  onRecenterGps,
+  onSimulateRegion,
+  onOpenAuth,
+  onOpenNewReport,
+  onApiError,
+  refreshSignal,
+  onPinsCountUpdate,
+}) => {
+  const t = useTranslator(locale);
+  const navigate = useNavigate();
+
+  const [pins, setPins] = useState<GeoJsonPinFeature[]>([]);
+  const [categoryFilter, setCategoryFilter] = useState<"ALL" | DepartmentCode>(
+    "ALL"
+  );
+  const [statusFilter, setStatusFilter] = useState<
+    "ALL" | "OPEN" | "IN_PROGRESS" | "VERIFY_VOTE"
+  >("ALL");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [viewMode, setViewMode] = useState<"MAP" | "LIST">("MAP");
+  const [mapStyle, setMapStyle] = useState<"STREET" | "SATELLITE">("STREET");
+  const [showHeatmap, setShowHeatmap] = useState(false);
+
+  const [previewPin, setPreviewPin] = useState<GeoJsonPinFeature | null>(null);
+  const [focusCoords, setFocusCoords] = useState<[number, number] | null>(null);
+
+  const loadPins = useCallback(async () => {
+    try {
+      const col = await fetchActiveMapPins({
+        minLat: 17.5,
+        maxLat: 19.6,
+        minLng: 72.5,
+        maxLng: 74.8,
+        zoom: 14,
+        category: categoryFilter,
+      });
+      const activeOnly = col.features.filter(
+        (f) =>
+          f.properties.status !== "CLOSED" &&
+          f.properties.status !== "DISCARDED"
+      );
+      setPins(activeOnly);
+      onPinsCountUpdate(
+        activeOnly.filter((f) => f.properties.status === "PENDING_CITIZEN_VOTE")
+          .length
+      );
+      setPreviewPin((prev) =>
+        prev
+          ? activeOnly.find(
+              (f) =>
+                f.properties.semanticIssueId ===
+                prev.properties.semanticIssueId
+            ) ?? activeOnly[0] ?? null
+          : activeOnly[0] ?? null
+      );
+    } catch (err) {
+      const parsed = extractApiError(err);
+      onApiError(parsed.message, parsed.code, parsed.correlationId);
+    }
+  }, [categoryFilter, onApiError, onPinsCountUpdate]);
+
+  useEffect(() => {
+    loadPins();
+  }, [loadPins, refreshSignal]);
+
+  const filteredPins = useMemo(() => {
+    return pins.filter((pin) => {
+      const st = pin.properties.status;
+      if (statusFilter === "OPEN" && st !== "REPORTED" && st !== "REOPENED") {
+        return false;
+      }
+      if (
+        statusFilter === "IN_PROGRESS" &&
+        st !== "WORK_ASSIGNED" &&
+        st !== "WORK_IN_PROGRESS" &&
+        st !== "REDIRECTED"
+      ) {
+        return false;
+      }
+      if (statusFilter === "VERIFY_VOTE" && st !== "PENDING_CITIZEN_VOTE") {
+        return false;
+      }
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase();
+        const hay = `${pin.properties.semanticIssueId} ${pin.properties.subcategory} ${pin.properties.reportedAddress} ${pin.properties.responsibleOffice}`.toLowerCase();
+        return hay.includes(q);
+      }
+      return true;
+    });
+  }, [pins, statusFilter, searchQuery]);
+
+  const isRuralActive = userLat < 18.6 && userLng > 73.7;
+  const jurisdictionSubtitle = isRuralActive
+    ? "🌾 Barad GP, Satara ZP (Rural)"
+    : "📍 Ward K-West, BMC (Urban)";
+
+  const handleQuickSupport = async (semanticId: string) => {
+    if (!user) {
+      onOpenAuth("Verify your +91 mobile number to +1 Support this issue.");
+      return;
+    }
+    try {
+      await supportCivicIssue(semanticId);
+      await loadPins();
+    } catch (err) {
+      const parsed = extractApiError(err);
+      onApiError(parsed.message, parsed.code, parsed.correlationId);
+    }
+  };
+
+  const handleSelectPin = useCallback((pin: GeoJsonPinFeature) => {
+    setPreviewPin(pin);
+    const [lng, lat] = pin.geometry.coordinates;
+    setFocusCoords([lat, lng]);
+  }, []);
+
+  const previewDist = previewPin
+    ? Math.round(
+        haversineMeters(
+          userLat,
+          userLng,
+          previewPin.geometry.coordinates[1],
+          previewPin.geometry.coordinates[0]
+        )
+      )
+    : 0;
+
+  return (
+    <div className="bg-surface text-on-surface flex flex-col min-h-screen">
+      {/* Exact Stitch Translucent Header */}
+      <StitchHeader
+        variant="tab"
+        title={t("appName")}
+        subtitle={jurisdictionSubtitle}
+        locale={locale}
+        onLocaleChange={onLocaleChange}
+        user={user}
+        onOpenAuth={() => onOpenAuth()}
+        rightSlot={
+          <button
+            type="button"
+            onClick={() => {
+              if (isRuralActive) {
+                onSimulateRegion(19.119842, 72.846512, 8.4);
+                setFocusCoords([19.119842, 72.846512]);
+              } else {
+                onSimulateRegion(17.9912, 74.4321, 14.0);
+                setFocusCoords([17.9912, 74.4321]);
+              }
+            }}
+            title="Switch Urban Mumbai / Rural Satara Pilot"
+            className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low text-primary text-[11px] font-semibold hover:bg-surface-container"
+          >
+            {isRuralActive ? "Switch Urban" : "Preview Rural"}
+          </button>
+        }
+      />
+
+      {/* Main Map / List Viewport (between fixed h-16 header and h-20 bottom dock) */}
+      <main className="relative w-full pt-16 pb-20 min-h-screen flex flex-col">
+        <div className="relative w-full h-[calc(100vh-9rem)] min-h-[580px] overflow-hidden bg-surface-container-low">
+          {viewMode === "MAP" ? (
+            <CivicMap
+              pins={filteredPins}
+              selectedIssueId={previewPin?.properties.semanticIssueId ?? null}
+              userLat={userLat}
+              userLng={userLng}
+              gpsAccuracy={gpsAccuracy}
+              locale={locale}
+              mapStyle={mapStyle}
+              onToggleMapStyle={() =>
+                setMapStyle((s) => (s === "STREET" ? "SATELLITE" : "STREET"))
+              }
+              showHeatmap={showHeatmap}
+              onToggleHeatmap={() => setShowHeatmap((h) => !h)}
+              onSelectPin={handleSelectPin}
+              onRecenterGps={onRecenterGps}
+              onOpenReport={onOpenNewReport}
+              focusCoords={focusCoords}
+              previewBottomOffsetClass={
+                !previewPin
+                  ? "bottom-6"
+                  : previewPin.properties.redFlagBadge
+                  ? "bottom-[296px]"
+                  : "bottom-[236px]"
+              }
+            />
+          ) : (
+            <div className="h-full overflow-y-auto pt-36 pb-6 px-4 max-w-2xl mx-auto space-y-3">
+              {filteredPins.map((pin) => {
+                const dist = Math.round(
+                  haversineMeters(
+                    userLat,
+                    userLng,
+                    pin.geometry.coordinates[1],
+                    pin.geometry.coordinates[0]
+                  )
+                );
+                return (
+                  <button
+                    key={pin.properties.semanticIssueId}
+                    type="button"
+                    onClick={() =>
+                      navigate(`/issue/${pin.properties.semanticIssueId}`)
+                    }
+                    className="w-full text-left bg-surface-container-lowest rounded-xl p-4 shadow-sm hover:shadow-md flex gap-4 items-start transition-shadow"
+                  >
+                    <img
+                      src={pin.properties.thumbnailUrl}
+                      alt={pin.properties.subcategory}
+                      className="w-20 h-20 rounded-xl object-cover shrink-0 bg-surface-container"
+                    />
+                    <div className="flex-1 min-w-0 space-y-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-xs font-semibold text-on-surface-variant">
+                          {pin.properties.semanticIssueId}
+                        </span>
+                        <StatusBadge status={pin.properties.status} compact />
+                      </div>
+                      <h3 className="font-heading text-base font-semibold text-on-surface truncate">
+                        {pin.properties.subcategory}
+                      </h3>
+                      <p className="text-xs text-on-surface-variant truncate">
+                        {pin.properties.reportedAddress}
+                      </p>
+                      <div className="flex items-center justify-between text-xs pt-1">
+                        <span className="font-semibold text-secondary">
+                          {pin.properties.supportCount} Citizens Supporting
+                        </span>
+                        <span className="font-mono text-on-surface-variant">
+                          {dist < 1000
+                            ? `${dist}m away`
+                            : `${(dist / 1000).toFixed(1)} km`}
+                        </span>
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Top Floating Search + Filter Chips Rail (Exact Stitch explore_map_home) */}
+          <div className="absolute top-0 left-0 right-0 z-20 pointer-events-none px-4 pt-3 max-w-3xl mx-auto flex flex-col gap-2">
+            <div className="pointer-events-auto flex items-center gap-2">
+              <div className="flex-1 min-w-0 flex items-center gap-2 bg-surface-container-lowest/95 backdrop-blur-md rounded-xl px-3.5 h-12 shadow-lg">
+                <span className="material-symbols-outlined text-on-surface-variant text-[20px] shrink-0">
+                  search
+                </span>
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search locality, landmark, or ward..."
+                  className="w-full min-w-0 bg-transparent text-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none"
+                />
+                <span className="material-symbols-outlined text-on-surface-variant text-[18px] shrink-0">
+                  mic
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setViewMode((m) => (m === "MAP" ? "LIST" : "MAP"))
+                }
+                className="h-12 px-4 rounded-xl bg-surface-container-lowest/95 backdrop-blur-md text-primary shadow-lg flex items-center gap-1.5 shrink-0 hover:bg-surface-container-low transition-colors"
+              >
+                <span className="material-symbols-outlined text-[20px]">
+                  {viewMode === "MAP" ? "format_list_bulleted" : "map"}
+                </span>
+                <span className="text-xs font-semibold">
+                  {viewMode === "MAP" ? "List" : "Map"}
+                </span>
+              </button>
+            </div>
+
+            {/* Category + Status Filter Chips */}
+            <div className="pointer-events-auto flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setCategoryFilter("ALL");
+                  setStatusFilter("ALL");
+                }}
+                className={`shrink-0 h-9 px-4 rounded-full text-xs font-semibold shadow-sm transition-all ${
+                  categoryFilter === "ALL" && statusFilter === "ALL"
+                    ? "bg-primary text-on-primary"
+                    : "bg-surface-container-lowest/95 text-on-surface hover:bg-surface-container-low"
+                }`}
+              >
+                All Issues
+              </button>
+
+              {CATEGORY_LIST.map((cat) => (
+                <button
+                  key={cat.code}
+                  type="button"
+                  onClick={() =>
+                    setCategoryFilter((prev) =>
+                      prev === cat.code ? "ALL" : cat.code
+                    )
+                  }
+                  className={`shrink-0 h-9 px-4 rounded-full text-xs font-semibold shadow-sm transition-all ${
+                    categoryFilter === cat.code
+                      ? "bg-primary text-on-primary"
+                      : "bg-surface-container-lowest/95 text-on-surface hover:bg-surface-container-low"
+                  }`}
+                >
+                  {t(cat.labelKey)}
+                </button>
+              ))}
+
+              {(
+                [
+                  { id: "OPEN", labelKey: "filterOpen" },
+                  { id: "IN_PROGRESS", labelKey: "filterInProgress" },
+                  { id: "VERIFY_VOTE", labelKey: "filterVerifyVote" },
+                ] as const
+              ).map((st) => (
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() =>
+                    setStatusFilter((prev) => (prev === st.id ? "ALL" : st.id))
+                  }
+                  className={`shrink-0 h-9 px-4 rounded-full text-xs font-semibold shadow-sm transition-all ${
+                    statusFilter === st.id
+                      ? "bg-secondary text-on-secondary"
+                      : "bg-surface-container-lowest/95 text-on-surface hover:bg-surface-container-low"
+                  }`}
+                >
+                  {t(st.labelKey)}
+                </button>
+              ))}
+            </div>
+
+            {/* Weak GPS Signal Alert (FR-1.2.11) */}
+            {isWeakSignal && (
+              <div className="pointer-events-auto rounded-xl bg-tertiary-fixed/95 px-3.5 py-2 shadow-md flex items-center justify-between gap-2 text-xs text-on-tertiary-fixed font-semibold">
+                <span>
+                  ⚠️ {t("weakGpsPrefix")} (±{Math.round(gpsAccuracy)}m).{" "}
+                  {t("weakGpsBody")}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setMapStyle("SATELLITE")}
+                  className="px-2.5 py-1 rounded-lg bg-tertiary text-on-tertiary text-[11px] font-bold shrink-0"
+                >
+                  {t("switchSatellite")}
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Exact Stitch Bottom #issue-preview-sheet Card */}
+          {viewMode === "MAP" && previewPin && (
+            <div className="absolute bottom-4 left-4 right-4 z-30 max-w-lg mx-auto bg-surface-container-lowest rounded-xl shadow-xl p-4 transition-all">
+              <div className="w-full flex justify-center pb-2">
+                <span className="w-10 h-1 rounded-full bg-outline-variant" />
+              </div>
+
+              <div className="flex items-start gap-4">
+                <img
+                  src={previewPin.properties.thumbnailUrl}
+                  alt={previewPin.properties.subcategory}
+                  className="w-20 h-20 rounded-xl object-cover shrink-0 bg-surface-container-low"
+                />
+                <div className="flex-1 min-w-0 flex flex-col gap-1">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span className="font-mono text-xs font-semibold text-on-surface-variant truncate">
+                      {previewPin.properties.semanticIssueId}
+                    </span>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {previewPin.properties.redFlagBadge && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            navigate(
+                              `/issue/${previewPin.properties.semanticIssueId}`
+                            )
+                          }
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container text-on-error-container border border-error/30 text-[11px] font-bold"
+                        >
+                          <span
+                            className="material-symbols-outlined text-[13px]"
+                            style={{ fontVariationSettings: "'FILL' 1" }}
+                          >
+                            flag
+                          </span>
+                          <span>Flagged</span>
+                        </button>
+                      )}
+                      <StatusBadge
+                        status={previewPin.properties.status}
+                        compact
+                      />
+                    </div>
+                  </div>
+
+                  <h2 className="font-heading text-base font-semibold text-on-surface line-clamp-2 leading-snug">
+                    {previewPin.properties.subcategory}
+                  </h2>
+
+                  <div className="flex items-center gap-1.5 text-on-surface-variant text-xs">
+                    <span className="truncate">
+                      {previewPin.properties.category}
+                    </span>
+                    <span>•</span>
+                    <span className="shrink-0 font-mono">
+                      {previewDist < 1000
+                        ? `${previewDist}m away`
+                        : `${(previewDist / 1000).toFixed(1)} km away`}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Conditional Red Flag Alert Strip (from Stitch explore_map_with_flag.html) */}
+              {previewPin.properties.redFlagBadge && (
+                <div className="mt-2.5 p-2.5 rounded-lg bg-error-container/40 border border-error/20 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 text-on-error-container">
+                    <span className="material-symbols-outlined text-[18px] text-error">
+                      verified_user
+                    </span>
+                    <div className="flex flex-col">
+                      <span className="text-[11px] font-bold text-on-surface">
+                        Officer Verification Pending
+                      </span>
+                      <span className="text-[11px] text-on-surface-variant leading-tight">
+                        {previewPin.properties.responsibleOffice} flagged
+                      </span>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      navigate(`/issue/${previewPin.properties.semanticIssueId}`)
+                    }
+                    className="px-2.5 py-1 rounded bg-surface-container-lowest text-error text-[11px] font-bold shadow-sm"
+                  >
+                    Review
+                  </button>
+                </div>
+              )}
+
+              {/* Bottom Action Bar (Exact Stitch layout) */}
+              <div className="flex items-center justify-between gap-2 mt-3 bg-surface-container-low rounded-lg px-2.5 py-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleQuickSupport(previewPin.properties.semanticIssueId)
+                  }
+                  className="flex items-center gap-1.5 px-3 h-9 rounded-lg bg-surface-container-lowest text-on-surface text-xs font-semibold shadow-sm hover:bg-secondary-container hover:text-on-secondary-container transition-colors"
+                >
+                  <span className="material-symbols-outlined text-[18px]">
+                    arrow_upward
+                  </span>
+                  <span className="tabular-nums">
+                    {previewPin.properties.supportCount} Citizens Supporting
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    navigate(`/issue/${previewPin.properties.semanticIssueId}`)
+                  }
+                  className="h-9 px-3.5 rounded-lg bg-primary text-on-primary text-xs font-semibold flex items-center gap-1 hover:bg-primary-container transition-colors shrink-0"
+                >
+                  <span>View Details</span>
+                  <span className="material-symbols-outlined text-[16px]">
+                    chevron_right
+                  </span>
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+};
