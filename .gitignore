@@ -1,4 +1,4 @@
-﻿node_modules/
+node_modules/
 .aws-sam/
 __pycache__/
 *.pyc
@@ -7,3 +7,11 @@ target/
 .env.local
 .env.*
 dist/
+.venv/
+venv/
+ENV/
+.pytest_cache/
+*.log
+check_bedrock.py
+test_profiles.py
+test-data/
