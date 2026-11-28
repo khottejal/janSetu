@@ -1,0 +1,32 @@
+server:
+  port: ${PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+jansetu:
+  aws:
+    region: ${AWS_REGION:ap-south-1}
+    dynamo-table-name: ${DYNAMO_TABLE_NAME:JanSetuMasterTable-dev}
+    processed-bucket: ${PROCESSED_BUCKET:jansetu-media-processed-dev}
+    event-bus-name: ${EVENT_BUS_NAME:jansetu-bus-dev}
+    scheduler-role-arn: ${EVENTBRIDGE_SCHEDULER_ROLE_ARN:}
+    voting-evaluate-lambda-arn: ${VOTING_EVALUATE_FUNCTION_ARN:}
+  workforce:
+    resolution-geofence-meters: ${RESOLUTION_GEOFENCE_METERS:30.0}
+    redflag-geofence-meters: ${REDFLAG_GEOFENCE_METERS:50.0}
+    voting-window-seconds: ${VOTING_WINDOW_SECONDS:45}
+    district-hourly-social-cap: ${DISTRICT_HOURLY_SOCIAL_CAP:10}
+  security:
+    allow-local-header-claims: ${ALLOW_LOCAL_HEADER_CLAIMS:false}
+
+logging:
+  level:
+    root: WARN
+    com.jansetu: INFO

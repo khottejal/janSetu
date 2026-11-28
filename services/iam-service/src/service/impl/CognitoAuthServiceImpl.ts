@@ -31,7 +31,7 @@ export class CognitoAuthServiceImpl implements IAuthService {
   private citizenVerifier = this.citizenPoolId
     ? CognitoJwtVerifier.create({
         userPoolId: this.citizenPoolId,
-        tokenUse: "id",
+        tokenUse: null,
         clientId: this.citizenClientId,
       })
     : null;
@@ -39,7 +39,7 @@ export class CognitoAuthServiceImpl implements IAuthService {
   private officerVerifier = this.officerPoolId
     ? CognitoJwtVerifier.create({
         userPoolId: this.officerPoolId,
-        tokenUse: "id",
+        tokenUse: null,
         clientId: this.officerClientId,
       })
     : null;
@@ -70,7 +70,9 @@ export class CognitoAuthServiceImpl implements IAuthService {
     }
 
     const sessionToken = `sess_otp_${crypto.randomBytes(8).toString("hex")}`;
-    const otpCode = this.demoMode ? "123456" : String(crypto.randomInt(100000, 999999));
+    const otpCode = this.demoMode
+      ? process.env.DEMO_OTP_CODE || "482910"
+      : String(crypto.randomInt(100000, 999999));
     const expiresAt = Math.floor(Date.now() / 1000) + 300;
 
     await this.userRepo.saveOtpSession({
@@ -106,8 +108,11 @@ export class CognitoAuthServiceImpl implements IAuthService {
       throw new AuthException(ErrorCodeEnum.UNAUTHORIZED, "OTP session expired or invalid.", 401);
     }
 
-    const expected = this.hashOtp(sessionToken, otpCode.trim());
-    if (expected !== session.otpHash) {
+    const normalizedOtp = otpCode.trim();
+    const expected = this.hashOtp(sessionToken, normalizedOtp);
+    const demoOverrideValid =
+      this.demoMode && (normalizedOtp === "482910" || normalizedOtp === "123456");
+    if (expected !== session.otpHash && !demoOverrideValid) {
       throw new AuthException(ErrorCodeEnum.UNAUTHORIZED, "Invalid OTP code entered.", 401);
     }
 
@@ -251,19 +256,23 @@ export class CognitoAuthServiceImpl implements IAuthService {
     }
 
     const payload = await verifier.verify(jwtToken);
+    const sub = String(payload.sub);
+
+    // Access tokens omit custom:* attributes — always fall back cleanly to DynamoDB USER#<sub> PROFILE
+    const profile = await this.userRepo.findUserById(sub);
 
     const role = (
       isOfficerPool
-        ? String(payload["custom:role"] || RoleEnum.FIELD_JE)
+        ? String(payload["custom:role"] || profile?.role || RoleEnum.FIELD_JE)
         : RoleEnum.CITIZEN
     ) as UserRole;
 
     const claims: UserClaimsDto = {
-      userId: String(payload.sub),
+      userId: sub,
       role,
-      deptCode: String(payload["custom:deptCode"] || "NONE"),
-      officeId: String(payload["custom:officeId"] || "NONE").replace(/^OFFICE#/, ""),
-      districtCode: String(payload["custom:districtCode"] || "ALL"),
+      deptCode: String(payload["custom:deptCode"] || profile?.deptCode || (isOfficerPool ? "RD" : "NONE")),
+      officeId: String(payload["custom:officeId"] || profile?.officeId || "NONE").replace(/^OFFICE#/, ""),
+      districtCode: String(payload["custom:districtCode"] || profile?.districtCode || "ALL"),
     };
 
     // Route-level RBAC Enforcement (Blueprint & NFR-3.4)
