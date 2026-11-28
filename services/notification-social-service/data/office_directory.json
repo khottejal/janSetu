@@ -1,0 +1,46 @@
+{
+  "MUM|KW|RD": {
+    "officeId": "MUM_KW",
+    "officeName": "Ward K-West Municipal Office",
+    "officeHeadUserId": "off_sneha_kulkarni_amc",
+    "officeHeadName": "Dr. Sneha Kulkarni, IAS",
+    "officeHeadDesignation": "Assistant Municipal Commissioner",
+    "deptHeadUserId": "off_sunil_desai_ce",
+    "deptHeadName": "Chief Engineer Sunil Desai",
+    "departmentName": "Roads & Bridges Department",
+    "socialHandles": ["@mybmc", "@BMCRoadsDept", "@WardKW_BMC", "@MLAAndheriWest"]
+  },
+  "MUM|NH48|RD": {
+    "officeId": "MUM_NH48",
+    "officeName": "NHAI Project Implementation Unit (WEH)",
+    "officeHeadUserId": "off_nhai_piu_head",
+    "officeHeadName": "Project Director R. Deshmukh",
+    "officeHeadDesignation": "NHAI Project Director",
+    "deptHeadUserId": "off_sunil_desai_ce",
+    "deptHeadName": "Chief Engineer Sunil Desai",
+    "departmentName": "National Highway / Roads Division",
+    "socialHandles": ["@NHAISocialmedia", "@MORTHIndia", "@MumbaiTraffic"]
+  },
+  "MUM|L|WS": {
+    "officeId": "MUM_L",
+    "officeName": "Ward L Municipal Office",
+    "officeHeadUserId": "off_ward_l_amc",
+    "officeHeadName": "AMC Rajesh Patil",
+    "officeHeadDesignation": "Assistant Municipal Commissioner",
+    "deptHeadUserId": "off_water_head_mum",
+    "deptHeadName": "Chief Hydraulic Engineer",
+    "departmentName": "Water Supply Department",
+    "socialHandles": ["@mybmc", "@BMCWaterDept"]
+  },
+  "SAT|PH|RD": {
+    "officeId": "SAT_PH",
+    "officeName": "Satara ZP Works Sub-Division Phaltan",
+    "officeHeadUserId": "off_phaltan_bdo",
+    "officeHeadName": "BDO Pravin Shinde",
+    "officeHeadDesignation": "Block Development Officer",
+    "deptHeadUserId": "off_satara_zp_exec",
+    "deptHeadName": "Executive Engineer ZP Works Satara",
+    "departmentName": "Rural Roads & Zilla Parishad Works",
+    "socialHandles": ["@SataraZP", "@PWD_Maharashtra"]
+  }
+}
