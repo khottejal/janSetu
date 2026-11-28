@@ -35,20 +35,30 @@ export function okEnvelope<T>(
   };
 }
 
-export function errEnvelope(
+export function errEnvelope<T = null>(
   errorCode: ErrorCodeEnum | string,
   message: string,
   details: string,
   path: string,
   correlationId: string,
-  statusCode = 400
-): ApiEnvelope<null> {
+  statusCode = 400,
+  fieldErrors: Array<{ field: string; message: string }> = [],
+  data: T | null = null
+): ApiEnvelope<T | null> {
   return {
     success: false,
     statusCode,
     message,
-    data: null,
-    error: { errorCode, details, fieldErrors: [] },
+    data,
+    error: { errorCode, details, fieldErrors },
     metadata: { timestamp: new Date().toISOString(), correlationId, path, version: "v1" },
+  };
+}
+
+export function lambdaJsonResponse<T>(envelope: ApiEnvelope<T>) {
+  return {
+    statusCode: envelope.statusCode,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(envelope),
   };
 }

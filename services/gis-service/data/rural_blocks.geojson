@@ -1,0 +1,23 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "hierarchyType": "RURAL",
+        "stateCode": "MH",
+        "districtCode": "SAT",
+        "districtName": "Satara",
+        "officeCode": "PH",
+        "blockName": "Phaltan Block Panchayat Samiti",
+        "gramPanchayat": "Barad Gram Panchayat",
+        "mlaConstituency": "Phaltan (MLA)",
+        "mpConstituency": "Madha (MP)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[74.410, 17.940], [74.560, 17.940], [74.560, 18.040], [74.410, 18.040], [74.410, 17.940]]]
+      }
+    }
+  ]
+}

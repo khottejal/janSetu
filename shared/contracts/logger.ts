@@ -9,6 +9,7 @@ export function logStructured(params: {
   status: number;
   latencyMs: number;
   semanticIssueId?: string;
+  extra?: Record<string, unknown>;
 }): void {
   console.log(JSON.stringify({ ...params, ts: new Date().toISOString() }));
 }
