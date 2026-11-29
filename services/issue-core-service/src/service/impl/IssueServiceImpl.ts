@@ -247,7 +247,7 @@ export class IssueServiceImpl implements IIssueService {
           ErrorCodeEnum.DUPLICATE_ISSUE_DETECTED,
           `Similar ${effectiveDept} issue (${existingIssue.semanticIssueId}) already reported ${existingIssue.distanceMeters}m away.`,
           409,
-          { duplicateFound: true, existingIssue }
+          { duplicateFound: true, duplicateCandidate: existingIssue, existingIssue }
         );
       }
     }

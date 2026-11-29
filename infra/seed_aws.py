@@ -102,24 +102,34 @@ def main():
     })
     print(f"Seeded Citizen user: {citizen_phone} (sub={citizen_sub})")
 
-    # 2. Seed 4 Demo Officer / Head / JE / Admin Accounts (Clean officeId — NO OFFICE# prefix!)
+    # 2. Seed Demo Officer / Head / JE / Admin Accounts (Clean officeId — NO OFFICE# prefix!)
     officers = [
-        ("sunil.desai@mcgm.gov.in", "Officer#2026", {
+        ("sunil.desai@mcgm.gov.in", "SecurePassword#2026", {
             "officerId": "off_sunil_desai_ce", "name": "Sunil Desai",
             "designation": "Chief Engineer (Roads & Bridges)", "role": "DEPT_HEAD",
             "deptCode": "RD", "officeId": "ALL_OFFICES", "districtCode": "MUM"
         }),
-        ("sneha.kulkarni@mcgm.gov.in", "Officer#2026", {
+        ("sneha.kulkarni@mcgm.gov.in", "SecurePassword#2026", {
             "officerId": "off_sneha_kulkarni_amc", "name": "Dr. Sneha Kulkarni, IAS",
             "designation": "Assistant Municipal Commissioner", "role": "OFFICE_HEAD",
             "deptCode": "ALL", "officeId": "MUM_KW", "districtCode": "MUM"
         }),
-        ("santosh.jadhav@mcgm.gov.in", "Officer#2026", {
+        ("santosh.jadhav@mcgm.gov.in", "SecurePassword#2026", {
             "officerId": "off_santosh_jadhav_je", "name": "Santosh Jadhav",
-            "designation": "Junior Engineer (Roads)", "role": "FIELD_JE",
+            "designation": "Junior Engineer (Roads - K-West)", "role": "FIELD_JE",
             "deptCode": "RD", "officeId": "MUM_KW", "districtCode": "MUM"
         }),
-        ("ankita.mehta@jansetu.gov.in", "Admin#2026", {
+        ("manoj.kamble@mcgm.gov.in", "SecurePassword#2026", {
+            "officerId": "off_manoj_kamble_je", "name": "Manoj Kamble",
+            "designation": "Junior Engineer (Highways / Ward K-West)", "role": "FIELD_JE",
+            "deptCode": "RD", "officeId": "MUM_KW", "districtCode": "MUM"
+        }),
+        ("water.head@mcgm.gov.in", "SecurePassword#2026", {
+            "officerId": "off_water_head_mum", "name": "A. V. Kulkarni",
+            "designation": "Chief Hydraulic Engineer", "role": "DEPT_HEAD",
+            "deptCode": "WS", "officeId": "ALL_OFFICES", "districtCode": "MUM"
+        }),
+        ("ankita.mehta@jansetu.in", "SecurePassword#2026", {
             "officerId": "off_ankita_mehta_admin", "name": "Ankita Mehta",
             "designation": "Platform Fraud & Crisis Admin", "role": "ADMIN",
             "deptCode": "ALL", "officeId": "ALL_OFFICES", "districtCode": "ALL"
