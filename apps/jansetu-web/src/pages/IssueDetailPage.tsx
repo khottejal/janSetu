@@ -371,36 +371,23 @@ export const IssueDetailPage: React.FC<IssueDetailPageProps> = ({
                 rel="noreferrer"
                 className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container transition-colors"
               >
-                <span>🐦 Tier-4 Publicly Escalated on X / Twitter</span>
-                <span className="text-primary-fixed font-bold">View Post ↗</span>
+                <span>Tier-4 Publicly Escalated on X / Twitter</span>
+                <span className="text-primary-fixed font-bold">View Post</span>
               </a>
             )}
 
-            {/* Category & AI-Routed Department Tags (Stitch issue_details.jpg) */}
+            {/* Category & Routed Department Tags */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-semibold flex items-center gap-1.5">
-                <span>{CIVIC_CATEGORIES[issue.departmentCode].emoji}</span>
-                <span>{CIVIC_CATEGORIES[issue.departmentCode].fullName}</span>
+              <span className="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-semibold">
+                {CIVIC_CATEGORIES[issue.departmentCode].fullName}
               </span>
 
-              <span className="px-3 py-1.5 rounded-lg bg-secondary-container text-on-secondary-container text-xs font-semibold flex items-center gap-1.5">
-                <span
-                  className="material-symbols-outlined text-[16px]"
-                  style={{ fontVariationSettings: "'FILL' 1" }}
-                >
-                  verified
-                </span>
-                <span>
-                  {issue.hierarchyType} • {issue.responsibleOffice} (
-                  {issue.resolutionSource})
-                </span>
+              <span className="px-3 py-1.5 rounded-lg bg-secondary-container text-on-secondary-container text-xs font-semibold">
+                {issue.responsibleOffice}
               </span>
 
-              <span className="px-3 py-1.5 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed text-xs font-semibold flex items-center gap-1">
-                <span className="material-symbols-outlined text-[15px]">
-                  schedule
-                </span>
-                <span>⏱️ AI Target: {issue.aiEstimatedHours} Hours</span>
+              <span className="px-3 py-1.5 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed text-xs font-semibold">
+                Target SLA: {issue.aiEstimatedHours} Hours
               </span>
             </div>
 

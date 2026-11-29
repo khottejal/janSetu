@@ -5,6 +5,7 @@ import { IssueException } from "../exception/IssueException";
 export class GisServiceClient {
   private readonly lambda = new LambdaClient({});
   private readonly functionName = process.env.GIS_FUNCTION_NAME || "jansetu-gis-dev";
+  private readonly localUrl = process.env.GIS_LOCAL_URL;
 
   async resolveCoordinates(
     params: {
@@ -15,6 +16,23 @@ export class GisServiceClient {
     },
     correlationId: string
   ): Promise<JurisdictionResult> {
+    if (this.localUrl) {
+      const resp = await fetch(`${this.localUrl}/v1/gis/resolve-jurisdiction`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Correlation-ID": correlationId },
+        body: JSON.stringify(params),
+      });
+      const json = (await resp.json()) as {
+        success: boolean;
+        message: string;
+        data: JurisdictionResult;
+      };
+      if (!json.success) {
+        throw new IssueException("GIS_RESOLUTION_ERROR", json.message || "GIS failed.", 500);
+      }
+      return json.data;
+    }
+
     const apiGwEvent = {
       version: "2.0",
       routeKey: "POST /v1/gis/resolve-jurisdiction",

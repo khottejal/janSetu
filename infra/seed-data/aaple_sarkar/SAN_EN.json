@@ -1,0 +1,642 @@
+[
+  {
+    "officeCode": "OFF0266",
+    "officeId": "SAN_OFF0266",
+    "officeName": "District Administration Officer,Sangli Office",
+    "taluka": "Atpadi",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0498",
+    "officeId": "SAN_OFF0498",
+    "officeName": "Regional Directorate of Municipal Administration (RDMA),Pune Office",
+    "taluka": "Atpadi",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0479",
+    "officeId": "SAN_OFF0479",
+    "officeName": "Municipal Commissioner (Sangli-Miraj-Kupwad Municipal Corporation) Office",
+    "taluka": "Atpadi",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0609",
+    "officeId": "SAN_OFF0609",
+    "officeName": "UD2-Urban Local Bodies , Mantralaya",
+    "taluka": "Atpadi",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0266",
+    "officeId": "SAN_OFF0266",
+    "officeName": "District Administration Officer,Sangli Office",
+    "taluka": "Jat",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0498",
+    "officeId": "SAN_OFF0498",
+    "officeName": "Regional Directorate of Municipal Administration (RDMA),Pune Office",
+    "taluka": "Jat",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0479",
+    "officeId": "SAN_OFF0479",
+    "officeName": "Municipal Commissioner (Sangli-Miraj-Kupwad Municipal Corporation) Office",
+    "taluka": "Jat",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0609",
+    "officeId": "SAN_OFF0609",
+    "officeName": "UD2-Urban Local Bodies , Mantralaya",
+    "taluka": "Jat",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0266",
+    "officeId": "SAN_OFF0266",
+    "officeName": "District Administration Officer,Sangli Office",
+    "taluka": "Kadegaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0498",
+    "officeId": "SAN_OFF0498",
+    "officeName": "Regional Directorate of Municipal Administration (RDMA),Pune Office",
+    "taluka": "Kadegaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0479",
+    "officeId": "SAN_OFF0479",
+    "officeName": "Municipal Commissioner (Sangli-Miraj-Kupwad Municipal Corporation) Office",
+    "taluka": "Kadegaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0609",
+    "officeId": "SAN_OFF0609",
+    "officeName": "UD2-Urban Local Bodies , Mantralaya",
+    "taluka": "Kadegaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0266",
+    "officeId": "SAN_OFF0266",
+    "officeName": "District Administration Officer,Sangli Office",
+    "taluka": "Kavathemahankal",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0498",
+    "officeId": "SAN_OFF0498",
+    "officeName": "Regional Directorate of Municipal Administration (RDMA),Pune Office",
+    "taluka": "Kavathemahankal",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0479",
+    "officeId": "SAN_OFF0479",
+    "officeName": "Municipal Commissioner (Sangli-Miraj-Kupwad Municipal Corporation) Office",
+    "taluka": "Kavathemahankal",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0609",
+    "officeId": "SAN_OFF0609",
+    "officeName": "UD2-Urban Local Bodies , Mantralaya",
+    "taluka": "Kavathemahankal",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0266",
+    "officeId": "SAN_OFF0266",
+    "officeName": "District Administration Officer,Sangli Office",
+    "taluka": "Khanapur",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0498",
+    "officeId": "SAN_OFF0498",
+    "officeName": "Regional Directorate of Municipal Administration (RDMA),Pune Office",
+    "taluka": "Khanapur",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0479",
+    "officeId": "SAN_OFF0479",
+    "officeName": "Municipal Commissioner (Sangli-Miraj-Kupwad Municipal Corporation) Office",
+    "taluka": "Khanapur",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0609",
+    "officeId": "SAN_OFF0609",
+    "officeName": "UD2-Urban Local Bodies , Mantralaya",
+    "taluka": "Khanapur",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0266",
+    "officeId": "SAN_OFF0266",
+    "officeName": "District Administration Officer,Sangli Office",
+    "taluka": "Miraj",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0498",
+    "officeId": "SAN_OFF0498",
+    "officeName": "Regional Directorate of Municipal Administration (RDMA),Pune Office",
+    "taluka": "Miraj",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0479",
+    "officeId": "SAN_OFF0479",
+    "officeName": "Municipal Commissioner (Sangli-Miraj-Kupwad Municipal Corporation) Office",
+    "taluka": "Miraj",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0609",
+    "officeId": "SAN_OFF0609",
+    "officeName": "UD2-Urban Local Bodies , Mantralaya",
+    "taluka": "Miraj",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0266",
+    "officeId": "SAN_OFF0266",
+    "officeName": "District Administration Officer,Sangli Office",
+    "taluka": "Palus",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0498",
+    "officeId": "SAN_OFF0498",
+    "officeName": "Regional Directorate of Municipal Administration (RDMA),Pune Office",
+    "taluka": "Palus",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0479",
+    "officeId": "SAN_OFF0479",
+    "officeName": "Municipal Commissioner (Sangli-Miraj-Kupwad Municipal Corporation) Office",
+    "taluka": "Palus",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0609",
+    "officeId": "SAN_OFF0609",
+    "officeName": "UD2-Urban Local Bodies , Mantralaya",
+    "taluka": "Palus",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0266",
+    "officeId": "SAN_OFF0266",
+    "officeName": "District Administration Officer,Sangli Office",
+    "taluka": "Shirala",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0498",
+    "officeId": "SAN_OFF0498",
+    "officeName": "Regional Directorate of Municipal Administration (RDMA),Pune Office",
+    "taluka": "Shirala",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0479",
+    "officeId": "SAN_OFF0479",
+    "officeName": "Municipal Commissioner (Sangli-Miraj-Kupwad Municipal Corporation) Office",
+    "taluka": "Shirala",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0609",
+    "officeId": "SAN_OFF0609",
+    "officeName": "UD2-Urban Local Bodies , Mantralaya",
+    "taluka": "Shirala",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0266",
+    "officeId": "SAN_OFF0266",
+    "officeName": "District Administration Officer,Sangli Office",
+    "taluka": "Tasgaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0498",
+    "officeId": "SAN_OFF0498",
+    "officeName": "Regional Directorate of Municipal Administration (RDMA),Pune Office",
+    "taluka": "Tasgaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0479",
+    "officeId": "SAN_OFF0479",
+    "officeName": "Municipal Commissioner (Sangli-Miraj-Kupwad Municipal Corporation) Office",
+    "taluka": "Tasgaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0609",
+    "officeId": "SAN_OFF0609",
+    "officeName": "UD2-Urban Local Bodies , Mantralaya",
+    "taluka": "Tasgaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0266",
+    "officeId": "SAN_OFF0266",
+    "officeName": "District Administration Officer,Sangli Office",
+    "taluka": "Walwa",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0498",
+    "officeId": "SAN_OFF0498",
+    "officeName": "Regional Directorate of Municipal Administration (RDMA),Pune Office",
+    "taluka": "Walwa",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0479",
+    "officeId": "SAN_OFF0479",
+    "officeName": "Municipal Commissioner (Sangli-Miraj-Kupwad Municipal Corporation) Office",
+    "taluka": "Walwa",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0609",
+    "officeId": "SAN_OFF0609",
+    "officeName": "UD2-Urban Local Bodies , Mantralaya",
+    "taluka": "Walwa",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  }
+]

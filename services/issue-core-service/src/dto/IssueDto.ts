@@ -19,6 +19,7 @@ export interface RoutingPreviewResDto {
   departmentCode: DepartmentCode;
   departmentName: string;
   subcategory: string;
+  severity: SeverityLevel;
   infrastructureAssetHint: string;
   predictedOfficeType: string;
   officeId: string;
@@ -59,6 +60,7 @@ export interface IssueDto {
   aiResolutionDeadline: string;
   aiRoutingReasoning: string;
   hierarchyType: HierarchyType;
+  districtName: string;
   responsibleOffice: string;
   officeId: string;
   resolutionSource: ResolutionSource;

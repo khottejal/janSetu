@@ -4,6 +4,7 @@ import os
 import time
 from typing import Any, Dict, Optional
 import boto3
+from botocore.exceptions import BotoCoreError, ClientError
 from PIL import Image
 from app.repository.interfaces.semantic_cache_interface import ISemanticCacheRepo
 from app.shared_contracts.dynamo_keys import DynamoKeys
@@ -49,9 +50,12 @@ class DynamoSemanticCacheRepo(ISemanticCacheRepo):
             self.table = ddb.Table(os.getenv("DYNAMO_TABLE_NAME", "JanSetuMasterTable-dev"))
 
     def lookup_by_phash(self, phash: str) -> Optional[Dict[str, Any]]:
-        resp = self.table.get_item(
-            Key={"PK": DynamoKeys.phash_cache_pk(phash), "SK": DynamoKeys.phash_cache_sk()}
-        )
+        try:
+            resp = self.table.get_item(
+                Key={"PK": DynamoKeys.phash_cache_pk(phash), "SK": DynamoKeys.phash_cache_sk()}
+            )
+        except (BotoCoreError, ClientError):
+            return None
         item = resp.get("Item")
         if not item:
             return None
@@ -63,11 +67,14 @@ class DynamoSemanticCacheRepo(ISemanticCacheRepo):
     def put_cache_entry(
         self, phash: str, entry: Dict[str, Any], ttl_seconds: int = 86400
     ) -> None:
-        self.table.put_item(
-            Item={
-                "PK": DynamoKeys.phash_cache_pk(phash),
-                "SK": DynamoKeys.phash_cache_sk(),
-                "cachedResult": _float_to_decimal(entry),
-                "expiresAt": int(time.time()) + ttl_seconds,
-            }
-        )
+        try:
+            self.table.put_item(
+                Item={
+                    "PK": DynamoKeys.phash_cache_pk(phash),
+                    "SK": DynamoKeys.phash_cache_sk(),
+                    "cachedResult": _float_to_decimal(entry),
+                    "expiresAt": int(time.time()) + ttl_seconds,
+                }
+            )
+        except (BotoCoreError, ClientError):
+            return None

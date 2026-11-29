@@ -114,7 +114,7 @@ export const DeptAnalytics: React.FC<DeptAnalyticsProps> = ({
           </div>
           <div className="h-52">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={analytics.weeklyTrend}>
+              <AreaChart data={analytics.weeklyTrend ?? []}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e5eeff" />
                 <XAxis dataKey="day" tick={{ fontSize: 11 }} />
                 <YAxis tick={{ fontSize: 11 }} />
@@ -151,7 +151,7 @@ export const DeptAnalytics: React.FC<DeptAnalyticsProps> = ({
           </div>
 
           <div className="space-y-2">
-            {analytics.jeLeaderboard.map((je, idx) => (
+            {(analytics.jeLeaderboard ?? []).map((je, idx) => (
               <div
                 key={je.officerId}
                 className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-surface-container-low"

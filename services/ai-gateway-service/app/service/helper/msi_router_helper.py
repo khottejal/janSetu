@@ -108,6 +108,12 @@ class MsiRouterHelper:
         self.office_directory = self._load_office_directory(
             office_directory_path or _default_office_directory_path()
         )
+        self.s3_ref_bucket = os.getenv("REFERENCE_S3_BUCKET") or os.getenv("PROCESSED_BUCKET", "")
+        self.s3_client = boto3.client("s3", region_name=region) if self.s3_ref_bucket else None
+        self._partition_cache: Dict[str, List[Dict[str, Any]]] = {}
+        self.aaple_sarkar_dir = (
+            Path(__file__).resolve().parents[5] / "infra" / "seed-data" / "aaple_sarkar"
+        )
 
     @staticmethod
     def _load_office_directory(path: Path) -> Dict[str, Dict[str, Any]]:
@@ -232,11 +238,82 @@ class MsiRouterHelper:
             f"AI_PROVIDER_UNAVAILABLE: Bedrock and Gemini failover both failed ({last_gemini_err})."
         ) from last_gemini_err
 
+    def _load_aaple_sarkar_candidates(self, dto: FallbackOfficeReqDto) -> List[Dict[str, Any]]:
+        """Loads S3 (or local disk) partitioned office list for (district, dept) and narrows to 3-15 candidates."""
+        addr = (dto.reverseGeocodedAddress or "").lower()
+        dist_code = None
+        for kw, code in (("sangli", "SAN"), ("kolhapur", "KOL"), ("mumbai", "MUM"), ("pune", "PUN")):
+            if kw in addr:
+                dist_code = code
+                break
+        if not dist_code:
+            return []
+
+        part_key = f"{dist_code}_{dto.departmentCode}"
+        entries = self._partition_cache.get(part_key)
+        if entries is None:
+            entries = []
+            if self.s3_client and self.s3_ref_bucket:
+                try:
+                    obj = self.s3_client.get_object(
+                        Bucket=self.s3_ref_bucket,
+                        Key=f"reference/aaple_sarkar/{part_key}.json",
+                    )
+                    entries = json.loads(obj["Body"].read().decode("utf-8"))
+                except Exception:
+                    entries = []
+            if not entries:
+                local_file = self.aaple_sarkar_dir / f"{part_key}.json"
+                if local_file.exists():
+                    entries = json.loads(local_file.read_text(encoding="utf-8"))
+            self._partition_cache[part_key] = entries
+
+        if not entries:
+            return []
+
+        # Filter by taluka/ward token in address first
+        taluka_matches = [
+            e for e in entries
+            if e.get("taluka") and e["taluka"].lower() in addr
+        ]
+        pool = taluka_matches if taluka_matches else entries
+
+        # Prefer matching RURAL vs URBAN hint if available
+        want_rural = "RURAL" in (dto.predictedOfficeType or "").upper() or "VILLAGE" in (dto.infrastructureAssetHint or "").upper()
+        preferred = [
+            e for e in pool
+            if (want_rural and "RURAL" in str(e.get("hierarchyType", "")).upper())
+            or (not want_rural and "URBAN" in str(e.get("hierarchyType", "")).upper())
+        ]
+        if len(preferred) >= 3:
+            pool = preferred
+
+        return pool[:12]
+
     def infer_fallback_office(self, dto: FallbackOfficeReqDto) -> FallbackOfficeDto:
         # 1. Prefer verified office directory match when available
         verified = self._match_verified_office(dto)
         if verified is not None:
             return verified
+
+        candidates = self._load_aaple_sarkar_candidates(dto)
+        candidates_block = ""
+        if candidates:
+            compact = [
+                {
+                    "officeCode": c["officeCode"],
+                    "officeName": c["officeName"],
+                    "taluka": c["taluka"],
+                    "hierarchyType": c["hierarchyType"],
+                    "districtCode": c["districtCode"],
+                    "districtName": c["districtName"],
+                }
+                for c in candidates
+            ]
+            candidates_block = (
+                f"\nCandidate Offices from Official Directory (pick the single best officeCode & officeName):\n"
+                f"{json.dumps(compact, ensure_ascii=False)}\n"
+            )
 
         prompt = (
             f"{FALLBACK_OFFICE_PROMPT}\n"
@@ -245,6 +322,7 @@ class MsiRouterHelper:
             f"Department: {dto.departmentCode} ({dto.departmentName or ''})\n"
             f"Asset Hint: {dto.infrastructureAssetHint}\n"
             f"Predicted Office Type: {dto.predictedOfficeType}\n"
+            f"{candidates_block}"
             f"Return JSON with keys: hierarchyType (URBAN|RURAL), stateCode, districtCode, districtName, "
             f"officeId, officeCode, officeName, departmentName."
         )

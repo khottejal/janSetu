@@ -133,6 +133,7 @@ export async function createCivicIssue(params: {
   longitude: number;
   gpsAccuracyMeters: number;
   reportedAddress: string;
+  districtName?: string;
   citizenCategoryOverride?: DepartmentCode | null;
   forceNewIssue?: boolean;
   description?: string;

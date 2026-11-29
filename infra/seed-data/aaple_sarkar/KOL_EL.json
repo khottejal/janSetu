@@ -1,0 +1,2642 @@
+[
+  {
+    "officeCode": "OFF0013",
+    "officeId": "KOL_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Ajra",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "KOL_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Ajra",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "KOL_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Ajra",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0419",
+    "officeId": "KOL_OFF0419",
+    "officeName": "Kolhapur Zone , office",
+    "taluka": "Ajra",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "KOL_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Ajra",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "KOL_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Ajra",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "KOL_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Ajra",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "KOL_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Ajra",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "KOL_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Ajra",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0416",
+    "officeId": "KOL_OFF0416",
+    "officeName": "Kolhapur Circle, office",
+    "taluka": "Ajra",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "KOL_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Ajra",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "KOL_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Ajra",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "KOL_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Ajra",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0013",
+    "officeId": "KOL_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Bavda",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "KOL_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Bavda",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "KOL_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Bavda",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0419",
+    "officeId": "KOL_OFF0419",
+    "officeName": "Kolhapur Zone , office",
+    "taluka": "Bavda",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "KOL_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Bavda",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "KOL_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Bavda",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "KOL_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Bavda",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "KOL_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Bavda",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "KOL_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Bavda",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0416",
+    "officeId": "KOL_OFF0416",
+    "officeName": "Kolhapur Circle, office",
+    "taluka": "Bavda",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "KOL_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Bavda",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "KOL_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Bavda",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "KOL_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Bavda",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0013",
+    "officeId": "KOL_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Bhudargad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "KOL_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Bhudargad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "KOL_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Bhudargad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0419",
+    "officeId": "KOL_OFF0419",
+    "officeName": "Kolhapur Zone , office",
+    "taluka": "Bhudargad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "KOL_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Bhudargad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "KOL_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Bhudargad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "KOL_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Bhudargad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "KOL_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Bhudargad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "KOL_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Bhudargad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0416",
+    "officeId": "KOL_OFF0416",
+    "officeName": "Kolhapur Circle, office",
+    "taluka": "Bhudargad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "KOL_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Bhudargad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "KOL_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Bhudargad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "KOL_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Bhudargad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0013",
+    "officeId": "KOL_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Chandgad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "KOL_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Chandgad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "KOL_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Chandgad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0419",
+    "officeId": "KOL_OFF0419",
+    "officeName": "Kolhapur Zone , office",
+    "taluka": "Chandgad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "KOL_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Chandgad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "KOL_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Chandgad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "KOL_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Chandgad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "KOL_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Chandgad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "KOL_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Chandgad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0416",
+    "officeId": "KOL_OFF0416",
+    "officeName": "Kolhapur Circle, office",
+    "taluka": "Chandgad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "KOL_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Chandgad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "KOL_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Chandgad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "KOL_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Chandgad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0013",
+    "officeId": "KOL_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Gadhinglaj",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "KOL_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Gadhinglaj",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "KOL_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Gadhinglaj",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0419",
+    "officeId": "KOL_OFF0419",
+    "officeName": "Kolhapur Zone , office",
+    "taluka": "Gadhinglaj",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "KOL_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Gadhinglaj",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "KOL_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Gadhinglaj",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "KOL_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Gadhinglaj",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "KOL_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Gadhinglaj",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "KOL_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Gadhinglaj",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0396",
+    "officeId": "KOL_OFF0396",
+    "officeName": "Gadhinglaj Division",
+    "taluka": "Gadhinglaj",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0416",
+    "officeId": "KOL_OFF0416",
+    "officeName": "Kolhapur Circle, office",
+    "taluka": "Gadhinglaj",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "KOL_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Gadhinglaj",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "KOL_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Gadhinglaj",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "KOL_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Gadhinglaj",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0013",
+    "officeId": "KOL_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Hatkanangle",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "KOL_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Hatkanangle",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "KOL_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Hatkanangle",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0419",
+    "officeId": "KOL_OFF0419",
+    "officeName": "Kolhapur Zone , office",
+    "taluka": "Hatkanangle",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "KOL_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Hatkanangle",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "KOL_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Hatkanangle",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "KOL_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Hatkanangle",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "KOL_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Hatkanangle",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "KOL_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Hatkanangle",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0308",
+    "officeId": "KOL_OFF0308",
+    "officeName": "Echalkaranji Division",
+    "taluka": "Hatkanangle",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0416",
+    "officeId": "KOL_OFF0416",
+    "officeName": "Kolhapur Circle, office",
+    "taluka": "Hatkanangle",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "KOL_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Hatkanangle",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "KOL_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Hatkanangle",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "KOL_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Hatkanangle",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0013",
+    "officeId": "KOL_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Kagal",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "KOL_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Kagal",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "KOL_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Kagal",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0419",
+    "officeId": "KOL_OFF0419",
+    "officeName": "Kolhapur Zone , office",
+    "taluka": "Kagal",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "KOL_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Kagal",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "KOL_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Kagal",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "KOL_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Kagal",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "KOL_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Kagal",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "KOL_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Kagal",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0416",
+    "officeId": "KOL_OFF0416",
+    "officeName": "Kolhapur Circle, office",
+    "taluka": "Kagal",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "KOL_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Kagal",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "KOL_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Kagal",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "KOL_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Kagal",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0013",
+    "officeId": "KOL_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Karvir",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "KOL_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Karvir",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "KOL_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Karvir",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0419",
+    "officeId": "KOL_OFF0419",
+    "officeName": "Kolhapur Zone , office",
+    "taluka": "Karvir",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "KOL_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Karvir",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "KOL_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Karvir",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "KOL_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Karvir",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "KOL_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Karvir",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "KOL_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Karvir",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0416",
+    "officeId": "KOL_OFF0416",
+    "officeName": "Kolhapur Circle, office",
+    "taluka": "Karvir",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "KOL_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Karvir",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "KOL_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Karvir",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "KOL_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Karvir",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0013",
+    "officeId": "KOL_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Panhala",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "KOL_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Panhala",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "KOL_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Panhala",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0419",
+    "officeId": "KOL_OFF0419",
+    "officeName": "Kolhapur Zone , office",
+    "taluka": "Panhala",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "KOL_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Panhala",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "KOL_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Panhala",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "KOL_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Panhala",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "KOL_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Panhala",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "KOL_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Panhala",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0416",
+    "officeId": "KOL_OFF0416",
+    "officeName": "Kolhapur Circle, office",
+    "taluka": "Panhala",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "KOL_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Panhala",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "KOL_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Panhala",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "KOL_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Panhala",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0013",
+    "officeId": "KOL_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Radhanagari",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "KOL_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Radhanagari",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "KOL_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Radhanagari",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0419",
+    "officeId": "KOL_OFF0419",
+    "officeName": "Kolhapur Zone , office",
+    "taluka": "Radhanagari",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "KOL_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Radhanagari",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "KOL_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Radhanagari",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "KOL_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Radhanagari",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "KOL_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Radhanagari",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "KOL_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Radhanagari",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0416",
+    "officeId": "KOL_OFF0416",
+    "officeName": "Kolhapur Circle, office",
+    "taluka": "Radhanagari",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "KOL_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Radhanagari",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "KOL_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Radhanagari",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "KOL_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Radhanagari",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  }
+]

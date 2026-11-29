@@ -15,6 +15,7 @@ class AiAnalyzeRequestDto(BaseModel):
     reverseGeocodedAddress: Optional[str] = None
     latitude: Optional[float] = None
     longitude: Optional[float] = None
+    inlineImageBase64: Optional[str] = None
 
 
 class LlmClassificationSchema(BaseModel):

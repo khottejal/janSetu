@@ -1,0 +1,962 @@
+[
+  {
+    "officeCode": "OFF0013",
+    "officeId": "MUM_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Ward ABCD",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "MUM_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Ward ABCD",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "MUM_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Ward ABCD",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0035",
+    "officeId": "MUM_OFF0035",
+    "officeName": "Bhandup Zone, office",
+    "taluka": "Ward ABCD",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0115",
+    "officeId": "MUM_OFF0115",
+    "officeName": "Chatrapati Sambhaji Nagar Zone, office",
+    "taluka": "Ward ABCD",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "MUM_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Ward ABCD",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "MUM_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Ward ABCD",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "MUM_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Ward ABCD",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "MUM_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Ward ABCD",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "MUM_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Ward ABCD",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0611",
+    "officeId": "MUM_OFF0611",
+    "officeName": "Vashi Division",
+    "taluka": "Ward ABCD",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0482",
+    "officeId": "MUM_OFF0482",
+    "officeName": "Nerul Division",
+    "taluka": "Ward ABCD",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0484",
+    "officeId": "MUM_OFF0484",
+    "officeName": "Panvel U Division",
+    "taluka": "Ward ABCD",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "MUM_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Ward ABCD",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "MUM_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Ward ABCD",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "MUM_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Ward ABCD",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0013",
+    "officeId": "MUM_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Ward E",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "MUM_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Ward E",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "MUM_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Ward E",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0035",
+    "officeId": "MUM_OFF0035",
+    "officeName": "Bhandup Zone, office",
+    "taluka": "Ward E",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0115",
+    "officeId": "MUM_OFF0115",
+    "officeName": "Chatrapati Sambhaji Nagar Zone, office",
+    "taluka": "Ward E",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "MUM_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Ward E",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "MUM_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Ward E",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "MUM_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Ward E",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "MUM_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Ward E",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "MUM_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Ward E",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0611",
+    "officeId": "MUM_OFF0611",
+    "officeName": "Vashi Division",
+    "taluka": "Ward E",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0482",
+    "officeId": "MUM_OFF0482",
+    "officeName": "Nerul Division",
+    "taluka": "Ward E",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0484",
+    "officeId": "MUM_OFF0484",
+    "officeName": "Panvel U Division",
+    "taluka": "Ward E",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "MUM_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Ward E",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "MUM_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Ward E",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "MUM_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Ward E",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0013",
+    "officeId": "MUM_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Ward FNorth",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "MUM_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Ward FNorth",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "MUM_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Ward FNorth",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0035",
+    "officeId": "MUM_OFF0035",
+    "officeName": "Bhandup Zone, office",
+    "taluka": "Ward FNorth",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0115",
+    "officeId": "MUM_OFF0115",
+    "officeName": "Chatrapati Sambhaji Nagar Zone, office",
+    "taluka": "Ward FNorth",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "MUM_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Ward FNorth",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "MUM_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Ward FNorth",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "MUM_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Ward FNorth",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "MUM_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Ward FNorth",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "MUM_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Ward FNorth",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0611",
+    "officeId": "MUM_OFF0611",
+    "officeName": "Vashi Division",
+    "taluka": "Ward FNorth",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0482",
+    "officeId": "MUM_OFF0482",
+    "officeName": "Nerul Division",
+    "taluka": "Ward FNorth",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0484",
+    "officeId": "MUM_OFF0484",
+    "officeName": "Panvel U Division",
+    "taluka": "Ward FNorth",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "MUM_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Ward FNorth",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "MUM_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Ward FNorth",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "MUM_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Ward FNorth",
+    "districtCode": "MUM",
+    "districtName": "Mumbai City",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  }
+]

@@ -6,6 +6,7 @@ import { haversineMeters } from "../hooks/useGeolocation";
 import { useTranslator } from "../i18n/translations";
 import { supportCivicIssue } from "../services/issueApi";
 import { fetchActiveMapPins } from "../services/publicApi";
+import { reverseGeocodeLocation } from "../services/geocodeApi";
 import type {
   AuthUser,
   DepartmentCode,
@@ -42,7 +43,6 @@ export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
   gpsAccuracy,
   isWeakSignal,
   onRecenterGps,
-  onSimulateRegion,
   onOpenAuth,
   onOpenNewReport,
   onApiError,
@@ -66,14 +66,30 @@ export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
 
   const [previewPin, setPreviewPin] = useState<GeoJsonPinFeature | null>(null);
   const [focusCoords, setFocusCoords] = useState<[number, number] | null>(null);
+  const [areaSubtitle, setAreaSubtitle] = useState("📍 Detecting your area...");
+  const [filterDrawerOpen, setFilterDrawerOpen] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    reverseGeocodeLocation(userLat, userLng).then((place) => {
+      if (!active || !place) return;
+      const parts = [place.area, place.district || place.taluka].filter(Boolean);
+      if (parts.length > 0) {
+        setAreaSubtitle(`📍 ${parts.join(", ")}`);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [userLat, userLng]);
 
   const loadPins = useCallback(async () => {
     try {
       const col = await fetchActiveMapPins({
-        minLat: 17.5,
-        maxLat: 19.6,
-        minLng: 72.5,
-        maxLng: 74.8,
+        minLat: 6.0,
+        maxLat: 37.5,
+        minLng: 68.0,
+        maxLng: 98.0,
         zoom: 14,
         category: categoryFilter,
       });
@@ -93,8 +109,8 @@ export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
               (f) =>
                 f.properties.semanticIssueId ===
                 prev.properties.semanticIssueId
-            ) ?? activeOnly[0] ?? null
-          : activeOnly[0] ?? null
+            ) ?? null
+          : null
       );
     } catch (err) {
       const parsed = extractApiError(err);
@@ -107,35 +123,55 @@ export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
   }, [loadPins, refreshSignal]);
 
   const filteredPins = useMemo(() => {
-    return pins.filter((pin) => {
-      const st = pin.properties.status;
-      if (statusFilter === "OPEN" && st !== "REPORTED" && st !== "REOPENED") {
-        return false;
-      }
-      if (
-        statusFilter === "IN_PROGRESS" &&
-        st !== "WORK_ASSIGNED" &&
-        st !== "WORK_IN_PROGRESS" &&
-        st !== "REDIRECTED"
-      ) {
-        return false;
-      }
-      if (statusFilter === "VERIFY_VOTE" && st !== "PENDING_CITIZEN_VOTE") {
-        return false;
-      }
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase();
-        const hay = `${pin.properties.semanticIssueId} ${pin.properties.subcategory} ${pin.properties.reportedAddress} ${pin.properties.responsibleOffice}`.toLowerCase();
-        return hay.includes(q);
-      }
-      return true;
-    });
-  }, [pins, statusFilter, searchQuery]);
+    return pins
+      .filter((pin) => {
+        const st = pin.properties.status;
+        if (statusFilter === "OPEN" && st !== "REPORTED" && st !== "REOPENED") {
+          return false;
+        }
+        if (
+          statusFilter === "IN_PROGRESS" &&
+          st !== "WORK_ASSIGNED" &&
+          st !== "WORK_IN_PROGRESS" &&
+          st !== "REDIRECTED"
+        ) {
+          return false;
+        }
+        if (statusFilter === "VERIFY_VOTE" && st !== "PENDING_CITIZEN_VOTE") {
+          return false;
+        }
+        if (searchQuery.trim()) {
+          const q = searchQuery.toLowerCase();
+          const hay = `${pin.properties.semanticIssueId} ${pin.properties.subcategory} ${pin.properties.reportedAddress} ${pin.properties.responsibleOffice}`.toLowerCase();
+          return hay.includes(q);
+        }
+        return true;
+      })
+      .sort((a, b) => {
+        const dA = haversineMeters(
+          userLat,
+          userLng,
+          a.geometry.coordinates[1],
+          a.geometry.coordinates[0]
+        );
+        const dB = haversineMeters(
+          userLat,
+          userLng,
+          b.geometry.coordinates[1],
+          b.geometry.coordinates[0]
+        );
+        return dA - dB;
+      });
+  }, [pins, statusFilter, searchQuery, userLat, userLng]);
 
-  const isRuralActive = userLat < 18.6 && userLng > 73.7;
-  const jurisdictionSubtitle = isRuralActive
-    ? "🌾 Barad GP, Satara ZP (Rural)"
-    : "📍 Ward K-West, BMC (Urban)";
+  useEffect(() => {
+    if (categoryFilter === "ALL" && statusFilter === "ALL") return;
+    setFilterDrawerOpen(true);
+    if (filteredPins.length > 0) {
+      const [lng, lat] = filteredPins[0].geometry.coordinates;
+      setFocusCoords([lat, lng]);
+    }
+  }, [categoryFilter, statusFilter, filteredPins]);
 
   const handleQuickSupport = async (semanticId: string) => {
     if (!user) {
@@ -174,29 +210,11 @@ export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
       <StitchHeader
         variant="tab"
         title={t("appName")}
-        subtitle={jurisdictionSubtitle}
+        subtitle={areaSubtitle}
         locale={locale}
         onLocaleChange={onLocaleChange}
         user={user}
         onOpenAuth={() => onOpenAuth()}
-        rightSlot={
-          <button
-            type="button"
-            onClick={() => {
-              if (isRuralActive) {
-                onSimulateRegion(19.119842, 72.846512, 8.4);
-                setFocusCoords([19.119842, 72.846512]);
-              } else {
-                onSimulateRegion(17.9912, 74.4321, 14.0);
-                setFocusCoords([17.9912, 74.4321]);
-              }
-            }}
-            title="Switch Urban Mumbai / Rural Satara Pilot"
-            className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low text-primary text-[11px] font-semibold hover:bg-surface-container"
-          >
-            {isRuralActive ? "Switch Urban" : "Preview Rural"}
-          </button>
-        }
       />
 
       {/* Main Map / List Viewport (between fixed h-16 header and h-20 bottom dock) */}
@@ -302,6 +320,22 @@ export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
                 </span>
               </div>
 
+              <select
+                aria-label="Filter by status"
+                value={statusFilter}
+                onChange={(e) =>
+                  setStatusFilter(
+                    e.target.value as "ALL" | "OPEN" | "IN_PROGRESS" | "VERIFY_VOTE"
+                  )
+                }
+                className="h-12 px-3 rounded-xl bg-surface-container-lowest/95 backdrop-blur-md text-on-surface text-xs font-semibold shadow-lg shrink-0 focus:outline-none"
+              >
+                <option value="ALL">All Status</option>
+                <option value="OPEN">{t("filterOpen")}</option>
+                <option value="IN_PROGRESS">{t("filterInProgress")}</option>
+                <option value="VERIFY_VOTE">{t("filterVerifyVote")}</option>
+              </select>
+
               <button
                 type="button"
                 onClick={() =>
@@ -318,21 +352,18 @@ export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
               </button>
             </div>
 
-            {/* Category + Status Filter Chips */}
+            {/* Category Filter Chips (Segregated from Status) */}
             <div className="pointer-events-auto flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
               <button
                 type="button"
-                onClick={() => {
-                  setCategoryFilter("ALL");
-                  setStatusFilter("ALL");
-                }}
+                onClick={() => setCategoryFilter("ALL")}
                 className={`shrink-0 h-9 px-4 rounded-full text-xs font-semibold shadow-sm transition-all ${
-                  categoryFilter === "ALL" && statusFilter === "ALL"
+                  categoryFilter === "ALL"
                     ? "bg-primary text-on-primary"
                     : "bg-surface-container-lowest/95 text-on-surface hover:bg-surface-container-low"
                 }`}
               >
-                All Issues
+                All Categories
               </button>
 
               {CATEGORY_LIST.map((cat) => (
@@ -351,29 +382,6 @@ export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
                   }`}
                 >
                   {t(cat.labelKey)}
-                </button>
-              ))}
-
-              {(
-                [
-                  { id: "OPEN", labelKey: "filterOpen" },
-                  { id: "IN_PROGRESS", labelKey: "filterInProgress" },
-                  { id: "VERIFY_VOTE", labelKey: "filterVerifyVote" },
-                ] as const
-              ).map((st) => (
-                <button
-                  key={st.id}
-                  type="button"
-                  onClick={() =>
-                    setStatusFilter((prev) => (prev === st.id ? "ALL" : st.id))
-                  }
-                  className={`shrink-0 h-9 px-4 rounded-full text-xs font-semibold shadow-sm transition-all ${
-                    statusFilter === st.id
-                      ? "bg-secondary text-on-secondary"
-                      : "bg-surface-container-lowest/95 text-on-surface hover:bg-surface-container-low"
-                  }`}
-                >
-                  {t(st.labelKey)}
                 </button>
               ))}
             </div>
@@ -396,11 +404,90 @@ export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
             )}
           </div>
 
-          {/* Exact Stitch Bottom #issue-preview-sheet Card */}
+          {/* Nearest Matching Issues Drawer when Category or Status Filter is active */}
+          {viewMode === "MAP" &&
+            !previewPin &&
+            (categoryFilter !== "ALL" || statusFilter !== "ALL") && (
+              <div className="absolute bottom-4 left-4 right-4 z-30 max-w-lg mx-auto bg-surface-container-lowest/95 backdrop-blur-md rounded-2xl shadow-xl border border-outline-variant/40 overflow-hidden">
+                <div className="flex items-center justify-between px-4 py-2.5 border-b border-outline-variant/30">
+                  <span className="text-xs font-bold text-on-surface">
+                    Nearest Matching Issues ({filteredPins.length})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setFilterDrawerOpen((o) => !o)}
+                    className="text-xs font-semibold text-secondary px-2 py-0.5 rounded-lg hover:bg-secondary-container/40"
+                  >
+                    {filterDrawerOpen ? "Hide" : "Show"}
+                  </button>
+                </div>
+                {filterDrawerOpen && (
+                  <div className="max-h-52 overflow-y-auto divide-y divide-outline-variant/25">
+                    {filteredPins.length === 0 ? (
+                      <div className="px-4 py-5 text-center text-xs text-on-surface-variant">
+                        No issues found for this filter near your location.
+                      </div>
+                    ) : (
+                      filteredPins.map((pin) => {
+                        const dist = Math.round(
+                          haversineMeters(
+                            userLat,
+                            userLng,
+                            pin.geometry.coordinates[1],
+                            pin.geometry.coordinates[0]
+                          )
+                        );
+                        return (
+                          <button
+                            key={pin.properties.semanticIssueId}
+                            type="button"
+                            onClick={() => handleSelectPin(pin)}
+                            className="w-full text-left px-4 py-2.5 hover:bg-surface-container-low flex items-center gap-3 transition-colors"
+                          >
+                            <img
+                              src={pin.properties.thumbnailUrl}
+                              alt={pin.properties.subcategory}
+                              className="w-11 h-11 rounded-lg object-cover shrink-0 bg-surface-container"
+                            />
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="text-xs font-bold text-on-surface truncate">
+                                  {pin.properties.subcategory}
+                                </span>
+                                <StatusBadge status={pin.properties.status} compact />
+                              </div>
+                              <p className="text-[11px] text-on-surface-variant truncate">
+                                {pin.properties.reportedAddress}
+                              </p>
+                              <span className="text-[11px] font-mono text-secondary font-semibold">
+                                {dist < 1000
+                                  ? `${dist}m away`
+                                  : `${(dist / 1000).toFixed(1)} km away`}
+                              </span>
+                            </div>
+                          </button>
+                        );
+                      })
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+
+          {/* Dismissible Bottom Issue Preview Sheet (only when a pin is tapped) */}
           {viewMode === "MAP" && previewPin && (
             <div className="absolute bottom-4 left-4 right-4 z-30 max-w-lg mx-auto bg-surface-container-lowest rounded-xl shadow-xl p-4 transition-all">
-              <div className="w-full flex justify-center pb-2">
+              <div className="w-full flex items-center justify-between pb-2">
+                <span className="w-6" />
                 <span className="w-10 h-1 rounded-full bg-outline-variant" />
+                <button
+                  type="button"
+                  aria-label="Close preview"
+                  onClick={() => setPreviewPin(null)}
+                  className="w-6 h-6 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low"
+                >
+                  <span className="material-symbols-outlined text-[16px]">close</span>
+                </button>
               </div>
 
               <div className="flex items-start gap-4">

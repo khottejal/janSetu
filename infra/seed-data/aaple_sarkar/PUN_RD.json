@@ -1,0 +1,738 @@
+[
+  {
+    "officeCode": "OFF0337",
+    "officeId": "PUN_OFF0337",
+    "officeName": "Executive Engineer(NH),Pune Office",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0541",
+    "officeId": "PUN_OFF0541",
+    "officeName": "Superintending Engineer(NH),Pune Office",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0340",
+    "officeId": "PUN_OFF0340",
+    "officeName": "Executive Engineer(Road),Ambegaon Office",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0553",
+    "officeId": "PUN_OFF0553",
+    "officeName": "Superintending Engineer,Pune Office",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0143",
+    "officeId": "PUN_OFF0143",
+    "officeName": "Chief Engineer,Pune Office (PWD)",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0431",
+    "officeId": "PUN_OFF0431",
+    "officeName": "MD-MSRDC",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0440",
+    "officeId": "PUN_OFF0440",
+    "officeName": "Maharashtra State Road Development Corporation LTD, Camp Officer Pune",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0430",
+    "officeId": "PUN_OFF0430",
+    "officeName": "MD , MSIDC",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0106",
+    "officeId": "PUN_OFF0106",
+    "officeName": "C.E. Nh Mumbai",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0488",
+    "officeId": "PUN_OFF0488",
+    "officeName": "Public Works Department, Mantralaya",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "AMB",
+    "officeId": "PUN_AMB",
+    "officeName": "Block Development Officer,Ambegaon Office",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Rural Development",
+    "hierarchyType": "RURAL",
+    "areaType": "Rural",
+    "sampleIssues": [
+      "Pradhan Mantri Gram Sadak Yojana",
+      "Road Issues under village"
+    ]
+  },
+  {
+    "officeCode": "OFF0147",
+    "officeId": "PUN_OFF0147",
+    "officeName": "Chief Executive Officer,Pune Office",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Rural Development",
+    "hierarchyType": "RURAL",
+    "areaType": "Rural (provisional)",
+    "sampleIssues": [
+      "Pradhan Mantri Gram Sadak Yojana",
+      "Road Issues under village"
+    ]
+  },
+  {
+    "officeCode": "OFF0282",
+    "officeId": "PUN_OFF0282",
+    "officeName": "Divisional Commissioner,Pune Office",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Rural Development",
+    "hierarchyType": "RURAL",
+    "areaType": "Rural (provisional)",
+    "sampleIssues": [
+      "Pradhan Mantri Gram Sadak Yojana",
+      "Road Issues under village"
+    ]
+  },
+  {
+    "officeCode": "OFF0503",
+    "officeId": "PUN_OFF0503",
+    "officeName": "Rural Development & Panchayat Raj Department, Mantralaya",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Rural Development",
+    "hierarchyType": "RURAL",
+    "areaType": "Rural (provisional)",
+    "sampleIssues": [
+      "Pradhan Mantri Gram Sadak Yojana",
+      "Road Issues under village"
+    ]
+  },
+  {
+    "officeCode": "OFF0337",
+    "officeId": "PUN_OFF0337",
+    "officeName": "Executive Engineer(NH),Pune Office",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0541",
+    "officeId": "PUN_OFF0541",
+    "officeName": "Superintending Engineer(NH),Pune Office",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0342",
+    "officeId": "PUN_OFF0342",
+    "officeName": "Executive Engineer(Road),Baramati Office",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0553",
+    "officeId": "PUN_OFF0553",
+    "officeName": "Superintending Engineer,Pune Office",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0143",
+    "officeId": "PUN_OFF0143",
+    "officeName": "Chief Engineer,Pune Office (PWD)",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0431",
+    "officeId": "PUN_OFF0431",
+    "officeName": "MD-MSRDC",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0440",
+    "officeId": "PUN_OFF0440",
+    "officeName": "Maharashtra State Road Development Corporation LTD, Camp Officer Pune",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0430",
+    "officeId": "PUN_OFF0430",
+    "officeName": "MD , MSIDC",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0106",
+    "officeId": "PUN_OFF0106",
+    "officeName": "C.E. Nh Mumbai",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0488",
+    "officeId": "PUN_OFF0488",
+    "officeName": "Public Works Department, Mantralaya",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "BAR",
+    "officeId": "PUN_BAR",
+    "officeName": "Block Development Officer,Baramati Office",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Rural Development",
+    "hierarchyType": "RURAL",
+    "areaType": "Rural",
+    "sampleIssues": [
+      "Pradhan Mantri Gram Sadak Yojana",
+      "Road Issues under village"
+    ]
+  },
+  {
+    "officeCode": "OFF0147",
+    "officeId": "PUN_OFF0147",
+    "officeName": "Chief Executive Officer,Pune Office",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Rural Development",
+    "hierarchyType": "RURAL",
+    "areaType": "Rural (provisional)",
+    "sampleIssues": [
+      "Pradhan Mantri Gram Sadak Yojana",
+      "Road Issues under village"
+    ]
+  },
+  {
+    "officeCode": "OFF0282",
+    "officeId": "PUN_OFF0282",
+    "officeName": "Divisional Commissioner,Pune Office",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Rural Development",
+    "hierarchyType": "RURAL",
+    "areaType": "Rural (provisional)",
+    "sampleIssues": [
+      "Pradhan Mantri Gram Sadak Yojana",
+      "Road Issues under village"
+    ]
+  },
+  {
+    "officeCode": "OFF0503",
+    "officeId": "PUN_OFF0503",
+    "officeName": "Rural Development & Panchayat Raj Department, Mantralaya",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Rural Development",
+    "hierarchyType": "RURAL",
+    "areaType": "Rural (provisional)",
+    "sampleIssues": [
+      "Pradhan Mantri Gram Sadak Yojana",
+      "Road Issues under village"
+    ]
+  },
+  {
+    "officeCode": "OFF0337",
+    "officeId": "PUN_OFF0337",
+    "officeName": "Executive Engineer(NH),Pune Office",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0541",
+    "officeId": "PUN_OFF0541",
+    "officeName": "Superintending Engineer(NH),Pune Office",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0344",
+    "officeId": "PUN_OFF0344",
+    "officeName": "Executive Engineer(Road),Bhor Office",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0553",
+    "officeId": "PUN_OFF0553",
+    "officeName": "Superintending Engineer,Pune Office",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0143",
+    "officeId": "PUN_OFF0143",
+    "officeName": "Chief Engineer,Pune Office (PWD)",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0431",
+    "officeId": "PUN_OFF0431",
+    "officeName": "MD-MSRDC",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0440",
+    "officeId": "PUN_OFF0440",
+    "officeName": "Maharashtra State Road Development Corporation LTD, Camp Officer Pune",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0430",
+    "officeId": "PUN_OFF0430",
+    "officeName": "MD , MSIDC",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0106",
+    "officeId": "PUN_OFF0106",
+    "officeName": "C.E. Nh Mumbai",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  },
+  {
+    "officeCode": "OFF0488",
+    "officeId": "PUN_OFF0488",
+    "officeName": "Public Works Department, Mantralaya",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "RD",
+    "department": "Public Works",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "Build new roads",
+      "Permissions to Right of way",
+      "Recommendations for highway road to the Central Government / Department of National Highway Authority",
+      "Road building through privatization",
+      "Roads and bridges- Repairs, maintenance and collection of tolls"
+    ]
+  }
+]

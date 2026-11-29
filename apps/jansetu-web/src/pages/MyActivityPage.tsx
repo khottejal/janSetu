@@ -33,10 +33,10 @@ export const MyActivityPage: React.FC<MyActivityPageProps> = ({
     setLoading(true);
     try {
       const res = await fetchActiveMapPins({
-        minLat: 17.5,
-        maxLat: 19.6,
-        minLng: 72.5,
-        maxLng: 74.8,
+        minLat: 6.0,
+        maxLat: 37.5,
+        minLng: 68.0,
+        maxLng: 98.0,
         zoom: 14,
       });
       setPins(res.features);

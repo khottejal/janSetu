@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import type { AuthUser, Locale } from "../types/api";
+import { fetchActiveMapPins } from "../services/publicApi";
+import type { AuthUser, GeoJsonPinFeature, Locale } from "../types/api";
 import { StitchHeader } from "../components/common/BrandHeader";
 
 interface NotificationsPageProps {
@@ -20,71 +21,103 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({
   const [filter, setFilter] = useState<"all" | "action" | "updates">("all");
   const [markedRead, setMarkedRead] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [pins, setPins] = useState<GeoJsonPinFeature[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    fetchActiveMapPins({
+      minLat: 6.0,
+      maxLat: 37.5,
+      minLng: 68.0,
+      maxLng: 98.0,
+      zoom: 14,
+    })
+      .then((res) => {
+        if (active) setPins(res.features || []);
+      })
+      .catch(() => {
+        if (active) setPins([]);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const triggerToast = (msg: string) => {
     setToastMsg(msg);
     window.setTimeout(() => setToastMsg(null), 2400);
   };
 
-  const notifications = [
-    {
-      id: "n2",
-      category: "action" as const,
-      statusLabel: "Action Needed",
-      dotColor: "bg-secondary",
-      badgeTextColor: "text-secondary",
-      iconBg: "bg-secondary-container",
-      iconColor: "text-on-secondary-container",
-      icon: "verified",
-      time: "38h left",
-      title: "Resolution Evidence Uploaded for MUM-KW-RD-2026-0042",
-      body: "JE Santosh Jadhav uploaded geofenced Before/After proof (1.2m). Cast your >50% democratic verification vote now.",
-      semanticId: "MUM-KW-RD-2026-0042",
-      isVerifyAction: true,
-    },
-    {
-      id: "n1",
-      category: "updates" as const,
-      statusLabel: "In Progress",
-      dotColor: "bg-on-tertiary-container",
-      badgeTextColor: "text-on-tertiary-fixed-variant",
-      iconBg: "bg-tertiary-fixed",
-      iconColor: "text-on-tertiary-fixed-variant",
-      icon: "engineering",
-      time: "2 hours ago",
-      title: "Work Started on MUM-NH48-RD-2026-0004",
-      body: "NHAI Project Implementation Unit (WEH) delegated the highway expansion joint repair to JE Vikram Sawant.",
-      semanticId: "MUM-NH48-RD-2026-0004",
-    },
-    {
-      id: "n3",
-      category: "updates" as const,
-      statusLabel: "Routed",
-      dotColor: "bg-surface-tint",
-      badgeTextColor: "text-surface-tint",
-      iconBg: "bg-primary-fixed",
-      iconColor: "text-on-primary-fixed-variant",
-      icon: "alt_route",
-      time: "Yesterday",
-      title: "Issue Routed to Satara Zilla Parishad",
-      body: "Rural report SAT-PH-RD-2026-0008 (Barad GP Culvert) was AI-analysed and dispatched simultaneously to EE Rural Roads & BDO Phaltan.",
-      semanticId: "SAT-PH-RD-2026-0008",
-    },
-    {
-      id: "n4",
-      category: "updates" as const,
-      statusLabel: "Reopened",
-      dotColor: "bg-error",
-      badgeTextColor: "text-error",
-      iconBg: "bg-error-container",
-      iconColor: "text-on-error-container",
-      icon: "replay",
-      time: "2 hours ago",
-      title: "Citizen Majority Rejected MUM-KW-DS-2026-0012",
-      body: "75% voted Still Broken. Pin stays flashing red on the map and AI SLA timer has restarted.",
-      semanticId: "MUM-KW-DS-2026-0012",
-    },
-  ];
+  const notifications = pins.map((pin) => {
+    const p = pin.properties;
+    const isVote = p.status === "PENDING_CITIZEN_VOTE";
+    const isReopened = p.status === "REOPENED";
+    const isWork =
+      p.status === "WORK_ASSIGNED" ||
+      p.status === "WORK_IN_PROGRESS" ||
+      p.status === "REDIRECTED";
+    return {
+      id: p.semanticIssueId,
+      category: isVote ? ("action" as const) : ("updates" as const),
+      statusLabel: isVote
+        ? "Action Needed"
+        : isReopened
+        ? "Reopened"
+        : isWork
+        ? "In Progress"
+        : "Routed",
+      dotColor: isVote
+        ? "bg-secondary"
+        : isReopened
+        ? "bg-error"
+        : isWork
+        ? "bg-on-tertiary-container"
+        : "bg-surface-tint",
+      badgeTextColor: isVote
+        ? "text-secondary"
+        : isReopened
+        ? "text-error"
+        : isWork
+        ? "text-on-tertiary-fixed-variant"
+        : "text-surface-tint",
+      iconBg: isVote
+        ? "bg-secondary-container"
+        : isReopened
+        ? "bg-error-container"
+        : isWork
+        ? "bg-tertiary-fixed"
+        : "bg-primary-fixed",
+      iconColor: isVote
+        ? "text-on-secondary-container"
+        : isReopened
+        ? "text-on-error-container"
+        : isWork
+        ? "text-on-tertiary-fixed-variant"
+        : "text-on-primary-fixed-variant",
+      icon: isVote
+        ? "verified"
+        : isReopened
+        ? "replay"
+        : isWork
+        ? "engineering"
+        : "alt_route",
+      time: new Date(p.createdAt).toLocaleDateString(),
+      title: isVote
+        ? `Resolution Evidence Uploaded for ${p.semanticIssueId}`
+        : `${p.subcategory} • ${p.semanticIssueId}`,
+      body: isVote
+        ? `Verify repair at ${p.reportedAddress} and cast your democratic vote.`
+        : `Assigned to ${p.responsibleOffice} (${p.reportedAddress}).`,
+      semanticId: p.semanticIssueId,
+      isVerifyAction: isVote,
+    };
+  });
+
+  const actionCount = notifications.filter((n) => n.category === "action").length;
 
   const visibleCards = notifications.filter((n) =>
     filter === "all" ? true : n.category === filter
@@ -107,8 +140,8 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
             {[
-              { id: "all", label: "All (4)" },
-              { id: "action", label: "Action Needed (1)" },
+              { id: "all", label: `All (${notifications.length})` },
+              { id: "action", label: `Action Needed (${actionCount})` },
               { id: "updates", label: "Updates" },
             ].map((f) => (
               <button
@@ -141,9 +174,23 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({
           </button>
         </div>
 
-        {/* Exact Stitch Notification Cards */}
+        {/* Notification Cards */}
         <div className="flex flex-col gap-3">
-          {visibleCards.map((card) => (
+          {loading ? (
+            <div className="rounded-xl bg-surface-container-lowest p-6 text-center text-xs text-on-surface-variant">
+              Loading notifications...
+            </div>
+          ) : visibleCards.length === 0 ? (
+            <div className="rounded-xl bg-surface-container-lowest p-6 text-center space-y-1">
+              <p className="text-sm font-semibold text-on-surface">
+                No notifications yet
+              </p>
+              <p className="text-xs text-on-surface-variant">
+                Updates on issues you report or follow will appear here.
+              </p>
+            </div>
+          ) : (
+            visibleCards.map((card) => (
             <article
               key={card.id}
               onClick={() => navigate(`/issue/${card.semanticId}`)}
@@ -211,9 +258,10 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({
                 )}
               </div>
             </article>
-          ))}
+            ))
+          )}
 
-          {/* You're all caught up footer card (Stitch notifications.html) */}
+          {/* You're all caught up footer card */}
           <div className="mt-2 bg-surface-container-low rounded-xl p-4 flex items-center gap-3.5">
             <div className="w-10 h-10 rounded-full bg-secondary/15 text-secondary flex items-center justify-center shrink-0">
               <span className="material-symbols-outlined text-[22px]">
@@ -225,7 +273,7 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({
                 You&apos;re all caught up
               </span>
               <span className="text-xs text-on-surface-variant">
-                We&apos;ll send SMS &amp; PWA alerts whenever Ward K-West or Satara ZP updates your tickets.
+                We&apos;ll send SMS &amp; PWA alerts whenever your local civic office updates your tickets.
               </span>
             </div>
           </div>

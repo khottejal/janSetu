@@ -1,0 +1,1022 @@
+[
+  {
+    "officeCode": "OFF0013",
+    "officeId": "PUN_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "PUN_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "PUN_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0494",
+    "officeId": "PUN_OFF0494",
+    "officeName": "Pune Zone, office",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0034",
+    "officeId": "PUN_OFF0034",
+    "officeName": "Baramati Zone, office",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "PUN_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "PUN_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "PUN_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "PUN_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "PUN_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0538",
+    "officeId": "PUN_OFF0538",
+    "officeName": "Superintending Engineer Ganeshkhind Circle",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0489",
+    "officeId": "PUN_OFF0489",
+    "officeName": "Pune Circle, office",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0495",
+    "officeId": "PUN_OFF0495",
+    "officeName": "Rastapeth Circle, office",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "PUN_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "PUN_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "PUN_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0013",
+    "officeId": "PUN_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "PUN_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "PUN_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0494",
+    "officeId": "PUN_OFF0494",
+    "officeName": "Pune Zone, office",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0034",
+    "officeId": "PUN_OFF0034",
+    "officeName": "Baramati Zone, office",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "PUN_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "PUN_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "PUN_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "PUN_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "PUN_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0504",
+    "officeId": "PUN_OFF0504",
+    "officeName": "SASWAD DIVISION",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0030",
+    "officeId": "PUN_OFF0030",
+    "officeName": "BARAMATI DIVISION",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0033",
+    "officeId": "PUN_OFF0033",
+    "officeName": "Baramati Circle",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0538",
+    "officeId": "PUN_OFF0538",
+    "officeName": "Superintending Engineer Ganeshkhind Circle",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0489",
+    "officeId": "PUN_OFF0489",
+    "officeName": "Pune Circle, office",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0495",
+    "officeId": "PUN_OFF0495",
+    "officeName": "Rastapeth Circle, office",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "PUN_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "PUN_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "PUN_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0013",
+    "officeId": "PUN_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "PUN_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "PUN_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0494",
+    "officeId": "PUN_OFF0494",
+    "officeName": "Pune Zone, office",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0034",
+    "officeId": "PUN_OFF0034",
+    "officeName": "Baramati Zone, office",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "PUN_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "PUN_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "PUN_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "PUN_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "PUN_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0538",
+    "officeId": "PUN_OFF0538",
+    "officeName": "Superintending Engineer Ganeshkhind Circle",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0489",
+    "officeId": "PUN_OFF0489",
+    "officeName": "Pune Circle, office",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0495",
+    "officeId": "PUN_OFF0495",
+    "officeName": "Rastapeth Circle, office",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "PUN_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "PUN_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "PUN_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Bhor",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  }
+]

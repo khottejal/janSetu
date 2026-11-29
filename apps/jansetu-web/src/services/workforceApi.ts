@@ -77,6 +77,22 @@ export async function delegateWorkOrder(params: {
   return res.data.data;
 }
 
+export async function postWorkforceProgressUpdate(params: {
+  semanticIssueId: string;
+  status: string;
+  note: string;
+  actorName?: string;
+}) {
+  if (!isBackendConfigured()) {
+    return { semanticIssueId: params.semanticIssueId, status: params.status };
+  }
+  const res = await apiClient.post(
+    `/v1/workforce/issues/${params.semanticIssueId}/progress`,
+    { status: params.status, note: params.note, actorName: params.actorName }
+  );
+  return res.data.data;
+}
+
 export async function raiseRedFlag(params: {
   semanticIssueId: string;
   reasonCode: string;

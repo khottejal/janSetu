@@ -1,0 +1,34 @@
+[
+  {
+    "officeCode": "OFF0324",
+    "officeId": "PUN_OFF0324",
+    "officeName": "EnvironmentDepartment,Mantralaya",
+    "taluka": "Ambegaon",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "SW",
+    "department": "Environment",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Waste management (urban solid waste, hazardous e-waste, plastic bags, bio-medical solid waste, etc.)."
+    ]
+  },
+  {
+    "officeCode": "OFF0324",
+    "officeId": "PUN_OFF0324",
+    "officeName": "EnvironmentDepartment,Mantralaya",
+    "taluka": "Baramati",
+    "districtCode": "PUN",
+    "districtName": "Pune",
+    "stateCode": "MH",
+    "deptCode": "SW",
+    "department": "Environment",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Waste management (urban solid waste, hazardous e-waste, plastic bags, bio-medical solid waste, etc.)."
+    ]
+  }
+]

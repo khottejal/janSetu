@@ -176,6 +176,7 @@ export class IssueServiceImpl implements IIssueService {
       departmentCode: ai.departmentCode,
       departmentName: routed.departmentName,
       subcategory: ai.subcategory,
+      severity: ai.severity,
       infrastructureAssetHint: ai.infrastructureAssetHint,
       predictedOfficeType: ai.predictedOfficeType,
       officeId: routed.officeId,
@@ -406,7 +407,7 @@ export class IssueServiceImpl implements IIssueService {
       uploadedBy: userId,
       createdAt: new Date().toISOString(),
     });
-    return { semanticIssueId, evidenceCount };
+    return { semanticIssueId, evidenceCount, supportCount: issue.supportCount };
   }
 
   private async toIssueDto(entity: IssueMasterEntity): Promise<IssueDto> {
@@ -433,6 +434,7 @@ export class IssueServiceImpl implements IIssueService {
       aiResolutionDeadline: entity.aiResolutionDeadline,
       aiRoutingReasoning: entity.aiRoutingReasoning,
       hierarchyType: entity.hierarchyType,
+      districtName: entity.districtName,
       responsibleOffice: entity.officeName,
       officeId: entity.officeId,
       resolutionSource: entity.resolutionSource,

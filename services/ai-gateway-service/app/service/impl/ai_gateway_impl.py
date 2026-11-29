@@ -1,3 +1,4 @@
+import base64
 import os
 from typing import List
 import boto3
@@ -41,10 +42,13 @@ class AiGatewayServiceImpl(IAiGatewayService):
         return frames
 
     def analyze_civic_media(self, dto: AiAnalyzeRequestDto) -> AiPerceptionResultDto:
-        if not dto.keyframeKeys:
-            raise ValueError("No keyframeKeys provided for AI inspection.")
-
-        jpeg_frames = self._download_jpeg_frames(dto.s3Bucket, dto.keyframeKeys)
+        if dto.inlineImageBase64:
+            raw = base64.b64decode(dto.inlineImageBase64)
+            jpeg_frames = [ensure_jpeg_bytes(raw)]
+        else:
+            if not dto.keyframeKeys:
+                raise ValueError("No keyframeKeys provided for AI inspection.")
+            jpeg_frames = self._download_jpeg_frames(dto.s3Bucket, dto.keyframeKeys)
         primary_jpeg = jpeg_frames[0]
 
         # Stage 1: Amazon Rekognition Guardrails (blocks NSFW & selfies/food/screens)

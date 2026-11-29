@@ -1,0 +1,2442 @@
+[
+  {
+    "officeCode": "OFF0013",
+    "officeId": "SAN_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Atpadi",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "SAN_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Atpadi",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "SAN_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Atpadi",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "SAN_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Atpadi",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "SAN_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Atpadi",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "SAN_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Atpadi",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "SAN_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Atpadi",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "SAN_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Atpadi",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0513",
+    "officeId": "SAN_OFF0513",
+    "officeName": "Sangli Circle, office",
+    "taluka": "Atpadi",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "SAN_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Atpadi",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "SAN_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Atpadi",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "SAN_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Atpadi",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0013",
+    "officeId": "SAN_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Jat",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "SAN_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Jat",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "SAN_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Jat",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "SAN_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Jat",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "SAN_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Jat",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "SAN_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Jat",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "SAN_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Jat",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "SAN_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Jat",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0513",
+    "officeId": "SAN_OFF0513",
+    "officeName": "Sangli Circle, office",
+    "taluka": "Jat",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "SAN_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Jat",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "SAN_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Jat",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "SAN_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Jat",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0013",
+    "officeId": "SAN_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Kadegaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "SAN_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Kadegaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "SAN_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Kadegaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "SAN_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Kadegaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "SAN_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Kadegaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "SAN_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Kadegaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "SAN_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Kadegaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "SAN_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Kadegaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0513",
+    "officeId": "SAN_OFF0513",
+    "officeName": "Sangli Circle, office",
+    "taluka": "Kadegaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "SAN_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Kadegaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "SAN_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Kadegaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "SAN_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Kadegaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0013",
+    "officeId": "SAN_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Kavathemahankal",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "SAN_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Kavathemahankal",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "SAN_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Kavathemahankal",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "SAN_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Kavathemahankal",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "SAN_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Kavathemahankal",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "SAN_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Kavathemahankal",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "SAN_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Kavathemahankal",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "SAN_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Kavathemahankal",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0415",
+    "officeId": "SAN_OFF0415",
+    "officeName": "Kavathemahakal Division",
+    "taluka": "Kavathemahankal",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0513",
+    "officeId": "SAN_OFF0513",
+    "officeName": "Sangli Circle, office",
+    "taluka": "Kavathemahankal",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "SAN_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Kavathemahankal",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "SAN_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Kavathemahankal",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "SAN_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Kavathemahankal",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0013",
+    "officeId": "SAN_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Khanapur",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "SAN_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Khanapur",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "SAN_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Khanapur",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "SAN_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Khanapur",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "SAN_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Khanapur",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "SAN_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Khanapur",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "SAN_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Khanapur",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "SAN_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Khanapur",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0513",
+    "officeId": "SAN_OFF0513",
+    "officeName": "Sangli Circle, office",
+    "taluka": "Khanapur",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "SAN_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Khanapur",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "SAN_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Khanapur",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "SAN_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Khanapur",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0013",
+    "officeId": "SAN_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Miraj",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "SAN_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Miraj",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "SAN_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Miraj",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "SAN_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Miraj",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "SAN_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Miraj",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "SAN_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Miraj",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "SAN_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Miraj",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "SAN_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Miraj",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0513",
+    "officeId": "SAN_OFF0513",
+    "officeName": "Sangli Circle, office",
+    "taluka": "Miraj",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "SAN_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Miraj",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "SAN_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Miraj",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "SAN_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Miraj",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0013",
+    "officeId": "SAN_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Palus",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "SAN_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Palus",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "SAN_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Palus",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "SAN_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Palus",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "SAN_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Palus",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "SAN_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Palus",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "SAN_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Palus",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "SAN_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Palus",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0513",
+    "officeId": "SAN_OFF0513",
+    "officeName": "Sangli Circle, office",
+    "taluka": "Palus",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "SAN_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Palus",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "SAN_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Palus",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "SAN_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Palus",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0013",
+    "officeId": "SAN_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Shirala",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "SAN_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Shirala",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "SAN_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Shirala",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "SAN_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Shirala",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "SAN_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Shirala",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "SAN_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Shirala",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "SAN_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Shirala",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "SAN_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Shirala",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0513",
+    "officeId": "SAN_OFF0513",
+    "officeName": "Sangli Circle, office",
+    "taluka": "Shirala",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "SAN_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Shirala",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "SAN_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Shirala",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "SAN_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Shirala",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0013",
+    "officeId": "SAN_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Tasgaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "SAN_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Tasgaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "SAN_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Tasgaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "SAN_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Tasgaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "SAN_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Tasgaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "SAN_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Tasgaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "SAN_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Tasgaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "SAN_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Tasgaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0513",
+    "officeId": "SAN_OFF0513",
+    "officeName": "Sangli Circle, office",
+    "taluka": "Tasgaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "SAN_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Tasgaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "SAN_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Tasgaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "SAN_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Tasgaon",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0013",
+    "officeId": "SAN_OFF0013",
+    "officeName": "Adani",
+    "taluka": "Walwa",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0031",
+    "officeId": "SAN_OFF0031",
+    "officeName": "BEST",
+    "taluka": "Walwa",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0556",
+    "officeId": "SAN_OFF0556",
+    "officeName": "TATA Power",
+    "taluka": "Walwa",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Provider-specific",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0112",
+    "officeId": "SAN_OFF0112",
+    "officeName": "CMD Office,HOLDING, Office",
+    "taluka": "Walwa",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0432",
+    "officeId": "SAN_OFF0432",
+    "officeName": "MERC Office",
+    "taluka": "Walwa",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0110",
+    "officeId": "SAN_OFF0110",
+    "officeName": "CMD Office, Mahatransco",
+    "taluka": "Walwa",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0120",
+    "officeId": "SAN_OFF0120",
+    "officeName": "Chief Electrical Inspector",
+    "taluka": "Walwa",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0213",
+    "officeId": "SAN_OFF0213",
+    "officeName": "DG Office, MEDA",
+    "taluka": "Walwa",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0325",
+    "officeId": "SAN_OFF0325",
+    "officeName": "Eslampur Division",
+    "taluka": "Walwa",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0513",
+    "officeId": "SAN_OFF0513",
+    "officeName": "Sangli Circle, office",
+    "taluka": "Walwa",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0111",
+    "officeId": "SAN_OFF0111",
+    "officeName": "CMD Office, Mahavitaran",
+    "taluka": "Walwa",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0109",
+    "officeId": "SAN_OFF0109",
+    "officeName": "CMD Office, Mahagenco",
+    "taluka": "Walwa",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  },
+  {
+    "officeCode": "OFF0323",
+    "officeId": "SAN_OFF0323",
+    "officeName": "Energy Department , Mantralaya",
+    "taluka": "Walwa",
+    "districtCode": "SAN",
+    "districtName": "Sangli",
+    "stateCode": "MH",
+    "deptCode": "EL",
+    "department": "Energy",
+    "hierarchyType": "BOTH",
+    "areaType": "Both (provisional)",
+    "sampleIssues": [
+      "About Power Connection",
+      "About power theft",
+      "About substation",
+      "Complaint of electricity bills",
+      "Complaints related to work/supply"
+    ]
+  }
+]

@@ -1,0 +1,802 @@
+[
+  {
+    "officeCode": "OFF0263",
+    "officeId": "KOL_OFF0263",
+    "officeName": "District Administration Officer,Kolhapur Office",
+    "taluka": "Ajra",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0498",
+    "officeId": "KOL_OFF0498",
+    "officeName": "Regional Directorate of Municipal Administration (RDMA),Pune Office",
+    "taluka": "Ajra",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0478",
+    "officeId": "KOL_OFF0478",
+    "officeName": "Municipal Commissioner (Kolhapur Municipal Corporation) Office",
+    "taluka": "Ajra",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0480",
+    "officeId": "KOL_OFF0480",
+    "officeName": "Municipal Commissioner , Ichalkaranji Municipal Corporation",
+    "taluka": "Ajra",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0609",
+    "officeId": "KOL_OFF0609",
+    "officeName": "UD2-Urban Local Bodies , Mantralaya",
+    "taluka": "Ajra",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0263",
+    "officeId": "KOL_OFF0263",
+    "officeName": "District Administration Officer,Kolhapur Office",
+    "taluka": "Bavda",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0498",
+    "officeId": "KOL_OFF0498",
+    "officeName": "Regional Directorate of Municipal Administration (RDMA),Pune Office",
+    "taluka": "Bavda",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0478",
+    "officeId": "KOL_OFF0478",
+    "officeName": "Municipal Commissioner (Kolhapur Municipal Corporation) Office",
+    "taluka": "Bavda",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0480",
+    "officeId": "KOL_OFF0480",
+    "officeName": "Municipal Commissioner , Ichalkaranji Municipal Corporation",
+    "taluka": "Bavda",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0609",
+    "officeId": "KOL_OFF0609",
+    "officeName": "UD2-Urban Local Bodies , Mantralaya",
+    "taluka": "Bavda",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0263",
+    "officeId": "KOL_OFF0263",
+    "officeName": "District Administration Officer,Kolhapur Office",
+    "taluka": "Bhudargad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0498",
+    "officeId": "KOL_OFF0498",
+    "officeName": "Regional Directorate of Municipal Administration (RDMA),Pune Office",
+    "taluka": "Bhudargad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0478",
+    "officeId": "KOL_OFF0478",
+    "officeName": "Municipal Commissioner (Kolhapur Municipal Corporation) Office",
+    "taluka": "Bhudargad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0480",
+    "officeId": "KOL_OFF0480",
+    "officeName": "Municipal Commissioner , Ichalkaranji Municipal Corporation",
+    "taluka": "Bhudargad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0609",
+    "officeId": "KOL_OFF0609",
+    "officeName": "UD2-Urban Local Bodies , Mantralaya",
+    "taluka": "Bhudargad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0263",
+    "officeId": "KOL_OFF0263",
+    "officeName": "District Administration Officer,Kolhapur Office",
+    "taluka": "Chandgad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0498",
+    "officeId": "KOL_OFF0498",
+    "officeName": "Regional Directorate of Municipal Administration (RDMA),Pune Office",
+    "taluka": "Chandgad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0478",
+    "officeId": "KOL_OFF0478",
+    "officeName": "Municipal Commissioner (Kolhapur Municipal Corporation) Office",
+    "taluka": "Chandgad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0480",
+    "officeId": "KOL_OFF0480",
+    "officeName": "Municipal Commissioner , Ichalkaranji Municipal Corporation",
+    "taluka": "Chandgad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0609",
+    "officeId": "KOL_OFF0609",
+    "officeName": "UD2-Urban Local Bodies , Mantralaya",
+    "taluka": "Chandgad",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0263",
+    "officeId": "KOL_OFF0263",
+    "officeName": "District Administration Officer,Kolhapur Office",
+    "taluka": "Gadhinglaj",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0498",
+    "officeId": "KOL_OFF0498",
+    "officeName": "Regional Directorate of Municipal Administration (RDMA),Pune Office",
+    "taluka": "Gadhinglaj",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0478",
+    "officeId": "KOL_OFF0478",
+    "officeName": "Municipal Commissioner (Kolhapur Municipal Corporation) Office",
+    "taluka": "Gadhinglaj",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0480",
+    "officeId": "KOL_OFF0480",
+    "officeName": "Municipal Commissioner , Ichalkaranji Municipal Corporation",
+    "taluka": "Gadhinglaj",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0609",
+    "officeId": "KOL_OFF0609",
+    "officeName": "UD2-Urban Local Bodies , Mantralaya",
+    "taluka": "Gadhinglaj",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0263",
+    "officeId": "KOL_OFF0263",
+    "officeName": "District Administration Officer,Kolhapur Office",
+    "taluka": "Hatkanangle",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0498",
+    "officeId": "KOL_OFF0498",
+    "officeName": "Regional Directorate of Municipal Administration (RDMA),Pune Office",
+    "taluka": "Hatkanangle",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0478",
+    "officeId": "KOL_OFF0478",
+    "officeName": "Municipal Commissioner (Kolhapur Municipal Corporation) Office",
+    "taluka": "Hatkanangle",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0480",
+    "officeId": "KOL_OFF0480",
+    "officeName": "Municipal Commissioner , Ichalkaranji Municipal Corporation",
+    "taluka": "Hatkanangle",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0609",
+    "officeId": "KOL_OFF0609",
+    "officeName": "UD2-Urban Local Bodies , Mantralaya",
+    "taluka": "Hatkanangle",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0263",
+    "officeId": "KOL_OFF0263",
+    "officeName": "District Administration Officer,Kolhapur Office",
+    "taluka": "Kagal",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0498",
+    "officeId": "KOL_OFF0498",
+    "officeName": "Regional Directorate of Municipal Administration (RDMA),Pune Office",
+    "taluka": "Kagal",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0478",
+    "officeId": "KOL_OFF0478",
+    "officeName": "Municipal Commissioner (Kolhapur Municipal Corporation) Office",
+    "taluka": "Kagal",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0480",
+    "officeId": "KOL_OFF0480",
+    "officeName": "Municipal Commissioner , Ichalkaranji Municipal Corporation",
+    "taluka": "Kagal",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0609",
+    "officeId": "KOL_OFF0609",
+    "officeName": "UD2-Urban Local Bodies , Mantralaya",
+    "taluka": "Kagal",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0263",
+    "officeId": "KOL_OFF0263",
+    "officeName": "District Administration Officer,Kolhapur Office",
+    "taluka": "Karvir",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0498",
+    "officeId": "KOL_OFF0498",
+    "officeName": "Regional Directorate of Municipal Administration (RDMA),Pune Office",
+    "taluka": "Karvir",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0478",
+    "officeId": "KOL_OFF0478",
+    "officeName": "Municipal Commissioner (Kolhapur Municipal Corporation) Office",
+    "taluka": "Karvir",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0480",
+    "officeId": "KOL_OFF0480",
+    "officeName": "Municipal Commissioner , Ichalkaranji Municipal Corporation",
+    "taluka": "Karvir",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0609",
+    "officeId": "KOL_OFF0609",
+    "officeName": "UD2-Urban Local Bodies , Mantralaya",
+    "taluka": "Karvir",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0263",
+    "officeId": "KOL_OFF0263",
+    "officeName": "District Administration Officer,Kolhapur Office",
+    "taluka": "Panhala",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0498",
+    "officeId": "KOL_OFF0498",
+    "officeName": "Regional Directorate of Municipal Administration (RDMA),Pune Office",
+    "taluka": "Panhala",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0478",
+    "officeId": "KOL_OFF0478",
+    "officeName": "Municipal Commissioner (Kolhapur Municipal Corporation) Office",
+    "taluka": "Panhala",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0480",
+    "officeId": "KOL_OFF0480",
+    "officeName": "Municipal Commissioner , Ichalkaranji Municipal Corporation",
+    "taluka": "Panhala",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0609",
+    "officeId": "KOL_OFF0609",
+    "officeName": "UD2-Urban Local Bodies , Mantralaya",
+    "taluka": "Panhala",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0263",
+    "officeId": "KOL_OFF0263",
+    "officeName": "District Administration Officer,Kolhapur Office",
+    "taluka": "Radhanagari",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0498",
+    "officeId": "KOL_OFF0498",
+    "officeName": "Regional Directorate of Municipal Administration (RDMA),Pune Office",
+    "taluka": "Radhanagari",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0478",
+    "officeId": "KOL_OFF0478",
+    "officeName": "Municipal Commissioner (Kolhapur Municipal Corporation) Office",
+    "taluka": "Radhanagari",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0480",
+    "officeId": "KOL_OFF0480",
+    "officeName": "Municipal Commissioner , Ichalkaranji Municipal Corporation",
+    "taluka": "Radhanagari",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  },
+  {
+    "officeCode": "OFF0609",
+    "officeId": "KOL_OFF0609",
+    "officeName": "UD2-Urban Local Bodies , Mantralaya",
+    "taluka": "Radhanagari",
+    "districtCode": "KOL",
+    "districtName": "Kolhapur",
+    "stateCode": "MH",
+    "deptCode": "EN",
+    "department": "UD2-Urban Local Bodies",
+    "hierarchyType": "URBAN",
+    "areaType": "Urban (provisional)",
+    "sampleIssues": [
+      "Hawker policy."
+    ]
+  }
+]

@@ -9,6 +9,7 @@ import {
   type CapturedMediaItem,
 } from "../../hooks/useLiveCamera";
 import { uploadCameraMediaToS3 } from "../../services/mediaApi";
+import { reverseGeocodeLocation } from "../../services/geocodeApi";
 import {
   addIssueEvidence,
   createCivicIssue,
@@ -69,6 +70,7 @@ const DraggablePinListener: React.FC<{
       draggable: true,
       icon: markerIcon,
     }).addTo(map);
+    map.setView([lat, lng], map.getZoom(), { animate: true });
     marker.on("dragend", () => {
       const pos = marker.getLatLng();
       onMove(pos.lat, pos.lng);
@@ -113,6 +115,9 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
   } = useLiveCamera();
 
   const envFallbackRef = useRef<HTMLInputElement | null>(null);
+  const galleryTestRef = useRef<HTMLInputElement | null>(null);
+  const hasManualPinRef = useRef(false);
+  const allowGalleryTest = import.meta.env.VITE_ALLOW_GALLERY_TEST === "true";
 
   const [step, setStep] = useState<1 | 2 | 3 | 4>(
     mode === "NEW_ISSUE" ? 1 : 2
@@ -130,6 +135,7 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
   const [uploadStage, setUploadStage] = useState<
     "IDLE" | "PRESIGNING" | "UPLOADING" | "PROCESSING"
   >("IDLE");
+  const [analyzingAi, setAnalyzingAi] = useState(false);
   const [uploadPct, setUploadPct] = useState(0);
   const [uploadedMedia, setUploadedMedia] =
     useState<MediaStatusResponse | null>(null);
@@ -137,6 +143,13 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
 
   const [preview, setPreview] = useState<RoutingPreviewResponse | null>(null);
   const [overrideDept, setOverrideDept] = useState<DepartmentCode | null>(null);
+  const [editSubcategory, setEditSubcategory] = useState("");
+  const [editOfficeName, setEditOfficeName] = useState("");
+  const [editSeverity, setEditSeverity] = useState<"CRITICAL" | "HIGH" | "MEDIUM" | "LOW">("HIGH");
+  const [editArea, setEditArea] = useState("");
+  const [editTaluka, setEditTaluka] = useState("");
+  const [editDistrict, setEditDistrict] = useState("");
+  const [editState, setEditState] = useState("");
   const [description, setDescription] = useState("");
   const [listeningVoice, setListeningVoice] = useState(false);
   const [duplicateAlert, setDuplicateAlert] =
@@ -150,12 +163,14 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
       stopCamera();
       return;
     }
+    hasManualPinRef.current = false;
     setStep(mode === "NEW_ISSUE" ? 1 : 2);
     setPinLat(initialLat);
     setPinLng(initialLng);
     setCapturedItems([]);
     setUploadedMedia(null);
     setUploadStage("IDLE");
+    setAnalyzingAi(false);
     setUploadPct(0);
     setPreview(null);
     setOverrideDept(null);
@@ -164,25 +179,64 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
     setSupportedDup(false);
     setCreatedIssue(null);
     setRejectionError(null);
-    setReportedAddress(
-      initialLat < 18.6
-        ? "Barad Village Link Road, Phaltan Block, Satara District"
-        : "Near Navrang Cinema, MG Road, Andheri West, Mumbai"
-    );
-  }, [open, mode, initialLat, initialLng, stopCamera]);
+    setReportedAddress(`Detecting area (${initialLat.toFixed(4)}, ${initialLng.toFixed(4)})...`);
+    // Only reset modal state when opened or mode changes; never reset on live GPS watch ticks
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, mode, stopCamera]);
+
+  useEffect(() => {
+    if (!open || hasManualPinRef.current || step !== 1) return;
+    setPinLat(initialLat);
+    setPinLng(initialLng);
+  }, [open, step, initialLat, initialLng]);
 
   useEffect(() => {
     if (!open || step !== 1) return;
     let active = true;
-    resolveJurisdiction({ latitude: pinLat, longitude: pinLng })
-      .then((res) => {
-        if (!active) return;
-        setGisHint(res);
-        setReportedAddress(
-          `${res.roadAsset?.roadName || "MG Road"}, ${res.responsibleOffice.name}, ${res.district.name}`
-        );
-      })
-      .catch(() => undefined);
+    Promise.all([
+      resolveJurisdiction({ latitude: pinLat, longitude: pinLng }).catch(() => null),
+      reverseGeocodeLocation(pinLat, pinLng),
+    ]).then(([res, place]) => {
+      if (!active) return;
+      if (place) {
+        setEditArea(place.area || "");
+        setEditTaluka(place.taluka || "");
+        setEditDistrict(place.district || "");
+        setEditState(place.state || "");
+      }
+      if (res) {
+        const enriched: GisJurisdictionResponse = res.territoryMatched
+          ? res
+          : {
+              ...res,
+              district: {
+                ...res.district,
+                name: place?.district || res.district.name,
+              },
+              responsibleOffice: {
+                ...res.responsibleOffice,
+                name: place?.taluka
+                  ? `${place.taluka} Local Civic Office`
+                  : place?.district
+                  ? `${place.district} Civic Authority`
+                  : res.responsibleOffice.name,
+              },
+            };
+        setGisHint(enriched);
+        if (res.territoryMatched) {
+          setReportedAddress(
+            `${place?.area || res.roadAsset?.roadName || "Local Road"}, ${res.responsibleOffice.name}, ${res.district.name}`
+          );
+        } else {
+          setReportedAddress(
+            place?.displayAddress ||
+              `${res.responsibleOffice.name}, ${res.district.name}`
+          );
+        }
+      } else if (place) {
+        setReportedAddress(place.displayAddress);
+      }
+    });
     return () => {
       active = false;
     };
@@ -205,57 +259,10 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
 
   if (!open) return null;
 
-  const handleCapturePhoto = async () => {
-    setRejectionError(null);
-    if (capturedItems.length >= 3) return;
-    const item = cameraActive
-      ? await capturePhotoFrame()
-      : await captureDemoSnapshot(
-          mode === "OFFICER_PROOF"
-            ? "OFFICER AFTER PROOF"
-            : "CITIZEN STREET DEFECT"
-        );
-    if (item) {
-      setCapturedItems((prev) =>
-        [...prev.filter((i) => i.mediaType === "IMAGE"), item].slice(0, 3)
-      );
-    }
-  };
-
-  const handleVideoToggle = () => {
-    setRejectionError(null);
-    if (recording) {
-      stopVideoRecording();
-      return;
-    }
-    if (!cameraActive) {
-      captureDemoSnapshot("15s VIDEO KEYFRAME PROOF").then((item) => {
-        setCapturedItems([item]);
-      });
-      return;
-    }
-    startVideoRecording((item) => setCapturedItems([item]));
-  };
-
-  const handleEnvironmentInput = async (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    try {
-      const item = await captureEnvironmentFallbackFile(file);
-      if (item.mediaType === "VIDEO") setCapturedItems([item]);
-      else setCapturedItems((prev) => [...prev, item].slice(0, 3));
-    } catch (err) {
-      setRejectionError(extractApiError(err).message);
-    }
-  };
-
-  const handleProceedUploadAndPreview = async () => {
-    const primary = capturedItems[0];
-    if (!primary) return;
+  const uploadAndAnalyzeItem = async (primary: CapturedMediaItem) => {
     setRejectionError(null);
     setUploadPct(0);
+    setAnalyzingAi(true);
 
     try {
       const readyMedia = await uploadCameraMediaToS3({
@@ -270,9 +277,11 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
         onStageChange: setUploadStage,
       });
       setUploadedMedia(readyMedia);
-      setUploadStage("IDLE");
+      setUploadStage("PROCESSING");
 
       if (mode === "OFFICER_PROOF") {
+        setUploadStage("IDLE");
+        setAnalyzingAi(false);
         onMediaReadyForOfficer?.(readyMedia, primary.previewUrl);
         onClose();
         return;
@@ -286,6 +295,8 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
           description || "Corroborating live hardware camera proof."
         );
         setSubmitting(false);
+        setUploadStage("IDLE");
+        setAnalyzingAi(false);
         onEvidenceAdded?.(targetSemanticId);
         onClose();
         return;
@@ -299,10 +310,16 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
         description,
       });
       setPreview(routing);
+      setEditSubcategory(routing.subcategory || "");
+      setEditOfficeName(routing.officeName || "");
+      setEditSeverity(routing.severity || "HIGH");
       setDuplicateAlert(routing.duplicateCandidate);
+      setUploadStage("IDLE");
+      setAnalyzingAi(false);
       setStep(3);
     } catch (err) {
       setUploadStage("IDLE");
+      setAnalyzingAi(false);
       setSubmitting(false);
       const parsed = extractApiError(err);
       setRejectionError(
@@ -311,6 +328,72 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
           : parsed.message
       );
     }
+  };
+
+  const handleCapturePhoto = async () => {
+    setRejectionError(null);
+    if (capturedItems.length >= 3) return;
+    const item = cameraActive
+      ? await capturePhotoFrame()
+      : await captureDemoSnapshot(
+          mode === "OFFICER_PROOF"
+            ? "OFFICER AFTER PROOF"
+            : "CITIZEN STREET DEFECT"
+        );
+    if (item) {
+      setCapturedItems((prev) =>
+        [...prev.filter((i) => i.mediaType === "IMAGE"), item].slice(0, 3)
+      );
+      if (mode === "NEW_ISSUE") {
+        await uploadAndAnalyzeItem(item);
+      }
+    }
+  };
+
+  const handleVideoToggle = () => {
+    setRejectionError(null);
+    if (recording) {
+      stopVideoRecording();
+      return;
+    }
+    if (!cameraActive) {
+      captureDemoSnapshot("15s VIDEO KEYFRAME PROOF").then((item) => {
+        setCapturedItems([item]);
+        if (mode === "NEW_ISSUE") {
+          void uploadAndAnalyzeItem(item);
+        }
+      });
+      return;
+    }
+    startVideoRecording((item) => {
+      setCapturedItems([item]);
+      if (mode === "NEW_ISSUE") {
+        void uploadAndAnalyzeItem(item);
+      }
+    });
+  };
+
+  const handleEnvironmentInput = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const item = await captureEnvironmentFallbackFile(file);
+      if (item.mediaType === "VIDEO") setCapturedItems([item]);
+      else setCapturedItems((prev) => [...prev, item].slice(0, 3));
+      if (mode === "NEW_ISSUE") {
+        await uploadAndAnalyzeItem(item);
+      }
+    } catch (err) {
+      setRejectionError(extractApiError(err).message);
+    }
+  };
+
+  const handleProceedUploadAndPreview = async () => {
+    const primary = capturedItems[0];
+    if (!primary) return;
+    await uploadAndAnalyzeItem(primary);
   };
 
   const handleVoiceNote = () => {
@@ -394,20 +477,31 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
     if (!uploadedMedia) return;
     setSubmitting(true);
     setRejectionError(null);
+    const finalAddress =
+      [editArea, editTaluka, editDistrict, editState].filter(Boolean).join(", ") ||
+      reportedAddress;
     try {
       const created = await createCivicIssue({
         mediaTrackingId: uploadedMedia.trackingId,
         latitude: pinLat,
         longitude: pinLng,
         gpsAccuracyMeters: gpsAccuracy,
-        reportedAddress,
+        reportedAddress: finalAddress,
+        districtName: editDistrict.trim() || undefined,
         citizenCategoryOverride: overrideDept,
         forceNewIssue,
         description,
       });
-      setCreatedIssue(created);
+      const finalized: IssueDetail = {
+        ...created,
+        subcategory: editSubcategory.trim() || created.subcategory,
+        responsibleOffice: editOfficeName.trim() || created.responsibleOffice,
+        severity: editSeverity || created.severity,
+        districtName: editDistrict.trim() || created.districtName,
+      };
+      setCreatedIssue(finalized);
       setStep(4);
-      onIssueCreated?.(created);
+      onIssueCreated?.(finalized);
     } catch (err) {
       const parsed = extractApiError(err);
       if (
@@ -456,71 +550,67 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
                 : "Report Issue"}
             </h1>
           </div>
-          <span className="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold">
-            Live Camera Only
-          </span>
+          <button
+            type="button"
+            onClick={() => {
+              stopCamera();
+              onClose();
+            }}
+            className="px-3 py-1.5 rounded-lg text-xs font-semibold text-on-surface-variant hover:text-error hover:bg-error-container/30 transition-colors"
+          >
+            Cancel
+          </button>
         </div>
       </header>
 
       <div className="flex-1 overflow-y-auto">
         <div className="max-w-lg mx-auto px-4 py-4 space-y-4">
-          {/* Exact Stitch 4-Step Progress Bar (report_issue_duplicate.png) */}
           {mode === "NEW_ISSUE" && (
             <nav
               aria-label="Report Progress"
-              className="w-full bg-surface-container-lowest rounded-xl p-2.5 shadow-sm"
+              className="w-full bg-surface-container-lowest rounded-2xl px-4 py-3 shadow-sm"
             >
-              <ol className="flex items-center justify-between w-full text-xs">
+              <ol className="grid grid-cols-4 gap-2 w-full text-xs">
                 {[
                   { num: 1, label: "Location" },
                   { num: 2, label: "Photo" },
-                  { num: 3, label: "AI & Review" },
-                  { num: 4, label: "Submit" },
-                ].map((s, idx) => {
+                  { num: 3, label: "Review" },
+                  { num: 4, label: "Posted" },
+                ].map((s) => {
                   const done = step > s.num;
                   const active = step === s.num;
                   return (
-                    <React.Fragment key={s.num}>
-                      <li
-                        className={`flex items-center gap-1 min-w-0 ${
-                          active
-                            ? "bg-secondary-container px-2 py-1 rounded-full"
-                            : !done
-                            ? "opacity-60"
-                            : ""
-                        }`}
-                      >
+                    <li key={s.num} className="flex flex-col items-center gap-1.5 min-w-0">
+                      <div className="w-full flex items-center">
+                        <div
+                          className={`h-1.5 w-full rounded-full transition-colors ${
+                            done || active ? "bg-secondary" : "bg-surface-container-high"
+                          }`}
+                        />
+                      </div>
+                      <div className="flex items-center gap-1 min-w-0">
                         <span
-                          className={`w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 ${
+                          className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 ${
                             done || active
                               ? "bg-secondary text-on-secondary"
                               : "bg-surface-container-high text-on-surface-variant"
                           }`}
                         >
-                          {done ? (
-                            <span className="material-symbols-outlined text-[13px]">
-                              check
-                            </span>
-                          ) : (
-                            s.num
-                          )}
+                          {done ? "✓" : s.num}
                         </span>
                         <span
-                          className={`truncate font-semibold text-[11px] ${
+                          className={`truncate text-[11px] font-semibold ${
                             active
-                              ? "text-on-secondary-container"
+                              ? "text-secondary"
+                              : done
+                              ? "text-on-surface"
                               : "text-on-surface-variant"
                           }`}
                         >
                           {s.label}
                         </span>
-                      </li>
-                      {idx < 3 && (
-                        <span className="material-symbols-outlined text-[14px] text-outline shrink-0">
-                          chevron_right
-                        </span>
-                      )}
-                    </React.Fragment>
+                      </div>
+                    </li>
                   );
                 })}
               </ol>
@@ -562,6 +652,7 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
                     lat={pinLat}
                     lng={pinLng}
                     onMove={(la, ln) => {
+                      hasManualPinRef.current = true;
                       setPinLat(la);
                       setPinLng(ln);
                     }}
@@ -613,8 +704,77 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
             </div>
           )}
 
-          {/* STEP 2: HARDWARE CAMERA VIEWFINDER (ZERO GALLERY PICKER) */}
-          {step === 2 && (
+          {/* STEP 2: FULL-PANEL ANALYZING SCREEN WHEN UPLOADING/ANALYZING */}
+          {step === 2 && (uploadStage !== "IDLE" || analyzingAi) && (
+            <div className="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/40 space-y-5">
+              {capturedItems[0] && (
+                <div className="relative w-full h-44 rounded-xl overflow-hidden bg-surface-container">
+                  <img
+                    src={capturedItems[0].previewUrl}
+                    alt="Uploaded evidence"
+                    className="w-full h-full object-cover opacity-80"
+                  />
+                  <div className="absolute inset-0 bg-primary/45 backdrop-blur-[2px] flex flex-col items-center justify-center gap-3 text-white">
+                    <div className="w-10 h-10 rounded-full border-[3px] border-white border-t-transparent animate-spin" />
+                    <span className="text-sm font-semibold tracking-tight">
+                      {uploadStage === "PRESIGNING"
+                        ? "Preparing secure upload..."
+                        : uploadStage === "UPLOADING"
+                        ? `Uploading photo (${uploadPct}%)`
+                        : "Analyzing issue & local office..."}
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              <div className="space-y-2.5 text-xs">
+                {[
+                  {
+                    label: "Securing media evidence",
+                    done: uploadStage === "PROCESSING",
+                    active: uploadStage === "PRESIGNING" || uploadStage === "UPLOADING",
+                  },
+                  {
+                    label: "Identifying issue category & severity",
+                    done: false,
+                    active: uploadStage === "PROCESSING",
+                  },
+                  {
+                    label: "Matching local department & responsible office",
+                    done: false,
+                    active: uploadStage === "PROCESSING",
+                  },
+                ].map((row) => (
+                  <div
+                    key={row.label}
+                    className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-surface-container-low"
+                  >
+                    <span
+                      className={
+                        row.done || row.active
+                          ? "font-semibold text-on-surface"
+                          : "text-on-surface-variant"
+                      }
+                    >
+                      {row.label}
+                    </span>
+                    <span
+                      className={`w-2.5 h-2.5 rounded-full ${
+                        row.done
+                          ? "bg-secondary"
+                          : row.active
+                          ? "bg-secondary animate-pulse"
+                          : "bg-outline-variant"
+                      }`}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* STEP 2: HARDWARE CAMERA VIEWFINDER */}
+          {step === 2 && uploadStage === "IDLE" && !analyzingAi && (
             <div className="rounded-2xl overflow-hidden bg-primary text-on-primary shadow-xl flex flex-col">
               <div className="relative h-80 bg-black flex items-center justify-center">
                 <video
@@ -705,34 +865,28 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
                 )}
               </div>
 
-              {rejectionError && (
-                <div className="m-3 p-3 rounded-xl bg-error-container text-on-error-container text-xs font-semibold">
-                  ❌ {rejectionError}
+              {allowGalleryTest && (
+                <div className="px-4 pt-3 flex items-center justify-center">
+                  <input
+                    ref={galleryTestRef}
+                    type="file"
+                    accept="image/*,video/*"
+                    onChange={handleEnvironmentInput}
+                    className="hidden"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => galleryTestRef.current?.click()}
+                    className="px-3.5 py-1.5 rounded-lg bg-primary-container border border-white/15 text-primary-fixed text-xs font-semibold hover:bg-white/10"
+                  >
+                    Choose Photo from Device
+                  </button>
                 </div>
               )}
 
-              {uploadStage !== "IDLE" && (
-                <div className="m-3 p-3 rounded-xl bg-primary-container space-y-1.5 text-xs">
-                  <div className="flex justify-between font-semibold">
-                    <span>
-                      {uploadStage === "PRESIGNING"
-                        ? "Requesting 180s S3 Presigned URL..."
-                        : uploadStage === "UPLOADING"
-                        ? `Uploading directly to S3... ${uploadPct}%`
-                        : "Stripping EXIF & extracting AI keyframes..."}
-                    </span>
-                    <span className="font-mono">{uploadPct}%</span>
-                  </div>
-                  <div className="w-full h-2 rounded-full bg-primary overflow-hidden">
-                    <div
-                      className="h-full bg-secondary-fixed transition-all"
-                      style={{
-                        width: `${
-                          uploadStage === "PROCESSING" ? 100 : uploadPct
-                        }%`,
-                      }}
-                    />
-                  </div>
+              {rejectionError && (
+                <div className="m-3 p-3 rounded-xl bg-error-container text-on-error-container text-xs font-semibold">
+                  {rejectionError}
                 </div>
               )}
 
@@ -751,7 +905,7 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
                           : "text-primary-fixed"
                       }`}
                     >
-                      📷 Photo (Max 3)
+                      Photo (Max 3)
                     </button>
                     <button
                       type="button"
@@ -765,7 +919,7 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
                           : "text-primary-fixed"
                       }`}
                     >
-                      🎥 Video (Max 15s)
+                      Video (Max 15s)
                     </button>
                   </div>
                 </div>
@@ -858,23 +1012,25 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
                     </button>
                   )}
 
-                  <button
-                    type="button"
-                    disabled={
-                      capturedItems.length === 0 ||
-                      uploadStage !== "IDLE" ||
-                      submitting ||
-                      recording
-                    }
-                    onClick={handleProceedUploadAndPreview}
-                    className="min-h-[44px] px-4 rounded-xl bg-secondary hover:bg-on-secondary-fixed-variant disabled:opacity-40 text-on-secondary text-xs font-bold"
-                  >
-                    {mode === "OFFICER_PROOF"
-                      ? "Use Proof →"
-                      : mode === "ADD_EVIDENCE"
-                      ? "Attach →"
-                      : "Analyze AI →"}
-                  </button>
+                  {mode !== "NEW_ISSUE" ? (
+                    <button
+                      type="button"
+                      disabled={
+                        capturedItems.length === 0 ||
+                        uploadStage !== "IDLE" ||
+                        submitting ||
+                        recording
+                      }
+                      onClick={handleProceedUploadAndPreview}
+                      className="min-h-[44px] px-4 rounded-xl bg-secondary hover:bg-on-secondary-fixed-variant disabled:opacity-40 text-on-secondary text-xs font-bold"
+                    >
+                      {mode === "OFFICER_PROOF" ? "Use Proof →" : "Attach →"}
+                    </button>
+                  ) : (
+                    <span className="text-[11px] text-primary-fixed/80 font-medium px-2">
+                      {uploadStage !== "IDLE" ? "Analyzing..." : "Auto-analyzes on capture"}
+                    </span>
+                  )}
                 </div>
               </div>
             </div>
@@ -883,8 +1039,8 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
           {/* STEP 3: EXACT STITCH AI ANALYSIS & SMART DUPLICATE DETECTION (report_issue_duplicate.png) */}
           {step === 3 && preview && (
             <div className="space-y-4">
-              {/* Location Pill */}
-              <div className="flex items-center justify-between gap-2 bg-surface-container-low rounded-xl px-4 py-2.5">
+              {/* Editable Location Breakdown (Area / Taluka / District / State) */}
+              <div className="bg-surface-container-low rounded-xl px-4 py-3 space-y-2.5">
                 <div className="flex items-center gap-2 min-w-0">
                   <span
                     className="material-symbols-outlined text-secondary text-[20px] shrink-0"
@@ -892,17 +1048,52 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
                   >
                     location_on
                   </span>
-                  <span className="text-xs font-medium text-on-surface truncate">
-                    {reportedAddress}
+                  <span className="text-xs font-semibold text-on-surface truncate">
+                    Location Details (Editable)
                   </span>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setStep(1)}
-                  className="text-xs font-semibold text-secondary shrink-0 px-2 py-1 rounded-lg hover:bg-secondary-container/50"
-                >
-                  Change
-                </button>
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <label className="bg-surface-container-lowest rounded-lg px-2.5 py-1.5 block">
+                    <span className="text-[10px] text-on-surface-variant block">Area / Road</span>
+                    <input
+                      type="text"
+                      value={editArea}
+                      onChange={(e) => setEditArea(e.target.value)}
+                      placeholder="Area or street"
+                      className="w-full bg-transparent font-semibold text-on-surface focus:outline-none"
+                    />
+                  </label>
+                  <label className="bg-surface-container-lowest rounded-lg px-2.5 py-1.5 block">
+                    <span className="text-[10px] text-on-surface-variant block">Taluka / Block</span>
+                    <input
+                      type="text"
+                      value={editTaluka}
+                      onChange={(e) => setEditTaluka(e.target.value)}
+                      placeholder="Taluka / Block"
+                      className="w-full bg-transparent font-semibold text-on-surface focus:outline-none"
+                    />
+                  </label>
+                  <label className="bg-surface-container-lowest rounded-lg px-2.5 py-1.5 block">
+                    <span className="text-[10px] text-on-surface-variant block">District</span>
+                    <input
+                      type="text"
+                      value={editDistrict}
+                      onChange={(e) => setEditDistrict(e.target.value)}
+                      placeholder="District"
+                      className="w-full bg-transparent font-semibold text-on-surface focus:outline-none"
+                    />
+                  </label>
+                  <label className="bg-surface-container-lowest rounded-lg px-2.5 py-1.5 block">
+                    <span className="text-[10px] text-on-surface-variant block">State</span>
+                    <input
+                      type="text"
+                      value={editState}
+                      onChange={(e) => setEditState(e.target.value)}
+                      placeholder="State"
+                      className="w-full bg-transparent font-semibold text-on-surface focus:outline-none"
+                    />
+                  </label>
+                </div>
               </div>
 
               {/* Captured Image Card */}
@@ -935,107 +1126,82 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
                 </div>
               )}
 
-              {/* Exact Stitch AI Analysis Complete Card */}
-              <section className="w-full bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container">
-                      <span
-                        className="material-symbols-outlined text-[20px]"
-                        style={{ fontVariationSettings: "'FILL' 1" }}
-                      >
-                        auto_awesome
-                      </span>
-                    </div>
-                    <h2 className="font-heading text-base font-semibold text-on-surface">
-                      AI Analysis Complete
-                    </h2>
-                  </div>
-                  <span className="bg-error-container text-on-error-container text-xs font-semibold px-2.5 py-1 rounded-full">
-                    Severity: {preview.severity}
-                  </span>
+              {/* Issue Details Review Card */}
+              <section className="w-full bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/40 flex flex-col gap-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="font-heading text-base font-bold text-on-surface">
+                    Issue Details
+                  </h2>
+                  <select
+                    aria-label="Severity"
+                    value={editSeverity}
+                    onChange={(e) =>
+                      setEditSeverity(
+                        e.target.value as "CRITICAL" | "HIGH" | "MEDIUM" | "LOW"
+                      )
+                    }
+                    className="bg-error-container text-on-error-container text-xs font-semibold px-3 py-1 rounded-full focus:outline-none"
+                  >
+                    <option value="CRITICAL">Critical</option>
+                    <option value="HIGH">High Priority</option>
+                    <option value="MEDIUM">Medium</option>
+                    <option value="LOW">Low</option>
+                  </select>
                 </div>
 
-                <div className="bg-surface-container-low rounded-lg p-3 flex flex-col gap-0.5">
+                <label className="bg-surface-container-low rounded-xl p-3 flex flex-col gap-1">
                   <span className="text-[11px] font-medium text-on-surface-variant">
-                    Detected Issue
+                    Issue Title
                   </span>
-                  <span className="font-heading text-lg font-bold text-primary">
-                    {preview.subcategory}
-                  </span>
-                  <span className="text-xs text-on-surface-variant mt-0.5">
-                    {preview.aiRoutingReasoning}
-                  </span>
-                </div>
+                  <input
+                    type="text"
+                    value={editSubcategory}
+                    onChange={(e) => setEditSubcategory(e.target.value)}
+                    className="font-heading text-base font-semibold text-primary bg-surface-container-lowest border border-outline-variant/40 rounded-lg px-3 py-2 focus:outline-none focus:border-secondary"
+                  />
+                  {preview.aiRoutingReasoning && (
+                    <span className="text-xs text-on-surface-variant mt-1 leading-relaxed">
+                      {preview.aiRoutingReasoning}
+                    </span>
+                  )}
+                </label>
 
-                <div className="grid grid-cols-2 gap-2.5">
-                  <div className="bg-surface-container-low rounded-lg p-2.5 flex flex-col gap-1">
-                    <label
-                      htmlFor="issue-category-select"
-                      className="text-[11px] font-medium text-on-surface-variant"
-                    >
-                      Category (Editable)
-                    </label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label className="bg-surface-container-low rounded-xl p-3 flex flex-col gap-1">
+                    <span className="text-[11px] font-medium text-on-surface-variant">
+                      Department
+                    </span>
                     <select
                       id="issue-category-select"
                       value={effectiveDept}
                       onChange={(e) =>
                         setOverrideDept(e.target.value as DepartmentCode)
                       }
-                      className="w-full bg-surface-container-lowest text-on-surface text-xs font-semibold rounded-lg px-2 py-2 focus:outline-none"
+                      className="w-full bg-surface-container-lowest border border-outline-variant/40 text-on-surface text-xs font-semibold rounded-lg px-2.5 py-2 focus:outline-none focus:border-secondary"
                     >
                       {CATEGORY_LIST.map((c) => (
                         <option key={c.code} value={c.code}>
-                          {c.emoji} {c.shortName} ({c.code})
+                          {c.fullName}
                         </option>
                       ))}
                     </select>
-                  </div>
+                  </label>
 
-                  <div className="bg-surface-container-low rounded-lg p-2.5 flex flex-col gap-1 justify-center">
-                    <div className="flex items-center justify-between gap-1">
-                      <span className="text-[11px] font-medium text-on-surface-variant">
-                        Suggested Office
-                      </span>
-                      <span
-                        className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-bold ${
-                          preview.resolutionSource === "GIS_EXACT"
-                            ? "bg-secondary-container text-on-secondary-container"
-                            : "bg-tertiary-fixed text-on-tertiary-fixed"
-                        }`}
-                      >
-                        {preview.resolutionSource}
-                      </span>
-                    </div>
-                    <span className="text-xs font-semibold text-on-surface leading-tight">
-                      {preview.hierarchyType} • {preview.officeName}
-                    </span>
-                    <span className="text-[11px] font-mono text-secondary font-semibold">
-                      ⏱️ AI Target:{" "}
-                      {CIVIC_CATEGORIES[effectiveDept].defaultHours ||
-                        preview.aiEstimatedHours}
-                      h
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-1.5 pt-1">
-                  <div className="flex items-center justify-between">
+                  <label className="bg-surface-container-low rounded-xl p-3 flex flex-col gap-1">
                     <span className="text-[11px] font-medium text-on-surface-variant">
-                      AI Confidence
+                      Responsible Office
                     </span>
-                    <span className="text-xs font-semibold text-secondary tabular-nums">
-                      {Math.round(preview.confidence * 100)}%
-                    </span>
-                  </div>
-                  <div className="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-secondary rounded-full transition-all duration-500"
-                      style={{
-                        width: `${Math.round(preview.confidence * 100)}%`,
-                      }}
+                    <input
+                      type="text"
+                      value={editOfficeName}
+                      onChange={(e) => setEditOfficeName(e.target.value)}
+                      placeholder="Local Municipal / Panchayat Office"
+                      className="w-full bg-surface-container-lowest border border-outline-variant/40 text-on-surface text-xs font-semibold rounded-lg px-2.5 py-2 focus:outline-none focus:border-secondary"
                     />
-                  </div>
+                    <span className="text-[11px] text-secondary font-medium mt-0.5">
+                      Target SLA: {CIVIC_CATEGORIES[effectiveDept].defaultHours || preview.aiEstimatedHours}h
+                    </span>
+                  </label>
                 </div>
               </section>
 
@@ -1172,14 +1338,27 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
               )}
 
               {!duplicateAlert && (
-                <button
-                  type="button"
-                  disabled={submitting}
-                  onClick={() => handleSubmitFinalIssue(false)}
-                  className="w-full min-h-[48px] rounded-xl bg-secondary hover:bg-on-secondary-fixed-variant disabled:opacity-50 text-on-secondary font-semibold text-sm shadow-sm"
-                >
-                  {submitting ? "Submitting Issue..." : t("confirmSubmit")}
-                </button>
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    disabled={submitting}
+                    onClick={() => {
+                      stopCamera();
+                      onClose();
+                    }}
+                    className="w-1/3 min-h-[48px] rounded-xl bg-surface-container-high hover:bg-surface-container text-on-surface font-semibold text-sm"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    disabled={submitting}
+                    onClick={() => handleSubmitFinalIssue(false)}
+                    className="flex-1 min-h-[48px] rounded-xl bg-secondary hover:bg-on-secondary-fixed-variant disabled:opacity-50 text-on-secondary font-semibold text-sm shadow-sm"
+                  >
+                    {submitting ? "Posting Issue..." : "Post Issue"}
+                  </button>
+                </div>
               )}
             </div>
           )}

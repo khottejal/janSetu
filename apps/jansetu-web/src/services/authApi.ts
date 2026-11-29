@@ -43,14 +43,17 @@ export async function verifyCitizenOtp(
 export async function loginOfficer(
   email: string,
   password: string,
-  mfaCode?: string
+  mfaCode?: string,
+  districtCode?: string,
+  departmentCode?: string,
+  role?: string
 ): Promise<AuthTokenResponse> {
   if (!isBackendConfigured()) {
     return demoOfficerLogin(email, password, mfaCode);
   }
   const res = await apiClient.post<ApiResponseEnvelope<AuthTokenResponse>>(
     "/v1/auth/officer/login",
-    { email, password, mfaCode }
+    { email, password, mfaCode, districtCode, departmentCode, role }
   );
   return res.data.data;
 }

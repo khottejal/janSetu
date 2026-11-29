@@ -41,10 +41,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [otpDigits, setOtpDigits] = useState(["4", "8", "2", "9", "1", "0"]);
   const [resendTimer, setResendTimer] = useState(0);
 
-  const [email, setEmail] = useState("sunil.desai@mcgm.gov.in");
-  const [password, setPassword] = useState("SecurePassword#2026");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [districtCode, setDistrictCode] = useState("SAN");
+  const [departmentCode, setDepartmentCode] = useState("RD");
+  const [officerRole, setOfficerRole] = useState<"DEPT_HEAD" | "FIELD_JE" | "ADMIN">("DEPT_HEAD");
   const [showPassword, setShowPassword] = useState(false);
-  const [mfaCode, setMfaCode] = useState("193820");
 
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -119,7 +121,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     setErrorMsg(null);
     setLoading(true);
     try {
-      const res = await loginOfficer(email, password, mfaCode);
+      const res = await loginOfficer(
+        email,
+        password,
+        undefined,
+        districtCode,
+        departmentCode,
+        officerRole
+      );
       onAuthenticated(res);
       onClose();
     } catch (err) {
@@ -136,10 +145,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         <div className="px-5 pt-4 pb-3 border-b border-surface-container flex items-center justify-between">
           <div>
             <h2 className="font-heading text-lg font-bold text-primary">
-              JanSetu Secure Access
+              JanSetu Sign In
             </h2>
             <p className="text-xs text-on-surface-variant">
-              Amazon Cognito RBAC • Zero PII Exposed
+              Sign in to report, track, or manage civic issues
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -149,11 +158,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   key={loc}
                   type="button"
                   onClick={() => onLocaleChange(loc)}
-                  className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
-                    locale === loc
-                      ? "bg-primary text-on-primary"
-                      : "text-on-surface-variant"
-                  }`}
+                  className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${locale === loc
+                    ? "bg-primary text-on-primary"
+                    : "text-on-surface-variant"
+                    }`}
                 >
                   {loc === "en" ? "EN" : loc === "hi" ? "हिं" : "मर"}
                 </button>
@@ -226,11 +234,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 setTab("CITIZEN");
                 setErrorMsg(null);
               }}
-              className={`min-h-[44px] rounded-lg text-xs font-bold transition-all ${
-                tab === "CITIZEN"
-                  ? "bg-surface-container-lowest text-primary shadow-sm"
-                  : "text-on-surface-variant"
-              }`}
+              className={`min-h-[44px] rounded-lg text-xs font-bold transition-all ${tab === "CITIZEN"
+                ? "bg-surface-container-lowest text-primary shadow-sm"
+                : "text-on-surface-variant"
+                }`}
             >
               Citizen (Mobile OTP)
             </button>
@@ -240,11 +247,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 setTab("OFFICER");
                 setErrorMsg(null);
               }}
-              className={`min-h-[44px] rounded-lg text-xs font-bold transition-all ${
-                tab === "OFFICER"
-                  ? "bg-surface-container-lowest text-primary shadow-sm"
-                  : "text-on-surface-variant"
-              }`}
+              className={`min-h-[44px] rounded-lg text-xs font-bold transition-all ${tab === "OFFICER"
+                ? "bg-surface-container-lowest text-primary shadow-sm"
+                : "text-on-surface-variant"
+                }`}
             >
               Officer / Admin Login
             </button>
@@ -266,8 +272,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   verified_user
                 </span>
                 <p className="text-xs text-on-secondary-fixed leading-snug">
-                  Phone numbers are SHA-256 hashed and{" "}
-                  <strong>never shown publicly</strong> on maps.
+                  Your mobile number is kept private and{" "}
+                  <strong>never displayed publicly</strong>.
                 </p>
               </div>
 
@@ -367,93 +373,114 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               )}
             </div>
           ) : (
-            <form onSubmit={handleOfficerSubmit} className="space-y-3">
-              <div className="px-3 py-2 rounded-xl bg-surface-container-low flex items-center gap-2 text-xs text-on-surface">
-                <span className="material-symbols-outlined text-[18px] text-primary">
-                  lock
-                </span>
-                <span>
-                  Strictly isolated to your{" "}
-                  <strong>Department / Office / Admin</strong> claims.
-                </span>
+            <form onSubmit={handleOfficerSubmit} className="space-y-3.5">
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label className="block text-xs font-semibold text-on-surface mb-1">
+                    District Office
+                  </label>
+                  <select
+                    value={districtCode}
+                    onChange={(e) => setDistrictCode(e.target.value)}
+                    className="w-full min-h-[44px] px-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-xs font-semibold focus:ring-2 focus:ring-secondary focus:outline-none"
+                  >
+                    <option value="SAN">Sangli District</option>
+                    <option value="KOL">Kolhapur District</option>
+                    <option value="MUM">Mumbai District</option>
+                    <option value="PUN">Pune District</option>
+                    <option value="SAT">Satara District</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-on-surface mb-1">
+                    Department
+                  </label>
+                  <select
+                    value={departmentCode}
+                    onChange={(e) => setDepartmentCode(e.target.value)}
+                    className="w-full min-h-[44px] px-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-xs font-semibold focus:ring-2 focus:ring-secondary focus:outline-none"
+                  >
+                    <option value="RD">Roads &amp; Bridges</option>
+                    <option value="WS">Water Supply</option>
+                    <option value="DS">Drainage</option>
+                    <option value="EL">Streetlight &amp; Power</option>
+                    <option value="SW">Solid Waste</option>
+                    <option value="EN">Encroachment</option>
+                  </select>
+                </div>
               </div>
 
-              <div className="space-y-1.5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
-                  Quick Demo Accounts
-                </span>
-                <div className="grid grid-cols-2 gap-1.5">
-                  {[
-                    { label: "CE Sunil (Dept Head)", mail: "sunil.desai@mcgm.gov.in" },
-                    { label: "AMC Sneha (Ward K-W)", mail: "sneha.kulkarni@mcgm.gov.in" },
-                    { label: "JE Santosh (Field)", mail: "santosh.jadhav@mcgm.gov.in" },
-                    { label: "Ankita (Platform Admin)", mail: "ankita.mehta@jansetu.in" },
-                  ].map((p) => (
-                    <button
-                      key={p.mail}
-                      type="button"
-                      onClick={() => setEmail(p.mail)}
-                      className={`px-2.5 py-2 rounded-lg border text-left text-[11px] font-semibold transition-colors ${
-                        email === p.mail
-                          ? "bg-primary text-on-primary border-primary"
-                          : "bg-surface-container-low text-on-surface border-outline-variant/40"
-                      }`}
-                    >
-                      {p.label}
-                    </button>
-                  ))}
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label className="block text-xs font-semibold text-on-surface mb-1">
+                    Department
+                  </label>
+                  <select
+                    value={departmentCode}
+                    onChange={(e) => setDepartmentCode(e.target.value)}
+                    className="w-full min-h-[44px] px-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-xs font-semibold focus:ring-2 focus:ring-secondary focus:outline-none"
+                  >
+                    <option value="RD">Roads &amp; Bridges (RD)</option>
+                    <option value="WS">Water Supply (WS)</option>
+                    <option value="DS">Drainage (DS)</option>
+                    <option value="EL">Streetlight &amp; Power (EL)</option>
+                    <option value="SW">Solid Waste (SW)</option>
+                    <option value="EN">Encroachment (EN)</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-on-surface mb-1">
+                    Role
+                  </label>
+                  <select
+                    value={officerRole}
+                    onChange={(e) =>
+                      setOfficerRole(e.target.value as "DEPT_HEAD" | "FIELD_JE" | "ADMIN")
+                    }
+                    className="w-full min-h-[44px] px-3 rounded-xl border border-outline-variant bg-surface-container-lowest text-xs font-semibold focus:ring-2 focus:ring-secondary focus:outline-none"
+                  >
+                    <option value="DEPT_HEAD">Department Head</option>
+                    <option value="FIELD_JE">Lead Officer (JE)</option>
+                    <option value="ADMIN">Platform Admin</option>
+                  </select>
                 </div>
               </div>
 
               <div>
                 <label className="block text-xs font-semibold text-on-surface mb-1">
-                  Official `.gov.in` / Municipal Email
+                  Official Email
                 </label>
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  placeholder="officer@department.gov.in"
                   className="w-full min-h-[44px] px-3.5 rounded-xl border border-outline-variant text-sm focus:ring-2 focus:ring-secondary focus:outline-none"
                 />
               </div>
 
-              <div className="grid grid-cols-5 gap-2">
-                <div className="col-span-3">
-                  <label className="block text-xs font-semibold text-on-surface mb-1">
-                    Password
-                  </label>
-                  <div className="relative">
-                    <input
-                      type={showPassword ? "text" : "password"}
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      className="w-full min-h-[44px] px-3 pr-9 rounded-xl border border-outline-variant text-sm focus:ring-2 focus:ring-secondary focus:outline-none"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword((v) => !v)}
-                      aria-label="Toggle password visibility"
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant"
-                    >
-                      <span className="material-symbols-outlined text-[18px]">
-                        {showPassword ? "visibility_off" : "visibility"}
-                      </span>
-                    </button>
-                  </div>
-                </div>
-                <div className="col-span-2">
-                  <label className="block text-xs font-semibold text-on-surface mb-1">
-                    6-Digit MFA
-                  </label>
+              <div>
+                <label className="block text-xs font-semibold text-on-surface mb-1">
+                  Password
+                </label>
+                <div className="relative">
                   <input
-                    type="text"
-                    maxLength={6}
-                    value={mfaCode}
-                    onChange={(e) =>
-                      setMfaCode(e.target.value.replace(/\D/g, ""))
-                    }
-                    className="w-full min-h-[44px] px-3 rounded-xl border border-outline-variant font-mono text-sm font-bold text-center focus:ring-2 focus:ring-secondary focus:outline-none"
+                    type={showPassword ? "text" : "password"}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full min-h-[44px] px-3.5 pr-10 rounded-xl border border-outline-variant text-sm focus:ring-2 focus:ring-secondary focus:outline-none"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((v) => !v)}
+                    aria-label="Toggle password visibility"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant"
+                  >
+                    <span className="material-symbols-outlined text-[18px]">
+                      {showPassword ? "visibility_off" : "visibility"}
+                    </span>
+                  </button>
                 </div>
               </div>
 
@@ -462,7 +489,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 disabled={loading}
                 className="w-full min-h-[48px] rounded-xl bg-primary hover:bg-primary-container text-on-primary font-semibold text-sm"
               >
-                {loading ? "Authenticating..." : "Sign In to Role Portal"}
+                {loading ? "Signing In..." : "Sign In"}
               </button>
             </form>
           )}

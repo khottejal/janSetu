@@ -352,7 +352,9 @@ export interface WorkOrderItem {
   longitude: number;
   officeId: string;
   officeName: string;
+  districtName?: string;
   hierarchyType: HierarchyType;
+  description?: string;
   supportCount: number;
   evidenceCount: number;
   aiEstimatedHours: number;
@@ -363,6 +365,8 @@ export interface WorkOrderItem {
   delegatedToName?: string | null;
   internalDirective?: string | null;
   beforeMedia: IssueMediaAsset;
+  timeline?: TimelineEntry[];
+  redFlag?: IssueDetail["redFlag"];
   rejectionRatePercent?: number;
   socialMediaPostUrl?: string | null;
   dlpFlagged?: boolean;
