@@ -15,7 +15,7 @@ import { RoleEnum } from "../../constant/RoleEnum";
 import { AuthTokenDto, OfficerAuthDto, OtpSessionDto, UserClaimsDto } from "../../dto/UserClaimsDto";
 import { AuthException } from "../../exception/AuthException";
 import { IUserProfileRepository } from "../../repository/interfaces/IUserProfileRepository";
-import { IAuthService } from "../interfaces/IAuthService";
+import { IAuthService, OfficerSummaryDto, RegisterOfficerInput } from "../interfaces/IAuthService";
 
 export class CognitoAuthServiceImpl implements IAuthService {
   private readonly cognito = new CognitoIdentityProviderClient({});
@@ -186,7 +186,14 @@ export class CognitoAuthServiceImpl implements IAuthService {
     };
   }
 
-  async loginOfficer(email: string, password: string, _mfaCode?: string): Promise<OfficerAuthDto> {
+  async loginOfficer(
+    email: string,
+    password: string,
+    _mfaCode?: string,
+    expectedDistrict?: string,
+    expectedDept?: string,
+    expectedRole?: string
+  ): Promise<OfficerAuthDto> {
     let authResp;
     try {
       authResp = await this.cognito.send(
@@ -217,9 +224,28 @@ export class CognitoAuthServiceImpl implements IAuthService {
     const profile = await this.userRepo.findUserById(sub);
 
     const districtCode = attrMap.get("custom:districtCode") || profile?.districtCode || "MUM";
+    const departmentCode = attrMap.get("custom:deptCode") || profile?.deptCode || "RD";
+    const role = attrMap.get("custom:role") || profile?.role || "FIELD_JE";
     const officeIdRaw = attrMap.get("custom:officeId") || profile?.officeId || "ALL_OFFICES";
     // Strip OFFICE# if ever mistakenly stored, preserving clean officeId rule
     const cleanOfficeId = officeIdRaw.replace(/^OFFICE#/, "");
+
+    if (role !== "ADMIN") {
+      const reqRole = expectedRole?.toUpperCase();
+      const reqDist = expectedDistrict?.toUpperCase();
+      const reqDept = expectedDept?.toUpperCase();
+      if (
+        (reqRole && reqRole !== role) ||
+        (reqDist && reqDist !== "ALL" && reqDist !== districtCode) ||
+        (reqDept && reqDept !== departmentCode)
+      ) {
+        throw new AuthException(
+          ErrorCodeEnum.CROSS_DEPARTMENT_FORBIDDEN,
+          `Access denied: account is registered for ${districtCode} • ${departmentCode} (${role}).`,
+          403
+        );
+      }
+    }
 
     return {
       accessToken: result.AccessToken,
@@ -230,13 +256,114 @@ export class CognitoAuthServiceImpl implements IAuthService {
         officerId: profile?.officerId || sub,
         name: profile?.name || email.split("@")[0],
         designation: profile?.designation || "Municipal Officer",
-        role: attrMap.get("custom:role") || profile?.role || "FIELD_JE",
-        departmentCode: attrMap.get("custom:deptCode") || profile?.deptCode || "RD",
+        role,
+        departmentCode,
         officeId: cleanOfficeId,
         jurisdictionType: districtCode === "SAT" ? "RURAL" : districtCode === "ALL" ? "ALL" : "URBAN",
         districtCode,
       },
     };
+  }
+
+  async registerOfficerAccount(input: RegisterOfficerInput): Promise<OfficerSummaryDto> {
+    const email = input.email.trim().toLowerCase();
+    const districtCode = input.districtCode.trim().toUpperCase();
+    const departmentCode = input.departmentCode.trim().toUpperCase();
+    const officeId = `${districtCode}_HQ`;
+    const prefix = input.role === "DEPT_HEAD" ? "off_head_" : "off_lead_";
+    const officerId = `${prefix}${crypto.randomBytes(4).toString("hex")}`;
+
+    let sub = "";
+    try {
+      const created = await this.cognito.send(
+        new AdminCreateUserCommand({
+          UserPoolId: this.officerPoolId,
+          Username: email,
+          MessageAction: "SUPPRESS",
+          UserAttributes: [
+            { Name: "email", Value: email },
+            { Name: "email_verified", Value: "true" },
+            { Name: "name", Value: input.name.trim() },
+            { Name: "custom:role", Value: input.role },
+            { Name: "custom:deptCode", Value: departmentCode },
+            { Name: "custom:districtCode", Value: districtCode },
+            { Name: "custom:officeId", Value: officeId },
+          ],
+        })
+      );
+      sub = created.User?.Attributes?.find((a) => a.Name === "sub")?.Value || "";
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Cognito user creation failed";
+      throw new AuthException(ErrorCodeEnum.VALIDATION_ERROR, msg, 400);
+    }
+
+    await this.cognito.send(
+      new AdminSetUserPasswordCommand({
+        UserPoolId: this.officerPoolId,
+        Username: email,
+        Password: input.password,
+        Permanent: true,
+      })
+    );
+
+    if (!sub) {
+      const fetched = await this.cognito.send(
+        new AdminGetUserCommand({ UserPoolId: this.officerPoolId, Username: email })
+      );
+      sub = fetched.UserAttributes?.find((a) => a.Name === "sub")?.Value || email;
+    }
+
+    const now = new Date().toISOString();
+    await this.userRepo.saveOfficerProfile({
+      PK: DynamoKeys.userPk(sub),
+      SK: DynamoKeys.userProfileSk(),
+      GSI1_PK: `ROLE#${input.role}`,
+      GSI1_SK: `${districtCode}#${departmentCode}#${email}`,
+      role: input.role,
+      email,
+      officerId,
+      name: input.name.trim(),
+      designation: input.designation.trim(),
+      deptCode: departmentCode,
+      districtCode,
+      officeId,
+      updatedAt: now,
+    });
+
+    return {
+      officerId,
+      name: input.name.trim(),
+      email,
+      designation: input.designation.trim(),
+      role: input.role,
+      departmentCode,
+      districtCode,
+      officeId,
+      officeName: `${districtCode} Civic HQ`,
+      activeAssignedCount: 0,
+      createdAt: now,
+    };
+  }
+
+  async listOfficersByRole(
+    role: string,
+    districtCode?: string,
+    deptCode?: string
+  ): Promise<OfficerSummaryDto[]> {
+    const profiles = await this.userRepo.listOfficersByRole(role, districtCode, deptCode);
+    return profiles.map((p) => ({
+      officerId: p.officerId || p.PK.replace(/^USER#/, ""),
+      name: p.name || p.email || "Officer",
+      email: p.email || "",
+      designation: p.designation || (role === "DEPT_HEAD" ? "Department Head" : "Lead Officer"),
+      role: p.role,
+      departmentCode: p.deptCode || "RD",
+      districtCode: p.districtCode || "SAN",
+      officeId: (p.officeId || "SAN_HQ").replace(/^OFFICE#/, ""),
+      officeName: `${p.districtCode || "SAN"} Civic HQ`,
+      activeAssignedCount: 0,
+      createdAt: p.updatedAt,
+    }));
   }
 
   async authorizeRequest(jwtToken: string, rawPath: string, method: string): Promise<UserClaimsDto> {

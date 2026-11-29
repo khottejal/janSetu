@@ -40,8 +40,10 @@ const [
 
 // Local in-memory store used ONLY when AWS credentials are absent
 const LOCAL_STORE_PATH = path.join(__dirname, ".local-issues.json");
+const LOCAL_USERS_PATH = path.join(__dirname, ".local-users.json");
 const localMedia = new Map();
 const localIssues = new Map();
+const localUsers = new Map(); // email -> { officerId, name, email, password, designation, role, departmentCode, districtCode, officeId }
 const localVotes = new Map(); // semanticIssueId -> Map<userId, "YES_FIXED" | "STILL_BROKEN">
 let localKillSwitch = {
   paused: false,
@@ -79,7 +81,30 @@ function saveLocalIssues() {
   }
 }
 
+function loadLocalUsers() {
+  try {
+    if (!fs.existsSync(LOCAL_USERS_PATH)) return;
+    const raw = JSON.parse(fs.readFileSync(LOCAL_USERS_PATH, "utf8"));
+    if (Array.isArray(raw)) {
+      for (const u of raw) {
+        if (u?.email) localUsers.set(u.email.toLowerCase(), u);
+      }
+    }
+  } catch {
+    // ignore corrupt local users
+  }
+}
+
+function saveLocalUsers() {
+  try {
+    fs.writeFileSync(LOCAL_USERS_PATH, JSON.stringify(Array.from(localUsers.values()), null, 2));
+  } catch {
+    // ignore write error
+  }
+}
+
 loadLocalIssues();
+loadLocalUsers();
 
 function haversineMeters(lat1, lon1, lat2, lon2) {
   const R = 6371000;
@@ -329,16 +354,88 @@ const server = http.createServer(async (req, res) => {
 
       if (pathname === "/v1/auth/officer/login" && method === "POST") {
         const reqBody = JSON.parse(bodyStr || "{}");
-        const mail = String(reqBody.email || "").toLowerCase();
-        const role =
-          reqBody.role ||
-          (mail.includes("admin")
-            ? "ADMIN"
-            : mail.includes("je") || mail.includes("field")
-            ? "FIELD_JE"
-            : "DEPT_HEAD");
-        const deptCode = reqBody.departmentCode || "RD";
-        const distCode = reqBody.districtCode || "SAN";
+        const mail = String(reqBody.email || "").trim().toLowerCase();
+        const requestedRole = String(reqBody.role || "").toUpperCase();
+        const existingUser = localUsers.get(mail);
+
+        if (requestedRole === "ADMIN" || mail.includes("admin")) {
+          if (existingUser && existingUser.password && reqBody.password !== existingUser.password) {
+            return sendJson(res, 401, {
+              success: false,
+              statusCode: 401,
+              message: "Invalid admin email or password.",
+              data: null,
+              error: { errorCode: "UNAUTHORIZED" },
+              metadata: { timestamp: new Date().toISOString(), correlationId, path: pathname, version: "v1" },
+            });
+          }
+          return sendJson(
+            res,
+            200,
+            envelope(
+              {
+                accessToken: "local_officer_token",
+                idToken: "local_officer_token",
+                refreshToken: "local_refresh_token",
+                expiresIn: 3600,
+                officer: {
+                  officerId: existingUser?.officerId || "off_admin_01",
+                  name: existingUser?.name || reqBody.email || "Central Admin",
+                  designation: "Central Admin",
+                  role: "ADMIN",
+                  departmentCode: "RD",
+                  officeId: "ALL_HQ",
+                  jurisdictionType: "URBAN",
+                  districtCode: "ALL",
+                },
+              },
+              "Central Admin authenticated (local mode).",
+              pathname,
+              correlationId,
+              200
+            )
+          );
+        }
+
+        if (!existingUser) {
+          return sendJson(res, 401, {
+            success: false,
+            statusCode: 401,
+            message: "Account not registered. Ask Central Admin (for Department Head) or your Department Head (for Lead Officer) to register your email and password.",
+            data: null,
+            error: { errorCode: "UNAUTHORIZED" },
+            metadata: { timestamp: new Date().toISOString(), correlationId, path: pathname, version: "v1" },
+          });
+        }
+
+        if (existingUser.password && reqBody.password !== existingUser.password) {
+          return sendJson(res, 401, {
+            success: false,
+            statusCode: 401,
+            message: "Invalid email or password.",
+            data: null,
+            error: { errorCode: "UNAUTHORIZED" },
+            metadata: { timestamp: new Date().toISOString(), correlationId, path: pathname, version: "v1" },
+          });
+        }
+
+        const reqDist = String(reqBody.districtCode || "").toUpperCase();
+        const reqDept = String(reqBody.departmentCode || "").toUpperCase();
+        if (
+          (reqDist && existingUser.districtCode && reqDist !== existingUser.districtCode) ||
+          (reqDept && existingUser.departmentCode && reqDept !== existingUser.departmentCode) ||
+          (requestedRole && existingUser.role && requestedRole !== existingUser.role)
+        ) {
+          return sendJson(res, 403, {
+            success: false,
+            statusCode: 403,
+            message: `Access denied: this account is registered for ${existingUser.districtCode} • ${existingUser.departmentCode} (${existingUser.role === "FIELD_JE" ? "Lead Officer" : "Department Head"}).`,
+            data: null,
+            error: { errorCode: "FORBIDDEN" },
+            metadata: { timestamp: new Date().toISOString(), correlationId, path: pathname, version: "v1" },
+          });
+        }
+
         return sendJson(
           res,
           200,
@@ -349,22 +446,17 @@ const server = http.createServer(async (req, res) => {
               refreshToken: "local_refresh_token",
               expiresIn: 3600,
               officer: {
-                officerId: role === "FIELD_JE" ? "off_local_je_01" : "off_local_01",
-                name: reqBody.email || (role === "FIELD_JE" ? "JE Santosh Jadhav" : "Department Head"),
-                designation:
-                  role === "ADMIN"
-                    ? "Platform Admin"
-                    : role === "FIELD_JE"
-                    ? "Lead Field Officer"
-                    : "Department Head",
-                role,
-                departmentCode: deptCode,
-                officeId: `${distCode}_HQ`,
+                officerId: existingUser.officerId,
+                name: existingUser.name,
+                designation: existingUser.designation || (existingUser.role === "FIELD_JE" ? "Lead Officer" : "Department Head"),
+                role: existingUser.role,
+                departmentCode: existingUser.departmentCode,
+                officeId: existingUser.officeId,
                 jurisdictionType: "URBAN",
-                districtCode: distCode,
+                districtCode: existingUser.districtCode,
               },
             },
-            "Officer authenticated (local mode).",
+            "Department officer authenticated (local mode).",
             pathname,
             correlationId,
             200
@@ -716,36 +808,68 @@ const server = http.createServer(async (req, res) => {
       }
 
       if (pathname === "/v1/workforce/team" && method === "GET") {
+        const reqDept = (url.searchParams.get("departmentCode") || "").toUpperCase();
+        const reqDist = (url.searchParams.get("districtCode") || "").toUpperCase();
+        const customLeads = Array.from(localUsers.values())
+          .filter((u) => u.role === "FIELD_JE")
+          .filter((u) => !reqDept || (u.departmentCode || "").toUpperCase() === reqDept)
+          .filter((u) => !reqDist || reqDist === "ALL" || (u.districtCode || "").toUpperCase() === reqDist)
+          .map((u) => ({
+            officerId: u.officerId,
+            name: u.name,
+            email: u.email,
+            designation: u.designation || "Lead Officer",
+            role: u.role,
+            departmentCode: u.departmentCode,
+            districtCode: u.districtCode,
+            officeId: u.officeId,
+            activeTasksCount: Array.from(localIssues.values()).filter(
+              (i) => i.delegatedToName === u.name && i.status !== "CLOSED" && i.status !== "DISCARDED"
+            ).length,
+          }));
         return sendJson(
           res,
           200,
           envelope(
-            [
-              {
-                officerId: "off_local_je_01",
-                name: "JE Santosh Jadhav",
-                designation: "Junior Engineer (Field)",
-                role: "FIELD_JE",
-                departmentCode: "RD",
-                officeId: "MUM_KW",
-                activeTasksCount: 1,
-              },
-              {
-                officerId: "off_local_je_02",
-                name: "JE Priya Deshmukh",
-                designation: "Junior Engineer (Field)",
-                role: "FIELD_JE",
-                departmentCode: "WS",
-                officeId: "MUM_KW",
-                activeTasksCount: 0,
-              },
-            ],
+            customLeads,
             "Team roster loaded (local mode).",
             pathname,
             correlationId,
             200
           )
         );
+      }
+
+      if (pathname === "/v1/workforce/team" && method === "POST") {
+        const payload = JSON.parse(bodyStr || "{}");
+        const email = String(payload.email || "").trim().toLowerCase();
+        if (!email || !payload.name || !payload.password) {
+          return sendJson(res, 400, {
+            success: false,
+            statusCode: 400,
+            message: "Name, email, and password are required.",
+            data: null,
+            error: { errorCode: "VALIDATION_ERROR" },
+            metadata: { timestamp: new Date().toISOString(), correlationId, path: pathname, version: "v1" },
+          });
+        }
+        const distCode = String(payload.districtCode || "SAN").toUpperCase();
+        const deptCode = String(payload.departmentCode || "RD").toUpperCase();
+        const officer = {
+          officerId: `off_lead_${crypto.randomBytes(4).toString("hex")}`,
+          name: String(payload.name).trim(),
+          email,
+          password: String(payload.password),
+          designation: String(payload.designation || "Field Lead Officer").trim(),
+          role: "FIELD_JE",
+          departmentCode: deptCode,
+          districtCode: distCode,
+          officeId: `${distCode}_HQ`,
+          activeTasksCount: 0,
+        };
+        localUsers.set(email, officer);
+        saveLocalUsers();
+        return sendJson(res, 201, envelope(officer, "Lead officer account created.", pathname, correlationId, 201));
       }
 
       const wfViewMatch = pathname.match(/^\/v1\/workforce\/issues\/([^/]+)\/view$/);
@@ -869,6 +993,8 @@ const server = http.createServer(async (req, res) => {
             semanticIssueId: i.semanticIssueId,
             departmentCode: i.departmentCode,
             category: i.category,
+            districtName: i.districtName || "Unknown District",
+            responsibleOffice: i.responsibleOffice || "",
             reportedAddress: i.reportedAddress,
             latitude: i.latitude,
             longitude: i.longitude,
@@ -903,11 +1029,60 @@ const server = http.createServer(async (req, res) => {
       if (dismissMatch && method === "POST") {
         const issue = localIssues.get(decodeURIComponent(dismissMatch[1]));
         if (issue) {
-          issue.status = "REPORTED";
+          issue.status = "REOPENED";
           issue.redFlag = null;
-          issue.timeline.push({ status: "REPORTED", actor: "Platform Admin (Red Flag Dismissed)", timestamp: new Date().toISOString() });
+          issue.timeline.push({ status: "REOPENED", actor: "Platform Admin (Flag Rejected — Returned to Department)", timestamp: new Date().toISOString() });
         }
-        return sendJson(res, 200, envelope({ semanticIssueId: issue?.semanticIssueId, status: "REPORTED" }, "Red flag dismissed.", pathname, correlationId, 200));
+        return sendJson(res, 200, envelope({ semanticIssueId: issue?.semanticIssueId, status: "REOPENED" }, "Red flag dismissed.", pathname, correlationId, 200));
+      }
+
+      if (pathname === "/v1/admin/department-heads" && method === "GET") {
+        const heads = Array.from(localUsers.values())
+          .filter((u) => u.role === "DEPT_HEAD")
+          .map((u) => ({
+            officerId: u.officerId,
+            name: u.name,
+            email: u.email,
+            designation: u.designation,
+            role: u.role,
+            departmentCode: u.departmentCode,
+            districtCode: u.districtCode,
+            officeId: u.officeId,
+            createdAt: u.createdAt || new Date().toISOString(),
+          }));
+        return sendJson(res, 200, envelope(heads, "Department heads loaded (local mode).", pathname, correlationId, 200));
+      }
+
+      if (pathname === "/v1/admin/department-heads" && method === "POST") {
+        const payload = JSON.parse(bodyStr || "{}");
+        const email = String(payload.email || "").trim().toLowerCase();
+        if (!email || !payload.name || !payload.password) {
+          return sendJson(res, 400, {
+            success: false,
+            statusCode: 400,
+            message: "Name, email, and password are required.",
+            data: null,
+            error: { errorCode: "VALIDATION_ERROR" },
+            metadata: { timestamp: new Date().toISOString(), correlationId, path: pathname, version: "v1" },
+          });
+        }
+        const distCode = String(payload.districtCode || "SAN").toUpperCase();
+        const deptCode = String(payload.departmentCode || "RD").toUpperCase();
+        const head = {
+          officerId: `off_head_${crypto.randomBytes(4).toString("hex")}`,
+          name: String(payload.name).trim(),
+          email,
+          password: String(payload.password),
+          designation: String(payload.designation || "Department Head").trim(),
+          role: "DEPT_HEAD",
+          departmentCode: deptCode,
+          districtCode: distCode,
+          officeId: `${distCode}_HQ`,
+          createdAt: new Date().toISOString(),
+        };
+        localUsers.set(email, head);
+        saveLocalUsers();
+        return sendJson(res, 201, envelope(head, "Department Head account registered.", pathname, correlationId, 201));
       }
 
       if (pathname === "/v1/admin/social-escalation/kill-switch" && method === "POST") {

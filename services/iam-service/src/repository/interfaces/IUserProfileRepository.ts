@@ -6,5 +6,7 @@ export interface IUserProfileRepository {
   deleteOtpSession(sessionToken: string): Promise<void>;
   upsertCitizenProfile(userUuid: string, phoneHash: string, locale: string): Promise<UserProfileEntity>;
   findUserById(userUuid: string): Promise<UserProfileEntity | null>;
+  saveOfficerProfile(profile: UserProfileEntity): Promise<void>;
+  listOfficersByRole(role: string, districtCode?: string, deptCode?: string): Promise<UserProfileEntity[]>;
   adjustReputationScore(userUuid: string, delta: number): Promise<number>;
 }

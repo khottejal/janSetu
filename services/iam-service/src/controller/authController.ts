@@ -38,10 +38,75 @@ export const handler = async (
     }
 
     if (path.endsWith("/officer/login")) {
-      const req = body as OfficerLoginReq;
-      const data = await authService.loginOfficer(req.email, req.password, req.mfaCode);
+      const req = body as OfficerLoginReq & {
+        districtCode?: string;
+        departmentCode?: string;
+        role?: string;
+      };
+      const data = await authService.loginOfficer(
+        req.email,
+        req.password,
+        req.mfaCode,
+        req.districtCode,
+        req.departmentCode,
+        req.role
+      );
       logStructured({ correlationId, service: "iam-service", route: path, status: 200, latencyMs: Date.now() - startedAt });
       return lambdaJsonResponse(okEnvelope(data, "Officer authenticated.", path, correlationId, 200));
+    }
+
+    const method = event.requestContext?.http?.method || "GET";
+    const authorizerCtx = (
+      event.requestContext as unknown as {
+        authorizer?: { lambda?: Record<string, string> };
+      }
+    )?.authorizer?.lambda;
+
+    if (path.endsWith("/admin/department-heads")) {
+      if (authorizerCtx?.role !== "ADMIN") {
+        throw new AuthException(ErrorCodeEnum.CROSS_DEPARTMENT_FORBIDDEN, "Central Admin access required.", 403);
+      }
+      if (method === "GET") {
+        const data = await authService.listOfficersByRole("DEPT_HEAD");
+        return lambdaJsonResponse(okEnvelope(data, "Department heads loaded.", path, correlationId, 200));
+      }
+      if (method === "POST") {
+        const data = await authService.registerOfficerAccount({
+          name: String(body.name || ""),
+          email: String(body.email || ""),
+          password: String(body.password || ""),
+          designation: String(body.designation || "Department Head"),
+          role: "DEPT_HEAD",
+          districtCode: String(body.districtCode || "SAN"),
+          departmentCode: String(body.departmentCode || "RD"),
+        });
+        return lambdaJsonResponse(okEnvelope(data, "Department Head registered.", path, correlationId, 201));
+      }
+    }
+
+    if (path.endsWith("/workforce/team")) {
+      const callerRole = authorizerCtx?.role || "";
+      const callerDept = callerRole === "ADMIN" ? event.queryStringParameters?.departmentCode : authorizerCtx?.deptCode;
+      const callerDist = callerRole === "ADMIN" ? event.queryStringParameters?.districtCode : authorizerCtx?.districtCode;
+      if (method === "GET") {
+        const data = await authService.listOfficersByRole("FIELD_JE", callerDist, callerDept);
+        return lambdaJsonResponse(okEnvelope(data, "Team roster loaded.", path, correlationId, 200));
+      }
+      if (method === "POST") {
+        if (callerRole !== "DEPT_HEAD" && callerRole !== "OFFICE_HEAD" && callerRole !== "ADMIN") {
+          throw new AuthException(ErrorCodeEnum.CROSS_DEPARTMENT_FORBIDDEN, "Only Department Heads can create Lead Officers.", 403);
+        }
+        const data = await authService.registerOfficerAccount({
+          name: String(body.name || ""),
+          email: String(body.email || ""),
+          password: String(body.password || ""),
+          designation: String(body.designation || "Lead Officer"),
+          role: "FIELD_JE",
+          districtCode: callerRole === "ADMIN" ? String(body.districtCode || "SAN") : callerDist || "SAN",
+          departmentCode: callerRole === "ADMIN" ? String(body.departmentCode || "RD") : callerDept || "RD",
+        });
+        return lambdaJsonResponse(okEnvelope(data, "Lead Officer registered.", path, correlationId, 201));
+      }
     }
 
     return lambdaJsonResponse(

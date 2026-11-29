@@ -9,7 +9,11 @@ function loadStoredUser(): AuthUser | null {
   try {
     const raw = localStorage.getItem(USER_KEY);
     if (!raw) return null;
-    return JSON.parse(raw) as AuthUser;
+    const parsed = JSON.parse(raw) as AuthUser;
+    if (parsed.phoneMasked === "+91•••2345") {
+      parsed.phoneMasked = "User";
+    }
+    return parsed;
   } catch {
     return null;
   }
@@ -50,7 +54,7 @@ export function useAuth() {
           userId: payload.user.userId,
           role: "CITIZEN",
           reputationScore: payload.user.reputationScore,
-          phoneMasked: phoneMasked || "+91•••2345",
+          phoneMasked: phoneMasked || "Verified Citizen",
         };
       } else {
         throw new Error("Invalid authentication response payload.");

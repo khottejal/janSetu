@@ -81,7 +81,7 @@ export default function App() {
   const [pendingVerifyCount, setPendingVerifyCount] = useState(1);
 
   const [authOpen, setAuthOpen] = useState(false);
-  const [authTab, setAuthTab] = useState<"CITIZEN" | "OFFICER">("CITIZEN");
+  const [authTab, setAuthTab] = useState<"CITIZEN" | "OFFICER" | "ADMIN">("CITIZEN");
   const [authReason, setAuthReason] = useState<string | null>(null);
   const pendingActionRef = useRef<(() => void) | null>(null);
 
@@ -125,7 +125,7 @@ export default function App() {
   const openAuthModal = useCallback(
     (
       reason?: string,
-      tab: "CITIZEN" | "OFFICER" = "CITIZEN",
+      tab: "CITIZEN" | "OFFICER" | "ADMIN" = "CITIZEN",
       onAfterAuth?: () => void
     ) => {
       setAuthReason(reason ?? null);
@@ -357,8 +357,8 @@ export default function App() {
                 user={user}
                 onOpenAdminLogin={() =>
                   openAuthModal(
-                    "Sign in as Platform Admin (Ankita Mehta).",
-                    "OFFICER"
+                    "Sign in with Central Admin email and password.",
+                    "ADMIN"
                   )
                 }
                 onLogout={() => {

@@ -4,6 +4,7 @@ import {
   DynamoDBDocumentClient,
   GetCommand,
   PutCommand,
+  QueryCommand,
   UpdateCommand,
 } from "@aws-sdk/lib-dynamodb";
 import * as AWSXRay from "aws-xray-sdk-core";
@@ -85,6 +86,40 @@ export class DynamoUserRepositoryImpl implements IUserProfileRepository {
       })
     );
     return (resp.Item as UserProfileEntity) || null;
+  }
+
+  async saveOfficerProfile(profile: UserProfileEntity): Promise<void> {
+    await this.docClient.send(
+      new PutCommand({
+        TableName: this.tableName,
+        Item: profile,
+      })
+    );
+  }
+
+  async listOfficersByRole(
+    role: string,
+    districtCode?: string,
+    deptCode?: string
+  ): Promise<UserProfileEntity[]> {
+    const resp = await this.docClient.send(
+      new QueryCommand({
+        TableName: this.tableName,
+        IndexName: "GSI-1",
+        KeyConditionExpression: "GSI1_PK = :gpk",
+        ExpressionAttributeValues: { ":gpk": `ROLE#${role}` },
+      })
+    );
+    const items = (resp.Items as UserProfileEntity[]) || [];
+    return items.filter((item) => {
+      if (districtCode && districtCode !== "ALL" && item.districtCode !== districtCode) {
+        return false;
+      }
+      if (deptCode && deptCode !== "ALL" && item.deptCode !== deptCode) {
+        return false;
+      }
+      return true;
+    });
   }
 
   async adjustReputationScore(userUuid: string, delta: number): Promise<number> {

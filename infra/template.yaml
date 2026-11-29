@@ -16,10 +16,16 @@ Parameters:
     Type: String
     NoEcho: true
     Default: "REPLACE_WITH_GEMINI_KEY"
+  GeminiModelId:
+    Type: String
+    Default: "gemini-2.0-flash"
   FfmpegLayerArn:
     Type: String
     Default: ""
     Description: ARN of ap-south-1 static FFmpeg Lambda layer (/opt/bin/ffmpeg)
+
+Conditions:
+  HasFfmpegLayer: !Not [!Equals [!Ref FfmpegLayerArn, ""]]
 
 Globals:
   Function:
@@ -334,6 +340,34 @@ Resources:
         OfficerLogin:
           Type: HttpApi
           Properties: { ApiId: !Ref JanSetuHttpApi, Path: /v1/auth/officer/login, Method: POST }
+        AdminHeadsGet:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref JanSetuHttpApi
+            Path: /v1/admin/department-heads
+            Method: GET
+            Auth: { Authorizer: JwtAuthorizer }
+        AdminHeadsPost:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref JanSetuHttpApi
+            Path: /v1/admin/department-heads
+            Method: POST
+            Auth: { Authorizer: JwtAuthorizer }
+        TeamRosterGet:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref JanSetuHttpApi
+            Path: /v1/workforce/team
+            Method: GET
+            Auth: { Authorizer: JwtAuthorizer }
+        TeamRosterPost:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref JanSetuHttpApi
+            Path: /v1/workforce/team
+            Method: POST
+            Auth: { Authorizer: JwtAuthorizer }
 
   GisServiceFunction:
     Type: AWS::Serverless::Function
@@ -409,119 +443,174 @@ Resources:
             Auth: { Authorizer: JwtAuthorizer }
 
   # =====================================================================
-  # 5B. SPRINT 1 — MEMBER A & C SERVICES (Uncomment once pushed & built)
+  # 5B. MEDIA, AI GATEWAY, ANALYTICS, VOTING & NOTIFICATION SERVICES
   # =====================================================================
-  # MediaPresignerFunction:
-  #   Type: AWS::Serverless::Function
-  #   Properties:
-  #     FunctionName: !Sub "jansetu-media-presigner-${StageName}"
-  #     CodeUri: ../services/media-service/api-presigner-ts/
-  #     Handler: dist/controller/mediaController.handler
-  #     Policies:
-  #       - DynamoDBCrudPolicy:
-  #           TableName: !Ref JanSetuMasterTable
-  #       - S3CrudPolicy:
-  #           BucketName: !Ref MediaRawBucket
-  #       - S3ReadPolicy:
-  #           BucketName: !Ref MediaProcessedBucket
-  #     Events:
-  #       PresignUpload:
-  #         Type: HttpApi
-  #         Properties:
-  #           ApiId: !Ref JanSetuHttpApi
-  #           Path: /v1/media/presign-upload
-  #           Method: POST
-  #           Auth: { Authorizer: JwtAuthorizer }
-  #       GetMediaStatus:
-  #         Type: HttpApi
-  #         Properties:
-  #           ApiId: !Ref JanSetuHttpApi
-  #           Path: /v1/media/{trackingId}
-  #           Method: GET
-  #           Auth: { Authorizer: JwtAuthorizer }
-  #
-  # MediaVideoWorkerFunction:
-  #   Type: AWS::Serverless::Function
-  #   Properties:
-  #     FunctionName: !Sub "jansetu-media-worker-${StageName}"
-  #     Runtime: python3.11
-  #     Timeout: 30
-  #     MemorySize: 1024
-  #     CodeUri: ../services/media-service/video-worker-py/
-  #     Handler: handler.handler
-  #     Layers:
-  #       - !Ref FfmpegLayerArn
-  #     Environment:
-  #       Variables:
-  #         RAW_BUCKET: !Sub "jansetu-media-raw-${AWS::AccountId}-${StageName}"
-  #     Policies:
-  #       - DynamoDBCrudPolicy:
-  #           TableName: !Ref JanSetuMasterTable
-  #       - EventBridgePutEventsPolicy:
-  #           EventBusName: !Ref JanSetuEventBus
-  #       - Statement:
-  #           - Effect: Allow
-  #             Action: ["s3:GetObject"]
-  #             Resource: !Sub "arn:aws:s3:::jansetu-media-raw-${AWS::AccountId}-${StageName}/*"
-  #           - Effect: Allow
-  #             Action: ["s3:PutObject"]
-  #             Resource: !Sub "${MediaProcessedBucket.Arn}/*"
-  #     Events:
-  #       RawMediaUploaded:
-  #         Type: S3
-  #         Properties:
-  #           Bucket: !Ref MediaRawBucket
-  #           Events: s3:ObjectCreated:*
-  #           Filter:
-  #             S3Key:
-  #               Rules:
-  #                 - Name: prefix
-  #                   Value: raw/
-  #
-  # AiGatewayFunction:
-  #   Type: AWS::Serverless::Function
-  #   Properties:
-  #     FunctionName: !Sub "jansetu-ai-gateway-${StageName}"
-  #     Runtime: python3.11
-  #     Timeout: 20
-  #     MemorySize: 512
-  #     CodeUri: ../services/ai-gateway-service/
-  #     Handler: app.main.lambda_handler
-  #     Environment:
-  #       Variables:
-  #         BEDROCK_MODEL_ID: "anthropic.claude-3-haiku-20240307-v1:0"
-  #         GEMINI_API_KEY: !Ref GeminiApiKey
-  #         FALLBACK_TIMEOUT_SEC: "4.0"
-  #     Policies:
-  #       - DynamoDBCrudPolicy:
-  #           TableName: !Ref JanSetuMasterTable
-  #       - S3ReadPolicy:
-  #           BucketName: !Ref MediaProcessedBucket
-  #       - Statement:
-  #           - Effect: Allow
-  #             Action:
-  #               - rekognition:DetectLabels
-  #               - rekognition:DetectModerationLabels
-  #               - bedrock:InvokeModel
-  #             Resource: "*"
-  #
-  # AnalyticsMapFunction:
-  #   Type: AWS::Serverless::Function
-  #   Properties:
-  #     FunctionName: !Sub "jansetu-analytics-map-${StageName}"
-  #     CodeUri: ../services/analytics-map-service/
-  #     Handler: dist/controller/publicMapController.handler
-  #     MemorySize: 512
-  #     Policies:
-  #       - DynamoDBReadPolicy:
-  #           TableName: !Ref JanSetuMasterTable
-  #     Events:
-  #       GetPins:
-  #         Type: HttpApi
-  #         Properties: { ApiId: !Ref JanSetuHttpApi, Path: /v1/public/map/pins, Method: GET }
-  #       GetScoreboard:
-  #         Type: HttpApi
-  #         Properties: { ApiId: !Ref JanSetuHttpApi, Path: /v1/public/scoreboard, Method: GET }
+  MediaPresignerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "jansetu-media-presigner-${StageName}"
+      CodeUri: ../services/media-service/api-presigner-ts/
+      Handler: dist/controller/mediaController.handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref JanSetuMasterTable
+        - S3CrudPolicy:
+            BucketName: !Ref MediaRawBucket
+        - S3ReadPolicy:
+            BucketName: !Ref MediaProcessedBucket
+      Events:
+        PresignUpload:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref JanSetuHttpApi
+            Path: /v1/media/presign-upload
+            Method: POST
+            Auth: { Authorizer: JwtAuthorizer }
+        GetMediaStatus:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref JanSetuHttpApi
+            Path: /v1/media/{trackingId}
+            Method: GET
+            Auth: { Authorizer: JwtAuthorizer }
+
+  MediaVideoWorkerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "jansetu-media-worker-${StageName}"
+      Runtime: python3.11
+      Timeout: 30
+      MemorySize: 1024
+      CodeUri: ../services/media-service/video-worker-py/
+      Handler: handler.handler
+      Layers: !If [HasFfmpegLayer, [!Ref FfmpegLayerArn], !Ref "AWS::NoValue"]
+      Environment:
+        Variables:
+          RAW_BUCKET: !Sub "jansetu-media-raw-${AWS::AccountId}-${StageName}"
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref JanSetuMasterTable
+        - EventBridgePutEventsPolicy:
+            EventBusName: !Ref JanSetuEventBus
+        - Statement:
+            - Effect: Allow
+              Action: ["s3:GetObject"]
+              Resource: !Sub "arn:aws:s3:::jansetu-media-raw-${AWS::AccountId}-${StageName}/*"
+            - Effect: Allow
+              Action: ["s3:PutObject"]
+              Resource: !Sub "${MediaProcessedBucket.Arn}/*"
+      Events:
+        RawMediaUploaded:
+          Type: S3
+          Properties:
+            Bucket: !Ref MediaRawBucket
+            Events: s3:ObjectCreated:*
+            Filter:
+              S3Key:
+                Rules:
+                  - Name: prefix
+                    Value: raw/
+
+  AiGatewayFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "jansetu-ai-gateway-${StageName}"
+      Runtime: python3.11
+      Timeout: 20
+      MemorySize: 512
+      CodeUri: ../services/ai-gateway-service/
+      Handler: app.main.lambda_handler
+      Environment:
+        Variables:
+          BEDROCK_MODEL_ID: "anthropic.claude-3-haiku-20240307-v1:0"
+          GEMINI_API_KEY: !Ref GeminiApiKey
+          GEMINI_MODEL_ID: !Ref GeminiModelId
+          FALLBACK_TIMEOUT_SEC: "4.0"
+          OFFICE_DIRECTORY_S3_BUCKET: !Ref MediaProcessedBucket
+          OFFICE_DIRECTORY_S3_PREFIX: "reference/aaple_sarkar/"
+          REFERENCE_S3_BUCKET: !Ref MediaProcessedBucket
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref JanSetuMasterTable
+        - S3ReadPolicy:
+            BucketName: !Ref MediaProcessedBucket
+        - Statement:
+            - Effect: Allow
+              Action:
+                - rekognition:DetectLabels
+                - rekognition:DetectModerationLabels
+                - bedrock:InvokeModel
+              Resource: "*"
+
+  AnalyticsMapFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "jansetu-analytics-map-${StageName}"
+      CodeUri: ../services/analytics-map-service/
+      Handler: dist/controller/publicMapController.handler
+      MemorySize: 512
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref JanSetuMasterTable
+      Events:
+        GetPins:
+          Type: HttpApi
+          Properties: { ApiId: !Ref JanSetuHttpApi, Path: /v1/public/map/pins, Method: GET }
+        GetScoreboard:
+          Type: HttpApi
+          Properties: { ApiId: !Ref JanSetuHttpApi, Path: /v1/public/scoreboard, Method: GET }
+
+  VotingServiceFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "jansetu-voting-${StageName}"
+      CodeUri: ../services/voting-service/
+      Handler: dist/controller/votingController.handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref JanSetuMasterTable
+        - EventBridgePutEventsPolicy:
+            EventBusName: !Ref JanSetuEventBus
+      Events:
+        GetBallot:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref JanSetuHttpApi
+            Path: /v1/voting/{semanticIssueId}/ballot
+            Method: GET
+        CastVote:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref JanSetuHttpApi
+            Path: /v1/voting/{semanticIssueId}/vote
+            Method: POST
+            Auth: { Authorizer: JwtAuthorizer }
+
+  NotificationConsumerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "jansetu-notification-consumer-${StageName}"
+      Runtime: python3.11
+      Timeout: 20
+      CodeUri: ../services/notification-social-service/
+      Handler: src.handlers.event_consumer.handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref JanSetuMasterTable
+        - Statement:
+            - Effect: Allow
+              Action: ["sns:Publish"]
+              Resource: "*"
+      Events:
+        CivicDomainEvents:
+          Type: EventBridgeRule
+          Properties:
+            EventBusName: !Ref JanSetuEventBus
+            Pattern:
+              source:
+                - "jansetu.issues"
+                - "jansetu.workforce"
+                - "jansetu.voting"
 
   HealthCheckLogGroup:
     Type: AWS::Logs::LogGroup

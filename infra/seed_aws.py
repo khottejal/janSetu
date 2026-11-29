@@ -10,6 +10,21 @@ STACK_NAME = os.getenv("STACK_NAME", "jansetu-base-dev")
 cf = boto3.client("cloudformation", region_name=REGION)
 ddb = boto3.resource("dynamodb", region_name=REGION)
 cognito = boto3.client("cognito-idp", region_name=REGION)
+s3 = boto3.client("s3", region_name=REGION)
+
+
+def seed_office_directory_s3(bucket_name: str):
+    seed_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seed-data", "aaple_sarkar")
+    if not os.path.isdir(seed_dir):
+        print(f"Skipping S3 office directory seed: {seed_dir} not found")
+        return
+    uploaded = 0
+    for fname in sorted(os.listdir(seed_dir)):
+        if fname.endswith(".json"):
+            fpath = os.path.join(seed_dir, fname)
+            s3.upload_file(fpath, bucket_name, f"reference/aaple_sarkar/{fname}", ExtraArgs={"ContentType": "application/json"})
+            uploaded += 1
+    print(f"Uploaded {uploaded} partitioned office-directory JSON files to s3://{bucket_name}/reference/aaple_sarkar/")
 
 
 def get_stack_outputs(stack_name: str) -> dict:
@@ -89,6 +104,7 @@ def main():
     table = ddb.Table(outputs["DynamoTableName"])
 
     seed_global_config(table)
+    seed_office_directory_s3(outputs["ProcessedBucketName"])
 
     # 1. Seed Demo Citizen
     citizen_phone = "+919820012345"
@@ -148,11 +164,12 @@ def main():
         })
         print(f"Seeded {meta['role']}: {email} (officeId={meta['officeId']})")
 
-    # 3. Export shared .env.aws file so all 3 team members paste identical AWS IDs
+    # 3. Export shared .env.aws file so all services have identical AWS IDs
     env_lines = [f"{k}={v}" for k, v in outputs.items()]
-    with open("../.env.aws.example", "w", encoding="utf-8") as f:
+    env_out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env.aws.example")
+    with open(env_out, "w", encoding="utf-8") as f:
         f.write("\n".join(env_lines) + "\n")
-    print("Exported stack outputs to d:/Aws Hackthon/jansetu/.env.aws.example")
+    print(f"Exported stack outputs to {env_out}")
 
 
 if __name__ == "__main__":

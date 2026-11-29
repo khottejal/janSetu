@@ -2,6 +2,7 @@ import { apiClient } from "../config/apiClient";
 import type {
   ApiResponseEnvelope,
   DepartmentCode,
+  DepartmentHeadRecord,
   DeptAnalyticsData,
   FraudQueueItem,
   JurisdictionDirectoryRow,
@@ -61,6 +62,21 @@ export async function fetchTeamOfficers(): Promise<TeamOfficer[]> {
   }
   const res = await apiClient.get<ApiResponseEnvelope<TeamOfficer[]>>(
     "/v1/workforce/team"
+  );
+  return res.data.data;
+}
+
+export async function createTeamOfficer(params: {
+  name: string;
+  email: string;
+  password: string;
+  designation: string;
+  districtCode: string;
+  departmentCode: string;
+}): Promise<TeamOfficer> {
+  const res = await apiClient.post<ApiResponseEnvelope<TeamOfficer>>(
+    "/v1/workforce/team",
+    params
   );
   return res.data.data;
 }
@@ -338,4 +354,29 @@ export async function saveSlaBenchmarks(
   next: SlaBenchmarkConfig[]
 ): Promise<SlaBenchmarkConfig[]> {
   return demoSaveSlaBenchmarks(next);
+}
+
+export async function fetchDepartmentHeads(): Promise<DepartmentHeadRecord[]> {
+  if (!isBackendConfigured()) {
+    return [];
+  }
+  const res = await apiClient.get<ApiResponseEnvelope<DepartmentHeadRecord[]>>(
+    "/v1/admin/department-heads"
+  );
+  return res.data.data || [];
+}
+
+export async function createDepartmentHead(params: {
+  name: string;
+  email: string;
+  password: string;
+  designation: string;
+  districtCode: string;
+  departmentCode: string;
+}): Promise<DepartmentHeadRecord> {
+  const res = await apiClient.post<ApiResponseEnvelope<DepartmentHeadRecord>>(
+    "/v1/admin/department-heads",
+    params
+  );
+  return res.data.data;
 }

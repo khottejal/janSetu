@@ -115,9 +115,7 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
   } = useLiveCamera();
 
   const envFallbackRef = useRef<HTMLInputElement | null>(null);
-  const galleryTestRef = useRef<HTMLInputElement | null>(null);
   const hasManualPinRef = useRef(false);
-  const allowGalleryTest = import.meta.env.VITE_ALLOW_GALLERY_TEST === "true";
 
   const [step, setStep] = useState<1 | 2 | 3 | 4>(
     mode === "NEW_ISSUE" ? 1 : 2
@@ -793,16 +791,13 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
                   <div className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-white/80 rounded-br-md" />
                 </div>
 
-                <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                  <span className="px-2.5 py-1 rounded-full bg-black/70 font-mono text-[10px] text-secondary-fixed">
-                    {pinLat.toFixed(4)}, {pinLng.toFixed(4)} • Hardware Lock
-                  </span>
-                  {captureKind === "VIDEO" && (
+                {captureKind === "VIDEO" && (
+                  <div className="absolute top-3 right-3 flex items-center justify-end">
                     <span className="px-2.5 py-1 rounded-full bg-error font-mono text-[11px] font-bold tabular-nums">
                       00:{String(elapsedSeconds).padStart(2, "0")} / 00:15
                     </span>
-                  )}
-                </div>
+                  </div>
+                )}
 
                 {captureKind === "VIDEO" && cameraActive && (
                   <div className="absolute bottom-3 left-4 flex items-center gap-1 bg-black/60 px-2.5 py-1 rounded-full">
@@ -864,25 +859,6 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
                   </div>
                 )}
               </div>
-
-              {allowGalleryTest && (
-                <div className="px-4 pt-3 flex items-center justify-center">
-                  <input
-                    ref={galleryTestRef}
-                    type="file"
-                    accept="image/*,video/*"
-                    onChange={handleEnvironmentInput}
-                    className="hidden"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => galleryTestRef.current?.click()}
-                    className="px-3.5 py-1.5 rounded-lg bg-primary-container border border-white/15 text-primary-fixed text-xs font-semibold hover:bg-white/10"
-                  >
-                    Choose Photo from Device
-                  </button>
-                </div>
-              )}
 
               {rejectionError && (
                 <div className="m-3 p-3 rounded-xl bg-error-container text-on-error-container text-xs font-semibold">
@@ -952,18 +928,7 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
                   </div>
                 )}
 
-                <div className="flex items-center justify-between">
-                  {mode === "NEW_ISSUE" ? (
-                    <button
-                      type="button"
-                      onClick={() => setStep(1)}
-                      className="px-3 py-2 rounded-lg bg-primary-container text-xs font-semibold"
-                    >
-                      ← Pin
-                    </button>
-                  ) : (
-                    <div className="w-12" />
-                  )}
+                <div className="flex items-center justify-center gap-4">
 
                   {captureKind === "IMAGE" ? (
                     <button
@@ -1012,7 +977,7 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
                     </button>
                   )}
 
-                  {mode !== "NEW_ISSUE" ? (
+                  {mode !== "NEW_ISSUE" && (
                     <button
                       type="button"
                       disabled={
@@ -1026,10 +991,6 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
                     >
                       {mode === "OFFICER_PROOF" ? "Use Proof →" : "Attach →"}
                     </button>
-                  ) : (
-                    <span className="text-[11px] text-primary-fixed/80 font-medium px-2">
-                      {uploadStage !== "IDLE" ? "Analyzing..." : "Auto-analyzes on capture"}
-                    </span>
                   )}
                 </div>
               </div>

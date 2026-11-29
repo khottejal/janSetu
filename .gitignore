@@ -6,6 +6,8 @@ target/
 .env
 .env.local
 .env.*
+!.env.example
+!.env.aws.example
 dist/
 .venv/
 venv/
@@ -15,3 +17,6 @@ ENV/
 check_bedrock.py
 test_profiles.py
 test-data/
+*.tsbuildinfo
+scripts/.local-issues.json
+scripts/.local-users.json

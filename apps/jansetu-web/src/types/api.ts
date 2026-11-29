@@ -334,6 +334,8 @@ export interface TeamOfficer {
   officerId: string;
   name: string;
   designation: string;
+  role?: string;
+  email?: string;
   departmentCode: DepartmentCode;
   officeId: string;
   officeName: string;
@@ -405,6 +407,8 @@ export interface FraudQueueItem {
   semanticIssueId: string;
   departmentCode: DepartmentCode;
   category: string;
+  districtName?: string;
+  responsibleOffice?: string;
   reportedAddress: string;
   latitude: number;
   longitude: number;
@@ -421,6 +425,18 @@ export interface FraudQueueItem {
   officerLongitude: number;
   geofenceDistanceMeters: number;
   flaggedAt: string;
+}
+
+export interface DepartmentHeadRecord {
+  officerId: string;
+  name: string;
+  email: string;
+  designation: string;
+  role: string;
+  departmentCode: DepartmentCode;
+  districtCode: string;
+  officeId: string;
+  createdAt?: string;
 }
 
 export interface KillSwitchState {

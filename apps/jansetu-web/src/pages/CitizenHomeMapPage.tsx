@@ -63,6 +63,7 @@ export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
   const [viewMode, setViewMode] = useState<"MAP" | "LIST">("MAP");
   const [mapStyle, setMapStyle] = useState<"STREET" | "SATELLITE">("STREET");
   const [showHeatmap, setShowHeatmap] = useState(false);
+  const [nearbyRadiusKm, setNearbyRadiusKm] = useState<number>(25);
 
   const [previewPin, setPreviewPin] = useState<GeoJsonPinFeature | null>(null);
   const [focusCoords, setFocusCoords] = useState<[number, number] | null>(null);
@@ -85,11 +86,14 @@ export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
 
   const loadPins = useCallback(async () => {
     try {
+      const latDelta = nearbyRadiusKm / 111;
+      const cosLat = Math.max(0.2, Math.cos((userLat * Math.PI) / 180));
+      const lngDelta = nearbyRadiusKm / (111 * cosLat);
       const col = await fetchActiveMapPins({
-        minLat: 6.0,
-        maxLat: 37.5,
-        minLng: 68.0,
-        maxLng: 98.0,
+        minLat: userLat - latDelta,
+        maxLat: userLat + latDelta,
+        minLng: userLng - lngDelta,
+        maxLng: userLng + lngDelta,
         zoom: 14,
         category: categoryFilter,
       });
@@ -100,8 +104,17 @@ export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
       );
       setPins(activeOnly);
       onPinsCountUpdate(
-        activeOnly.filter((f) => f.properties.status === "PENDING_CITIZEN_VOTE")
-          .length
+        activeOnly.filter(
+          (f) =>
+            f.properties.status === "PENDING_CITIZEN_VOTE" &&
+            haversineMeters(
+              userLat,
+              userLng,
+              f.geometry.coordinates[1],
+              f.geometry.coordinates[0]
+            ) <=
+              nearbyRadiusKm * 1000
+        ).length
       );
       setPreviewPin((prev) =>
         prev
@@ -116,15 +129,25 @@ export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
       const parsed = extractApiError(err);
       onApiError(parsed.message, parsed.code, parsed.correlationId);
     }
-  }, [categoryFilter, onApiError, onPinsCountUpdate]);
+  }, [categoryFilter, nearbyRadiusKm, userLat, userLng, onApiError, onPinsCountUpdate]);
 
   useEffect(() => {
     loadPins();
   }, [loadPins, refreshSignal]);
 
   const filteredPins = useMemo(() => {
+    const maxMeters = nearbyRadiusKm * 1000;
     return pins
       .filter((pin) => {
+        const distMeters = haversineMeters(
+          userLat,
+          userLng,
+          pin.geometry.coordinates[1],
+          pin.geometry.coordinates[0]
+        );
+        if (distMeters > maxMeters) {
+          return false;
+        }
         const st = pin.properties.status;
         if (statusFilter === "OPEN" && st !== "REPORTED" && st !== "REOPENED") {
           return false;
@@ -162,7 +185,7 @@ export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
         );
         return dA - dB;
       });
-  }, [pins, statusFilter, searchQuery, userLat, userLng]);
+  }, [pins, statusFilter, searchQuery, userLat, userLng, nearbyRadiusKm]);
 
   useEffect(() => {
     if (categoryFilter === "ALL" && statusFilter === "ALL") return;
@@ -248,7 +271,33 @@ export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
             />
           ) : (
             <div className="h-full overflow-y-auto pt-36 pb-6 px-4 max-w-2xl mx-auto space-y-3">
-              {filteredPins.map((pin) => {
+              <div className="bg-surface-container-lowest rounded-xl px-4 py-3 shadow-sm flex items-center justify-between gap-3">
+                <div>
+                  <div className="text-sm font-semibold text-on-surface">
+                    Nearby Issues ({filteredPins.length})
+                  </div>
+                  <div className="text-xs text-on-surface-variant">
+                    Showing issues within {nearbyRadiusKm} km of your current location
+                  </div>
+                </div>
+                <select
+                  aria-label="Nearby radius"
+                  value={nearbyRadiusKm}
+                  onChange={(e) => setNearbyRadiusKm(Number(e.target.value))}
+                  className="px-2.5 py-1.5 rounded-lg border border-outline-variant bg-white text-xs font-semibold text-on-surface"
+                >
+                  <option value={5}>Within 5 km</option>
+                  <option value={15}>Within 15 km</option>
+                  <option value={25}>Within 25 km</option>
+                  <option value={50}>Within 50 km</option>
+                </select>
+              </div>
+              {filteredPins.length === 0 ? (
+                <div className="bg-surface-container-lowest rounded-xl p-8 text-center text-sm text-on-surface-variant shadow-sm">
+                  No active issues found within {nearbyRadiusKm} km of your location.
+                </div>
+              ) : (
+                filteredPins.map((pin) => {
                 const dist = Math.round(
                   haversineMeters(
                     userLat,
@@ -297,7 +346,8 @@ export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
                     </div>
                   </button>
                 );
-              })}
+              })
+              )}
             </div>
           )}
 
