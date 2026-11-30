@@ -169,7 +169,7 @@ test("GET /ballot returns signed Before/After visuals and viewer vote state", as
   assert.equal(parsed.data.tally.totalVotes, 1);
 });
 
-test("Evaluates 0-vote auto-verify CLOSED, >50% CLOSED, and <=50% REOPENED", async () => {
+test("Evaluates 0-vote auto-verify CLOSED, >30% CLOSED, and <=30% REOPENED", async () => {
   const repo = new MockVotingRepo();
   const svc = new VotingServiceImpl(repo);
 
@@ -179,7 +179,7 @@ test("Evaluates 0-vote auto-verify CLOSED, >50% CLOSED, and <=50% REOPENED", asy
   assert.equal(outcome.autoVerified, true);
   assert.equal(repo.finalized?.newStatus, "CLOSED");
 
-  // 2. Majority > 50% (2 Yes, 1 No = 66.7%) -> CLOSED
+  // 2. Approval > 30% (2 Yes, 1 No = 66.7%) -> CLOSED
   repo.issue.status = "PENDING_CITIZEN_VOTE";
   repo.issue.citizenVotesYes = 2;
   repo.issue.citizenVotesNo = 1;
@@ -188,10 +188,10 @@ test("Evaluates 0-vote auto-verify CLOSED, >50% CLOSED, and <=50% REOPENED", asy
   assert.equal(outcome.autoVerified, false);
   assert.equal(outcome.approvalRate, 66.7);
 
-  // 3. <= 50% tie (1 Yes, 1 No = 50%) -> REOPENED with newDeadlineEpoch & event
+  // 3. <= 30% approval (1 Yes, 3 No = 25%) -> REOPENED with newDeadlineEpoch & event
   repo.issue.status = "PENDING_CITIZEN_VOTE";
   repo.issue.citizenVotesYes = 1;
-  repo.issue.citizenVotesNo = 1;
+  repo.issue.citizenVotesNo = 3;
   outcome = await svc.evaluateVotingOutcome("MUM-KW-RD-2026-0042");
   assert.equal(outcome.outcome, "REOPENED");
   assert.ok(outcome.newDeadlineEpoch && outcome.newDeadlineEpoch > Math.floor(Date.now() / 1000));

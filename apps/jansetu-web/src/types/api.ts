@@ -230,6 +230,7 @@ export interface IssueDetail {
   supportCount: number;
   evidenceCount: number;
   mergedDuplicatesCount: number;
+  isReportedByMe?: boolean;
   hasCurrentUserSupported?: boolean;
   createdAt: string;
   viewedAt?: string | null;

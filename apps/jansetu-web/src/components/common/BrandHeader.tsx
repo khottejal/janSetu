@@ -2,32 +2,15 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import type { AuthUser, Locale } from "../../types/api";
 
-/** Matches the Stitch JanSetu Pin-Arch Civic Emblem */
+/** JanSetu Official Brand Logo */
 export const JanSetuLogoMark: React.FC<{ className?: string }> = ({
-  className = "w-8 h-8",
+  className = "h-9 w-auto",
 }) => (
-  <svg
-    viewBox="0 0 40 40"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    aria-hidden="true"
-  >
-    <rect width="40" height="40" rx="10" fill="#EFF4FF" />
-    <path
-      d="M20 7C14.477 7 10 11.477 10 17C10 23.8 18.5 31.8 19.35 32.57C19.72 32.91 20.28 32.91 20.65 32.57C21.5 31.8 30 23.8 30 17C30 11.477 25.523 7 20 7Z"
-      stroke="#006A61"
-      strokeWidth="2.5"
-      fill="#FFFFFF"
-    />
-    <path
-      d="M14.5 22.5C15.5 18.5 18.5 16.5 20 16.5C21.5 16.5 24.5 18.5 25.5 22.5"
-      stroke="#001B2E"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-    />
-    <circle cx="20" cy="14" r="2.6" fill="#006A61" />
-  </svg>
+  <img
+    src="/jansetu-logo.jpg"
+    alt="JanSetu"
+    className={`${className} object-contain`}
+  />
 );
 
 interface StitchHeaderProps {
@@ -76,18 +59,20 @@ export const StitchHeader: React.FC<StitchHeaderProps> = ({
             onClick={() => navigate("/")}
             className="flex items-center gap-2.5 min-w-0 text-left"
           >
-            <JanSetuLogoMark className="w-8 h-8 shrink-0" />
+            <JanSetuLogoMark className="h-9 w-auto shrink-0 rounded" />
             {variant === "tab" ? (
               <div className="flex flex-col min-w-0">
-                <span className="font-heading text-[18px] font-bold text-primary leading-none">
-                  {title}
-                </span>
+                {title !== "JanSetu" && (
+                  <span className="font-heading text-[16px] font-bold text-primary leading-none truncate">
+                    {title}
+                  </span>
+                )}
                 <span className="text-[11px] font-medium text-on-surface-variant truncate mt-0.5">
                   {subtitle}
                 </span>
               </div>
             ) : (
-              <h1 className="font-heading text-[18px] font-bold text-primary truncate">
+              <h1 className="font-heading text-[16px] font-bold text-primary truncate">
                 {title}
               </h1>
             )}

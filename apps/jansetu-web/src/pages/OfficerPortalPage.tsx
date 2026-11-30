@@ -1419,6 +1419,26 @@ export const OfficerPortalPage: React.FC<OfficerPortalPageProps> = ({
             <h3 className="font-heading text-base font-semibold text-rose-700">
               Flag Issue • {selectedIssue.semanticIssueId}
             </h3>
+            <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+              <span>
+                Distance to pin:{" "}
+                <strong className={distanceToSelected <= 50 ? "text-teal-700" : "text-rose-700"}>
+                  {distanceToSelected}m
+                </strong>{" "}
+                (max 50m)
+              </span>
+              {distanceToSelected > 50 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onSimulateOfficerGps(selectedIssue.latitude, selectedIssue.longitude, 5)
+                  }
+                  className="px-2.5 py-1 rounded-md bg-teal-50 text-teal-800 border border-teal-200 font-medium"
+                >
+                  Align GPS
+                </button>
+              )}
+            </div>
             <label className="block space-y-1 text-xs">
               <span className="font-medium text-slate-600">Flag Reason</span>
               <select

@@ -48,30 +48,28 @@ export const DualApprovalPlayer: React.FC<DualApprovalPlayerProps> = ({
   };
 
   const approvalPct = ballot.tally.approvalRate;
+  const isVotingOpen = ballot.votingActive && ballot.remainingSeconds > 0;
 
   return (
     <div className="space-y-4">
       {/* Synchronized Before vs. After Comparator */}
-      <section className="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
-        <div className="px-4 py-3 border-b border-surface-container flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">
-            <span className="material-symbols-outlined text-[18px] text-secondary">
-              compare
-            </span>
-            <span>Drag Slider: Before vs. After Repair</span>
-          </div>
+      <section className="bg-surface-container-lowest rounded-2xl border border-outline-variant/40 shadow-sm overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-outline-variant/30 flex items-center justify-between gap-2">
+          <span className="text-sm font-semibold text-on-surface">
+            Before and After Comparison
+          </span>
           {hasVideo && (
             <button
               type="button"
               onClick={toggleSyncPlay}
-              className="px-3 py-1 rounded-full bg-primary text-on-primary text-xs font-semibold"
+              className="px-3.5 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-semibold"
             >
               {playingSynced ? "Pause Sync" : "Sync Play"}
             </button>
           )}
         </div>
 
-        <div className="relative w-full aspect-[16/10] bg-primary select-none overflow-hidden">
+        <div className="relative w-full aspect-[16/10] bg-slate-900 select-none overflow-hidden">
           {ballot.afterVisual.mediaType === "VIDEO" ? (
             <video
               ref={afterVidRef}
@@ -82,12 +80,16 @@ export const DualApprovalPlayer: React.FC<DualApprovalPlayerProps> = ({
               playsInline
               className="absolute inset-0 w-full h-full object-cover"
             />
-          ) : (
+          ) : ballot.afterVisual.url ? (
             <img
               src={ballot.afterVisual.url}
               alt="After repair"
               className="absolute inset-0 w-full h-full object-cover"
             />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center text-xs text-slate-400">
+              After-repair image unavailable
+            </div>
           )}
 
           <div
@@ -104,30 +106,32 @@ export const DualApprovalPlayer: React.FC<DualApprovalPlayerProps> = ({
                 playsInline
                 className="w-full h-full object-cover"
               />
-            ) : (
+            ) : ballot.beforeVisual.url ? (
               <img
                 src={ballot.beforeVisual.url}
                 alt="Before repair"
                 className="w-full h-full object-cover"
               />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center text-xs text-slate-400 bg-slate-950">
+                Before image unavailable
+              </div>
             )}
           </div>
 
-          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-error text-on-error text-[11px] font-bold shadow">
-            BEFORE (Citizen)
+          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-950/80 text-white text-[11px] font-semibold tracking-wide uppercase">
+            Before
           </span>
-          <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-secondary text-on-secondary text-[11px] font-bold shadow">
-            AFTER (Officer Live)
+          <span className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-teal-900/85 text-white text-[11px] font-semibold tracking-wide uppercase">
+            After
           </span>
 
           <div
             className="absolute top-0 bottom-0 w-0.5 bg-white shadow-lg pointer-events-none"
             style={{ left: `${sliderPct}%` }}
           >
-            <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white text-primary shadow-float flex items-center justify-center border-2 border-secondary">
-              <span className="material-symbols-outlined text-[18px]">
-                drag_indicator
-              </span>
+            <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white text-slate-800 shadow-lg flex items-center justify-center border border-slate-300 text-xs font-bold">
+              ||
             </div>
           </div>
 
@@ -142,52 +146,46 @@ export const DualApprovalPlayer: React.FC<DualApprovalPlayerProps> = ({
           />
 
           <div className="absolute bottom-3 left-3 right-3 pointer-events-none">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/85 backdrop-blur-md text-on-primary text-[11px] font-semibold">
-              <span className="material-symbols-outlined text-[15px] text-secondary-fixed">
-                my_location
-              </span>
-              <span>
-                Verified {ballot.afterVisual.geofenceDistanceMeters}m from pin
-                (≤30m) • {ballot.afterVisual.submittedBy}
-              </span>
+            <div className="inline-flex items-center px-3 py-1.5 rounded-lg bg-slate-950/80 backdrop-blur-md text-white text-xs font-medium">
+              Verified {Math.round(ballot.afterVisual.geofenceDistanceMeters)}m from site •{" "}
+              {ballot.afterVisual.submittedBy}
             </div>
           </div>
         </div>
 
         {ballot.afterVisual.resolutionNotes && (
-          <div className="px-4 py-3 bg-surface-container-low text-xs text-on-surface">
-            <strong className="text-primary">Officer Note:</strong>{" "}
+          <div className="px-5 py-3.5 bg-surface-container-low text-xs text-on-surface border-t border-outline-variant/20">
+            <span className="font-semibold text-primary">Officer Note:</span>{" "}
             {ballot.afterVisual.resolutionNotes}
           </div>
         )}
       </section>
 
-      {/* Democratic Quorum & >50% Majority Tally Card */}
-      <section className="bg-surface-container-lowest rounded-xl p-4 shadow-sm space-y-3">
+      {/* Citizen Verification Tally */}
+      <section className="bg-surface-container-lowest rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-4">
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-heading text-base font-semibold text-on-surface">
-              Democratic Approval Tally
+              Citizen Verification
             </h3>
-            <p className="text-xs text-on-surface-variant">
-              {ballot.tally.yesVotes} Yes / {ballot.tally.noVotes} No (
-              {ballot.tally.totalVotes} votes cast)
+            <p className="text-xs text-on-surface-variant mt-0.5">
+              {ballot.tally.totalVotes} {ballot.tally.totalVotes === 1 ? "vote" : "votes"} cast
             </p>
           </div>
           <span
-            className={`font-mono text-lg font-extrabold tabular-nums ${
-              approvalPct > 50 ? "text-secondary" : "text-error"
+            className={`font-mono text-xl font-bold tabular-nums ${
+              approvalPct > 30 ? "text-secondary" : "text-error"
             }`}
           >
             {approvalPct.toFixed(1)}%
           </span>
         </div>
 
-        <div className="relative pt-2 pb-2">
-          <div className="w-full h-3.5 rounded-full bg-error-container overflow-hidden">
+        <div className="relative pt-2 pb-3">
+          <div className="w-full h-3 rounded-full bg-surface-container overflow-hidden">
             <div
               className={`h-full transition-all duration-500 ${
-                approvalPct > 50 ? "bg-secondary" : "bg-error"
+                approvalPct > 30 ? "bg-secondary" : "bg-error"
               }`}
               style={{
                 width: `${Math.min(100, Math.max(0, approvalPct))}%`,
@@ -195,73 +193,67 @@ export const DualApprovalPlayer: React.FC<DualApprovalPlayerProps> = ({
             />
           </div>
           <div
-            className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none"
-            title="50% Approval Threshold"
+            className="absolute top-0 bottom-0 flex flex-col items-center pointer-events-none"
+            style={{ left: "30%" }}
+            title="30% Approval Threshold"
           >
-            <div className="w-0.5 h-6 bg-primary" />
-            <span className="mt-0.5 px-1.5 py-0.5 rounded bg-primary text-on-primary font-mono text-[9px] font-bold">
-              50%
+            <div className="w-0.5 h-5 bg-slate-800" />
+            <span className="mt-1 px-1.5 py-0.5 rounded bg-slate-800 text-white font-mono text-[10px] font-semibold">
+              30%
             </span>
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 pt-2 text-[10px] font-semibold text-center">
-          <div className="p-2 rounded-lg bg-error-container text-on-error-container">
-            ≤50% → REOPENED (Map Red)
+        <div className="grid grid-cols-3 gap-2.5 pt-1 text-[11px] font-medium text-center">
+          <div className="p-2.5 rounded-xl bg-surface-container-low text-on-surface-variant border border-outline-variant/30">
+            30% or less: Reopened
           </div>
-          <div className="p-2 rounded-lg bg-secondary-container text-on-secondary-container">
-            &gt;50% → CLOSED (Map Purge)
+          <div className="p-2.5 rounded-xl bg-surface-container-low text-on-surface-variant border border-outline-variant/30">
+            Over 30%: Closed
           </div>
-          <div className="p-2 rounded-lg bg-surface-container-low text-on-surface-variant">
-            0 Votes @ 48h → Auto-Verified
+          <div className="p-2.5 rounded-xl bg-surface-container-low text-on-surface-variant border border-outline-variant/30">
+            0 votes at 48h: Auto-closed
           </div>
         </div>
       </section>
 
       {/* Citizen Ballot Actions */}
       {ballot.hasCurrentUserVoted ? (
-        <div className="rounded-xl bg-secondary-container/60 p-4 flex items-center gap-3">
-          <span
-            className="material-symbols-outlined text-[24px] text-secondary shrink-0"
-            style={{ fontVariationSettings: "'FILL' 1" }}
-          >
-            verified
-          </span>
-          <div className="text-xs text-on-secondary-fixed">
-            <p className="font-bold">
-              ✓ Your vote is locked (1-Citizen-1-Vote enforced)
-            </p>
-            <p className="mt-0.5">
-              Choice:{" "}
-              <strong>
-                {ballot.userVoteChoice === "YES_FIXED"
-                  ? "Yes, Fixed Properly"
-                  : "Still Broken"}
-              </strong>{" "}
-              • Receipt:{" "}
-              <span className="font-mono">{ballot.receiptHash}</span>
-            </p>
-          </div>
+        <div className="rounded-2xl bg-secondary-container/50 border border-secondary/30 p-4 text-xs text-on-secondary-fixed space-y-1">
+          <p className="font-semibold text-sm">
+            Your vote has been recorded
+          </p>
+          <p>
+            Choice:{" "}
+            <strong>
+              {ballot.userVoteChoice === "YES_FIXED"
+                ? "Yes, Fixed Properly"
+                : "Still Broken"}
+            </strong>{" "}
+            • Receipt: <span className="font-mono">{ballot.receiptHash}</span>
+          </p>
+        </div>
+      ) : !isVotingOpen ? (
+        <div className="rounded-2xl bg-surface-container-low border border-outline-variant/40 p-4 text-xs font-medium text-on-surface-variant">
+          The citizen verification voting window for this issue has closed.
         </div>
       ) : isAuthenticated && !isCitizen ? (
-        <div className="rounded-xl bg-tertiary-fixed p-4 text-xs font-semibold text-on-tertiary-fixed">
-          ⚖️ <strong>403 CITIZEN_ROLE_REQUIRED:</strong> Voting is reserved
-          exclusively for verified Citizens (+91 OTP). Department officers
-          cannot vote on their own repairs.
+        <div className="rounded-2xl bg-tertiary-fixed border border-outline-variant/30 p-4 text-xs font-medium text-on-tertiary-fixed">
+          Voting is reserved for verified citizens. Department officers cannot vote on their own repairs.
         </div>
       ) : (
-        <div className="bg-surface-container-lowest rounded-xl p-4 shadow-sm space-y-3">
+        <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant/40 p-5 shadow-sm space-y-3.5">
           <input
             type="text"
             value={feedback}
             onChange={(e) => setFeedback(e.target.value)}
             placeholder="Optional feedback note..."
-            className="w-full min-h-[44px] px-3.5 rounded-lg border border-outline-variant bg-surface text-xs focus:outline-none focus:ring-2 focus:ring-secondary"
+            className="w-full min-h-[44px] px-3.5 rounded-xl border border-outline-variant bg-surface text-xs focus:outline-none focus:ring-2 focus:ring-secondary"
           />
 
           {showStillBrokenPrompt && onAttachBrokenPhoto && (
-            <div className="p-3 rounded-lg bg-error-container/50 flex items-center justify-between gap-2 text-xs">
-              <span className="font-semibold text-on-error-container">
+            <div className="p-3 rounded-xl bg-error-container/40 flex items-center justify-between gap-2 text-xs">
+              <span className="font-medium text-on-error-container">
                 Optional: Attach fresh live photo proof.
               </span>
               <button
@@ -269,7 +261,7 @@ export const DualApprovalPlayer: React.FC<DualApprovalPlayerProps> = ({
                 onClick={onAttachBrokenPhoto}
                 className="px-3 py-1.5 rounded-lg bg-error text-on-error font-semibold shrink-0"
               >
-                📸 Attach Photo
+                Attach Photo
               </button>
             </div>
           )}
@@ -286,10 +278,9 @@ export const DualApprovalPlayer: React.FC<DualApprovalPlayerProps> = ({
                 setShowStillBrokenPrompt(true);
                 onCastVote("STILL_BROKEN", feedback);
               }}
-              className="min-h-[52px] rounded-xl bg-error hover:bg-red-700 disabled:opacity-50 text-on-error font-semibold text-sm flex items-center justify-center gap-1.5"
+              className="min-h-[48px] rounded-xl bg-error hover:bg-red-700 disabled:opacity-50 text-on-error font-semibold text-sm flex items-center justify-center"
             >
-              <span>❌</span>
-              <span>Still Broken</span>
+              Still Broken
             </button>
 
             <button
@@ -302,10 +293,9 @@ export const DualApprovalPlayer: React.FC<DualApprovalPlayerProps> = ({
                 }
                 onCastVote("YES_FIXED", feedback);
               }}
-              className="min-h-[52px] rounded-xl bg-secondary hover:bg-on-secondary-fixed-variant disabled:opacity-50 text-on-secondary font-semibold text-sm flex items-center justify-center gap-1.5"
+              className="min-h-[48px] rounded-xl bg-secondary hover:bg-on-secondary-fixed-variant disabled:opacity-50 text-on-secondary font-semibold text-sm flex items-center justify-center"
             >
-              <span>✅</span>
-              <span>Yes, Fixed</span>
+              Yes, Fixed Properly
             </button>
           </div>
         </div>

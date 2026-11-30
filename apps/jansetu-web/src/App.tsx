@@ -309,6 +309,7 @@ export default function App() {
                 }
                 onOpenAttachBrokenPhoto={openAddEvidenceFlow}
                 onOpenAuth={() => openAuthModal(undefined, "CITIZEN")}
+                onDataChanged={() => setRefreshSignal((s) => s + 1)}
                 onApiError={showApiError}
               />
             }

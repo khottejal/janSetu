@@ -13,7 +13,7 @@ import { IVotingService } from "../interfaces/IVotingService";
 
 /**
  * Democratic Citizen Verification business logic:
- * enforces CITIZEN-only voting, prevents duplicates, and evaluates >50% majority
+ * enforces CITIZEN-only voting, prevents duplicates, and evaluates >30% approval
  * with configurable VOTE_MIN_QUORUM upon EventBridge window expiration.
  */
 export class VotingServiceImpl implements IVotingService {
@@ -107,6 +107,15 @@ export class VotingServiceImpl implements IVotingService {
       );
     }
 
+    const existingVote = await this.votingRepo.getExistingUserVote(semanticIssueId, claims.userId);
+    if (existingVote) {
+      throw new VotingException(
+        ErrorCodeEnum.DUPLICATE_VOTE_BLOCKED,
+        "You have already cast your verification vote on this issue.",
+        409
+      );
+    }
+
     const issue = await this.votingRepo.getIssueVotingState(semanticIssueId);
     if (!issue) {
       throw new VotingException(
@@ -148,6 +157,11 @@ export class VotingServiceImpl implements IVotingService {
 
     const total = tally.yesVotes + tally.noVotes;
     const approvalRate = total > 0 ? Math.round((tally.yesVotes / total) * 1000) / 10 : 0;
+
+    // Immediately finalize & remove/reopen once quorum is met so map reflects verification right away
+    if (total >= this.minQuorum) {
+      await this.evaluateVotingOutcome(semanticIssueId);
+    }
 
     return {
       semanticIssueId,
@@ -209,8 +223,8 @@ export class VotingServiceImpl implements IVotingService {
     const approvalRate = (yes / total) * 100;
     const roundedRate = Math.round(approvalRate * 10) / 10;
 
-    // Strict majority > 50% and quorum met -> CLOSED & purged from active map
-    if (approvalRate > 50.0 && total >= this.minQuorum) {
+    // Approval > 30% and quorum met -> CLOSED & purged from active map
+    if (approvalRate > 30.0 && total >= this.minQuorum) {
       await this.votingRepo.finalizeVoteOutcome({
         semanticId: semanticIssueId,
         deptCode: issue.deptCode,
@@ -238,7 +252,7 @@ export class VotingServiceImpl implements IVotingService {
       };
     }
 
-    // <= 50% Approval -> REOPENED & sparse SLA#PENDING re-attached
+    // <= 30% Approval -> REOPENED & sparse SLA#PENDING re-attached
     const nextDeadlineEpoch =
       Math.floor(Date.now() / 1000) + Number(issue.aiEstimatedHours || 48) * 3600;
 

@@ -4,6 +4,11 @@ export interface IIssueService {
   previewRouting(dto: PreviewRoutingDto, correlationId: string): Promise<RoutingPreviewResDto>;
   reportIssue(dto: IssueCreateDto, userId: string, correlationId: string): Promise<IssueDto>;
   getIssueBySemanticId(semanticIssueId: string): Promise<IssueDto>;
+  getMyIssues(userId: string): Promise<IssueDto[]>;
+  verifyCivicPhoto(
+    mediaTrackingId: string,
+    correlationId: string
+  ): Promise<{ isCivicIssue: boolean; confidence: number }>;
   addSupport(
     semanticIssueId: string,
     userId: string

@@ -673,6 +673,15 @@ export async function demoGetMapPins(categoryFilter?: string): Promise<GeoJsonPi
   };
 }
 
+export async function demoGetMyIssues(): Promise<IssueDetail[]> {
+  // In demo mode all issues in issuesState were created by the current demo user
+  return structuredClone(issuesState).map((item) => ({
+    ...item,
+    isReportedByMe: true,
+    hasCurrentUserSupported: item.hasCurrentUserSupported ?? true,
+  }));
+}
+
 export async function demoGetIssueById(semanticIssueId: string): Promise<IssueDetail> {
   const found = issuesState.find((i) => i.semanticIssueId === semanticIssueId);
   if (!found) {
@@ -1023,6 +1032,7 @@ export async function demoResolveIssue(params: {
     votesNo: 0,
     currentApprovalRate: 0,
   };
+  citizenVotesMap.delete(found.semanticIssueId);
   found.timeline.push({
     status: "PENDING_CITIZEN_VOTE",
     actor: `${user.name || "Field Officer"} (${Math.round(dist * 10) / 10}m Geofence)`,

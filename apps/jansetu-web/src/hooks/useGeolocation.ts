@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export interface GpsPositionState {
   latitude: number;
@@ -44,7 +44,10 @@ export function useGeolocation(autoWatch = true) {
     error: null,
   });
 
+  const simulatedLockRef = useRef(false);
+
   const handleSuccess = useCallback((pos: GeolocationPosition) => {
+    if (simulatedLockRef.current) return;
     setState({
       latitude: pos.coords.latitude,
       longitude: pos.coords.longitude,
@@ -75,6 +78,7 @@ export function useGeolocation(autoWatch = true) {
       }));
       return;
     }
+    simulatedLockRef.current = false;
     setState((prev) => ({ ...prev, loading: true }));
     navigator.geolocation.getCurrentPosition(handleSuccess, handleError, {
       enableHighAccuracy: true,
@@ -85,6 +89,7 @@ export function useGeolocation(autoWatch = true) {
 
   const setSimulatedLocation = useCallback(
     (latitude: number, longitude: number, accuracy = 8.4) => {
+      simulatedLockRef.current = true;
       setState({
         latitude,
         longitude,

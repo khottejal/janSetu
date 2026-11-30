@@ -77,12 +77,12 @@ class MsiRouterHelper:
     ) -> None:
         timeout_sec = float(os.getenv("FALLBACK_TIMEOUT_SEC", "4.0"))
         region = os.getenv("AWS_REGION", "ap-south-1")
-        # Note: anthropic.claude-3-haiku-20240307-v1:0 is EOL in ap-south-1; default to Claude Haiku 4.5
+        # Note: anthropic.claude-3-haiku-20240307-v1:0 is EOL in ap-south-1; default to APAC Nova Lite inference profile
         self.bedrock_model_id = os.getenv(
-            "BEDROCK_MODEL_ID", "amazon.nova-lite-v1:0"
+            "BEDROCK_MODEL_ID", "apac.amazon.nova-lite-v1:0"
         )
-        self.gemini_model_id = os.getenv("GEMINI_MODEL_ID", "gemini-4-hydrogen")
-        self.gemini_alt_model_id = os.getenv("GEMINI_ALT_MODEL_ID", "gemini-3.5-flash-lite")
+        self.gemini_model_id = os.getenv("GEMINI_MODEL_ID", "gemini-2.0-flash")
+        self.gemini_alt_model_id = os.getenv("GEMINI_ALT_MODEL_ID", "gemini-1.5-flash")
 
         if bedrock_client is not None:
             self.bedrock = bedrock_client
@@ -217,12 +217,14 @@ class MsiRouterHelper:
                 for frame_bytes in jpeg_frames[:5]:
                     gemini_contents.append(types.Part.from_bytes(data=frame_bytes, mime_type="image/jpeg"))
 
-                cfg = types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    response_json_schema=LlmClassificationSchema.model_json_schema(),
-                    thinking_config=types.ThinkingConfig(thinking_level="low"),
-                    temperature=0.1,
-                )
+                cfg_kwargs: Dict[str, Any] = {
+                    "response_mime_type": "application/json",
+                    "response_json_schema": LlmClassificationSchema.model_json_schema(),
+                    "temperature": 0.1,
+                }
+                if "2.5" in g_model:
+                    cfg_kwargs["thinking_config"] = types.ThinkingConfig(thinking_level="low")
+                cfg = types.GenerateContentConfig(**cfg_kwargs)
                 gem_resp = self.gemini_client.models.generate_content(
                     model=g_model,
                     contents=gemini_contents,
@@ -345,12 +347,14 @@ class MsiRouterHelper:
 
                 for g_model in gemini_models_to_try:
                     try:
-                        cfg = types.GenerateContentConfig(
-                            response_mime_type="application/json",
-                            response_json_schema=_FallbackLlmSchema.model_json_schema(),
-                            thinking_config=types.ThinkingConfig(thinking_level="low"),
-                            temperature=0.1,
-                        )
+                        cfg_kwargs: Dict[str, Any] = {
+                            "response_mime_type": "application/json",
+                            "response_json_schema": _FallbackLlmSchema.model_json_schema(),
+                            "temperature": 0.1,
+                        }
+                        if "2.5" in g_model:
+                            cfg_kwargs["thinking_config"] = types.ThinkingConfig(thinking_level="low")
+                        cfg = types.GenerateContentConfig(**cfg_kwargs)
                         gem_resp = self.gemini_client.models.generate_content(
                             model=g_model,
                             contents=prompt,

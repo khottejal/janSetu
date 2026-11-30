@@ -22,4 +22,17 @@ def health():
     return {"status": "ok", "service": "ai-gateway-service"}
 
 
-lambda_handler = Mangum(app, lifespan="off")
+_mangum_handler = Mangum(app, lifespan="off")
+
+
+def lambda_handler(event, context):
+    if isinstance(event, dict):
+        req_ctx = event.setdefault("requestContext", {})
+        http_ctx = req_ctx.setdefault("http", {})
+        http_ctx.setdefault("sourceIp", "127.0.0.1")
+        http_ctx.setdefault("method", "POST")
+        http_ctx.setdefault("path", event.get("rawPath", "/"))
+        http_ctx.setdefault("protocol", "HTTP/1.1")
+        req_ctx.setdefault("stage", "$default")
+        event.setdefault("version", "2.0")
+    return _mangum_handler(event, context)

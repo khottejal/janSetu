@@ -17,6 +17,40 @@ import { StitchHeader } from "../components/common/BrandHeader";
 import { StatusBadge } from "../components/common/StatusBadge";
 import { CivicMap } from "../components/map/CivicMap";
 
+const PinThumbnail: React.FC<{
+  src?: string;
+  alt: string;
+  className: string;
+}> = ({ src, alt, className }) => {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
+
+  if (!src || failed) {
+    return (
+      <div
+        className={`${className} flex items-center justify-center text-on-surface-variant/60`}
+        aria-label={alt}
+      >
+        <span className="material-symbols-outlined text-[24px]">
+          photo_camera
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      onError={() => setFailed(true)}
+      className={className}
+    />
+  );
+};
+
 interface CitizenHomeMapPageProps {
   locale: Locale;
   onLocaleChange: (loc: Locale) => void;
@@ -63,7 +97,7 @@ export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
   const [viewMode, setViewMode] = useState<"MAP" | "LIST">("MAP");
   const [mapStyle, setMapStyle] = useState<"STREET" | "SATELLITE">("STREET");
   const [showHeatmap, setShowHeatmap] = useState(false);
-  const [nearbyRadiusKm, setNearbyRadiusKm] = useState<number>(25);
+  const [nearbyRadiusKm, setNearbyRadiusKm] = useState<number>(10);
 
   const [previewPin, setPreviewPin] = useState<GeoJsonPinFeature | null>(null);
   const [focusCoords, setFocusCoords] = useState<[number, number] | null>(null);
@@ -287,9 +321,9 @@ export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
                   className="px-2.5 py-1.5 rounded-lg border border-outline-variant bg-white text-xs font-semibold text-on-surface"
                 >
                   <option value={5}>Within 5 km</option>
+                  <option value={10}>Within 10 km</option>
                   <option value={15}>Within 15 km</option>
-                  <option value={25}>Within 25 km</option>
-                  <option value={50}>Within 50 km</option>
+                  <option value={20}>Within 20 km</option>
                 </select>
               </div>
               {filteredPins.length === 0 ? (
@@ -315,7 +349,7 @@ export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
                     }
                     className="w-full text-left bg-surface-container-lowest rounded-xl p-4 shadow-sm hover:shadow-md flex gap-4 items-start transition-shadow"
                   >
-                    <img
+                    <PinThumbnail
                       src={pin.properties.thumbnailUrl}
                       alt={pin.properties.subcategory}
                       className="w-20 h-20 rounded-xl object-cover shrink-0 bg-surface-container"
@@ -371,6 +405,17 @@ export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
               </div>
 
               <select
+                aria-label="Filter by radius"
+                value={nearbyRadiusKm}
+                onChange={(e) => setNearbyRadiusKm(Number(e.target.value))}
+                className="h-12 px-3 rounded-xl bg-surface-container-lowest/95 backdrop-blur-md text-on-surface text-xs font-semibold shadow-lg shrink-0 focus:outline-none"
+              >
+                <option value={5}>5 km</option>
+                <option value={10}>10 km</option>
+                <option value={15}>15 km</option>
+              </select>
+
+              <select
                 aria-label="Filter by status"
                 value={statusFilter}
                 onChange={(e) =>
@@ -406,7 +451,10 @@ export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
             <div className="pointer-events-auto flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
               <button
                 type="button"
-                onClick={() => setCategoryFilter("ALL")}
+                onClick={() => {
+                  setCategoryFilter("ALL");
+                  setFilterDrawerOpen(true);
+                }}
                 className={`shrink-0 h-9 px-4 rounded-full text-xs font-semibold shadow-sm transition-all ${
                   categoryFilter === "ALL"
                     ? "bg-primary text-on-primary"
@@ -494,7 +542,7 @@ export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
                             onClick={() => handleSelectPin(pin)}
                             className="w-full text-left px-4 py-2.5 hover:bg-surface-container-low flex items-center gap-3 transition-colors"
                           >
-                            <img
+                            <PinThumbnail
                               src={pin.properties.thumbnailUrl}
                               alt={pin.properties.subcategory}
                               className="w-11 h-11 rounded-lg object-cover shrink-0 bg-surface-container"
@@ -541,7 +589,7 @@ export const CitizenHomeMapPage: React.FC<CitizenHomeMapPageProps> = ({
               </div>
 
               <div className="flex items-start gap-4">
-                <img
+                <PinThumbnail
                   src={previewPin.properties.thumbnailUrl}
                   alt={previewPin.properties.subcategory}
                   className="w-20 h-20 rounded-xl object-cover shrink-0 bg-surface-container-low"

@@ -1,4 +1,8 @@
-import Supercluster from "supercluster";
+import type SuperclusterType from "supercluster";
+
+const importSupercluster = new Function('return import("supercluster")') as () => Promise<{
+  default: typeof SuperclusterType;
+}>;
 import { DepartmentCode } from "../../contracts/types";
 import {
   DepartmentTableRowDto,
@@ -107,7 +111,7 @@ export class SuperclusterMapServiceImpl implements IMapService {
 
     const activeDtos = await Promise.all(activeEntities.map((e) => this.toMapPinDto(e)));
 
-    const pointFeatures: Array<Supercluster.PointFeature<PublicPinProperties>> = activeDtos.map(
+    const pointFeatures: Array<SuperclusterType.PointFeature<PublicPinProperties>> = activeDtos.map(
       (pin) => ({
         type: "Feature",
         geometry: {
@@ -141,6 +145,7 @@ export class SuperclusterMapServiceImpl implements IMapService {
     );
 
     // Cluster cleanly at regional zoom (< 14) while emitting full individual active points at zoom >= 14
+    const { default: Supercluster } = await importSupercluster();
     const clusterIndex = new Supercluster<PublicPinProperties>({
       radius: 40,
       maxZoom: 13,

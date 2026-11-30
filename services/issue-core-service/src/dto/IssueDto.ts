@@ -66,6 +66,8 @@ export interface IssueDto {
   resolutionSource: ResolutionSource;
   supportCount: number;
   evidenceCount: number;
+  isReportedByMe?: boolean;
+  hasCurrentUserSupported?: boolean;
   media: { mediaType: "IMAGE" | "VIDEO"; mediaUrl: string; thumbnailUrl: string };
   beforeMedia: { type: "IMAGE" | "VIDEO"; url: string; thumbnail: string };
   afterMedia?: {

@@ -89,6 +89,12 @@ export class CognitoAuthServiceImpl implements IAuthService {
         new PublishCommand({
           PhoneNumber: phoneNumber,
           Message: `Your JanSetu verification code is ${otpCode}. Valid for 5 minutes.`,
+          MessageAttributes: {
+            "AWS.SNS.SMS.SMSType": {
+              DataType: "String",
+              StringValue: "Transactional",
+            },
+          },
         })
       );
     }
@@ -293,18 +299,30 @@ export class CognitoAuthServiceImpl implements IAuthService {
       );
       sub = created.User?.Attributes?.find((a) => a.Name === "sub")?.Value || "";
     } catch (err) {
-      const msg = err instanceof Error ? err.message : "Cognito user creation failed";
-      throw new AuthException(ErrorCodeEnum.VALIDATION_ERROR, msg, 400);
+      if ((err as { name?: string })?.name === "UsernameExistsException") {
+        const existing = await this.cognito.send(
+          new AdminGetUserCommand({ UserPoolId: this.officerPoolId, Username: email })
+        );
+        sub = existing.UserAttributes?.find((a) => a.Name === "sub")?.Value || "";
+      } else {
+        const msg = err instanceof Error ? err.message : "Cognito user creation failed";
+        throw new AuthException(ErrorCodeEnum.VALIDATION_ERROR, msg, 400);
+      }
     }
 
-    await this.cognito.send(
-      new AdminSetUserPasswordCommand({
-        UserPoolId: this.officerPoolId,
-        Username: email,
-        Password: input.password,
-        Permanent: true,
-      })
-    );
+    try {
+      await this.cognito.send(
+        new AdminSetUserPasswordCommand({
+          UserPoolId: this.officerPoolId,
+          Username: email,
+          Password: input.password,
+          Permanent: true,
+        })
+      );
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Password does not meet Cognito policy (min 8 chars, upper, lower, number, symbol).";
+      throw new AuthException(ErrorCodeEnum.VALIDATION_ERROR, msg, 400);
+    }
 
     if (!sub) {
       const fetched = await this.cognito.send(

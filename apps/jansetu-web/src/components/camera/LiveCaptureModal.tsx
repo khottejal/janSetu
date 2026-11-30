@@ -16,6 +16,7 @@ import {
   previewIssueRouting,
   resolveJurisdiction,
   supportCivicIssue,
+  verifyCivicPhoto,
 } from "../../services/issueApi";
 import type {
   DepartmentCode,
@@ -163,6 +164,9 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
     }
     hasManualPinRef.current = false;
     setStep(mode === "NEW_ISSUE" ? 1 : 2);
+    if (mode === "OFFICER_PROOF") {
+      setCaptureKind("IMAGE");
+    }
     setPinLat(initialLat);
     setPinLng(initialLng);
     setCapturedItems([]);
@@ -278,6 +282,7 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
       setUploadStage("PROCESSING");
 
       if (mode === "OFFICER_PROOF") {
+        await verifyCivicPhoto(readyMedia.trackingId);
         setUploadStage("IDLE");
         setAnalyzingAi(false);
         onMediaReadyForOfficer?.(readyMedia, primary.previewUrl);
@@ -539,7 +544,7 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
             >
               <span className="material-symbols-outlined">arrow_back</span>
             </button>
-            <JanSetuLogoMark className="w-8 h-8" />
+            <JanSetuLogoMark className="h-8 w-auto shrink-0 rounded" />
             <h1 className="font-heading text-[18px] font-bold text-primary">
               {mode === "OFFICER_PROOF"
                 ? "Live Proof"
@@ -719,30 +724,46 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
                         ? "Preparing secure upload..."
                         : uploadStage === "UPLOADING"
                         ? `Uploading photo (${uploadPct}%)`
-                        : "Analyzing issue & local office..."}
+                        : mode === "NEW_ISSUE"
+                        ? "Analyzing issue & local office..."
+                        : "Verifying civic photo..."}
                     </span>
                   </div>
                 </div>
               )}
 
               <div className="space-y-2.5 text-xs">
-                {[
-                  {
-                    label: "Securing media evidence",
-                    done: uploadStage === "PROCESSING",
-                    active: uploadStage === "PRESIGNING" || uploadStage === "UPLOADING",
-                  },
-                  {
-                    label: "Identifying issue category & severity",
-                    done: false,
-                    active: uploadStage === "PROCESSING",
-                  },
-                  {
-                    label: "Matching local department & responsible office",
-                    done: false,
-                    active: uploadStage === "PROCESSING",
-                  },
-                ].map((row) => (
+                {(mode === "NEW_ISSUE"
+                  ? [
+                      {
+                        label: "Securing media evidence",
+                        done: uploadStage === "PROCESSING",
+                        active: uploadStage === "PRESIGNING" || uploadStage === "UPLOADING",
+                      },
+                      {
+                        label: "Identifying issue category & severity",
+                        done: false,
+                        active: uploadStage === "PROCESSING",
+                      },
+                      {
+                        label: "Matching local department & responsible office",
+                        done: false,
+                        active: uploadStage === "PROCESSING",
+                      },
+                    ]
+                  : [
+                      {
+                        label: "Securing media evidence",
+                        done: uploadStage === "PROCESSING",
+                        active: uploadStage === "PRESIGNING" || uploadStage === "UPLOADING",
+                      },
+                      {
+                        label: "Verifying outdoor civic photo (no re-routing)",
+                        done: false,
+                        active: uploadStage === "PROCESSING",
+                      },
+                    ]
+                ).map((row) => (
                   <div
                     key={row.label}
                     className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-surface-container-low"
@@ -867,38 +888,40 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
               )}
 
               <div className="p-4 bg-primary space-y-3">
-                <div className="flex justify-center">
-                  <div className="inline-flex bg-primary-container p-1 rounded-full">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setCaptureKind("IMAGE");
-                        setCapturedItems([]);
-                      }}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold ${
-                        captureKind === "IMAGE"
-                          ? "bg-white text-primary"
-                          : "text-primary-fixed"
-                      }`}
-                    >
-                      Photo (Max 3)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setCaptureKind("VIDEO");
-                        setCapturedItems([]);
-                      }}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold ${
-                        captureKind === "VIDEO"
-                          ? "bg-error text-on-error"
-                          : "text-primary-fixed"
-                      }`}
-                    >
-                      Video (Max 15s)
-                    </button>
+                {mode !== "OFFICER_PROOF" && (
+                  <div className="flex justify-center">
+                    <div className="inline-flex bg-primary-container p-1 rounded-full">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCaptureKind("IMAGE");
+                          setCapturedItems([]);
+                        }}
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-semibold ${
+                          captureKind === "IMAGE"
+                            ? "bg-white text-primary"
+                            : "text-primary-fixed"
+                        }`}
+                      >
+                        Photo (Max 3)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCaptureKind("VIDEO");
+                          setCapturedItems([]);
+                        }}
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-semibold ${
+                          captureKind === "VIDEO"
+                            ? "bg-error text-on-error"
+                            : "text-primary-fixed"
+                        }`}
+                      >
+                        Video (Max 15s)
+                      </button>
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {capturedItems.length > 0 && (
                   <div className="flex items-center gap-2 overflow-x-auto">

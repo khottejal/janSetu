@@ -11,6 +11,7 @@ import {
   demoAddEvidence,
   demoCreateIssue,
   demoGetIssueById,
+  demoGetMyIssues,
   demoPreviewRouting,
   demoResolveJurisdiction,
   demoSupportIssue,
@@ -200,4 +201,30 @@ export async function addIssueEvidence(
     ...res.data.data,
     supportCount: res.data.data.supportCount ?? 1,
   };
+}
+
+export async function verifyCivicPhoto(
+  mediaTrackingId: string
+): Promise<{ isCivicIssue: boolean; confidence: number }> {
+  if (!isBackendConfigured()) {
+    return { isCivicIssue: true, confidence: 0.96 };
+  }
+  const res = await apiClient.post<
+    ApiResponseEnvelope<{ isCivicIssue: boolean; confidence: number }>
+  >("/v1/issues/verify-photo", { mediaTrackingId });
+  return res.data.data;
+}
+
+export async function fetchMyIssues(): Promise<IssueDetail[]> {
+  if (!isBackendConfigured()) {
+    return demoGetMyIssues();
+  }
+  const res = await apiClient.get<ApiResponseEnvelope<IssueDetail[]>>("/v1/issues/my");
+  const items = Array.isArray(res.data.data) ? res.data.data : [];
+  const deduped = new Map<string, IssueDetail>();
+  for (const item of items) {
+    const normalized = normalizeIssueDetail(item);
+    deduped.set(normalized.semanticIssueId, normalized);
+  }
+  return Array.from(deduped.values());
 }

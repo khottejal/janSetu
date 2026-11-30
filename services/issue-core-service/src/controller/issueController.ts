@@ -35,6 +35,18 @@ export const handler = async (event: AuthEvent): Promise<APIGatewayProxyResultV2
       return lambdaJsonResponse(okEnvelope(data, "Routing preview generated.", path, correlationId, 200));
     }
 
+    if (method === "POST" && path === "/v1/issues/verify-photo") {
+      const req = JSON.parse(event.body || "{}") as { mediaTrackingId?: string };
+      if (!req.mediaTrackingId) {
+        return lambdaJsonResponse(
+          errEnvelope(ErrorCodeEnum.VALIDATION_ERROR, "mediaTrackingId is required.", "mediaTrackingId is required.", path, correlationId, 400)
+        );
+      }
+      const data = await issueService.verifyCivicPhoto(req.mediaTrackingId, correlationId);
+      logStructured({ correlationId, service: "issue-core-service", route: path, status: 200, latencyMs: Date.now() - startedAt });
+      return lambdaJsonResponse(okEnvelope(data, "Photo verified as civic issue.", path, correlationId, 200));
+    }
+
     if (method === "POST" && path === "/v1/issues") {
       const req = JSON.parse(event.body || "{}") as IssueCreateReq;
       const data = await issueService.reportIssue(req, userId, correlationId);
@@ -55,6 +67,17 @@ export const handler = async (event: AuthEvent): Promise<APIGatewayProxyResultV2
       const req = JSON.parse(event.body || "{}") as AddEvidenceReq;
       const data = await issueService.addEvidence(semanticId, req.mediaTrackingId, req.caption || "", userId);
       return lambdaJsonResponse(okEnvelope(data, "Corroborating evidence added.", path, correlationId, 201));
+    }
+
+    if (method === "GET" && path === "/v1/issues/my") {
+      if (!userId || userId === "anon" || userId === "anon_demo") {
+        return lambdaJsonResponse(
+          errEnvelope(ErrorCodeEnum.UNAUTHORIZED, "Authentication required.", "Sign in to view your reported issues.", path, correlationId, 401)
+        );
+      }
+      const data = await issueService.getMyIssues(userId);
+      logStructured({ correlationId, service: "issue-core-service", route: path, status: 200, latencyMs: Date.now() - startedAt, extra: { count: data.length } });
+      return lambdaJsonResponse(okEnvelope(data, "User reported issues fetched.", path, correlationId, 200));
     }
 
     const getMatch = path.match(/^\/v1\/issues\/([^/]+)$/);

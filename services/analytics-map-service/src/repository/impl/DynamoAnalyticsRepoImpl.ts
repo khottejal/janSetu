@@ -116,7 +116,13 @@ export class DynamoAnalyticsRepoImpl implements IAnalyticsRepo {
       })
     );
 
-    return (scanResp.Items || []) as IssuePinEntity[];
+    const deduped = new Map<string, IssuePinEntity>();
+    for (const item of (scanResp.Items || []) as IssuePinEntity[]) {
+      if (item.semanticIssueId) {
+        deduped.set(item.semanticIssueId, item);
+      }
+    }
+    return Array.from(deduped.values());
   }
 
   async findAllIssuesForScoreboard(districtCode?: string): Promise<IssuePinEntity[]> {
@@ -142,21 +148,28 @@ export class DynamoAnalyticsRepoImpl implements IAnalyticsRepo {
       })
     );
 
-    return (scanResp.Items || []) as IssuePinEntity[];
+    const deduped = new Map<string, IssuePinEntity>();
+    for (const item of (scanResp.Items || []) as IssuePinEntity[]) {
+      if (item.semanticIssueId) {
+        deduped.set(item.semanticIssueId, item);
+      }
+    }
+    return Array.from(deduped.values());
   }
 
   async signThumbnailKey(key?: string, existingUrl?: string): Promise<string> {
-    if (existingUrl && existingUrl.startsWith("http")) return existingUrl;
-    if (!key || !this.processedBucket) return existingUrl || "";
-    if (key.startsWith("http")) return key;
-    try {
-      return await getSignedUrl(
-        this.s3,
-        new GetObjectCommand({ Bucket: this.processedBucket, Key: key }),
-        { expiresIn: 3600 }
-      );
-    } catch {
-      return existingUrl || "";
+    if (key && key.startsWith("http")) return key;
+    if (key && this.processedBucket) {
+      try {
+        return await getSignedUrl(
+          this.s3,
+          new GetObjectCommand({ Bucket: this.processedBucket, Key: key }),
+          { expiresIn: 3600 }
+        );
+      } catch {
+        return existingUrl || "";
+      }
     }
+    return existingUrl || "";
   }
 }

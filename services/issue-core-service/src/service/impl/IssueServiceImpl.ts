@@ -398,6 +398,19 @@ export class IssueServiceImpl implements IIssueService {
         400
       );
     }
+    // Photo-only civic relevance check (no area/officer/GIS routing)
+    await this.aiClient.analyze(
+      {
+        mediaTrackingId,
+        mediaType: media.mediaType,
+        s3Bucket: this.processedBucket,
+        keyframeKeys: media.keyframeKeys || (media.processedKey ? [media.processedKey] : []),
+        citizenDescription: caption || "Civic issue evidence photo",
+        latitude: issue.latitude,
+        longitude: issue.longitude,
+      },
+      `ev-${Date.now()}`
+    );
     const evidenceCount = await this.issueRepo.addCorroboratingEvidence(semanticIssueId, {
       mediaTrackingId,
       mediaType: media.mediaType,
@@ -408,6 +421,65 @@ export class IssueServiceImpl implements IIssueService {
       createdAt: new Date().toISOString(),
     });
     return { semanticIssueId, evidenceCount, supportCount: issue.supportCount };
+  }
+
+  async getMyIssues(userId: string): Promise<IssueDto[]> {
+    const [reported, supported] = await Promise.all([
+      this.issueRepo.findIssuesByReporter(userId),
+      this.issueRepo.findIssuesSupportedByUser(userId),
+    ]);
+    const reportedIds = new Set(reported.map((e) => e.semanticIssueId));
+    const supportedIds = new Set(supported.map((e) => e.semanticIssueId));
+
+    const combined = new Map<string, IssueMasterEntity>();
+    for (const item of [...reported, ...supported]) {
+      combined.set(item.semanticIssueId, item);
+    }
+
+    const sorted = Array.from(combined.values()).sort((a, b) =>
+      (b.createdAt || "").localeCompare(a.createdAt || "")
+    );
+
+    return Promise.all(
+      sorted.map(async (e) => {
+        const dto = await this.toIssueDto(e);
+        return {
+          ...dto,
+          isReportedByMe: reportedIds.has(e.semanticIssueId),
+          hasCurrentUserSupported: supportedIds.has(e.semanticIssueId),
+        };
+      })
+    );
+  }
+
+  async verifyCivicPhoto(
+    mediaTrackingId: string,
+    correlationId: string
+  ): Promise<{ isCivicIssue: boolean; confidence: number }> {
+    const media = await this.issueRepo.getMediaRecord(mediaTrackingId);
+    if (!media || media.status !== "READY") {
+      throw new IssueException(
+        ErrorCodeEnum.MEDIA_STILL_PROCESSING,
+        "Photo is still processing or missing.",
+        400
+      );
+    }
+    const ai = await this.aiClient.analyze(
+      {
+        mediaTrackingId,
+        mediaType: media.mediaType,
+        s3Bucket: this.processedBucket,
+        keyframeKeys: media.keyframeKeys || (media.processedKey ? [media.processedKey] : []),
+        citizenDescription: "Verify outdoor civic issue or repair photo",
+        latitude: 19.076,
+        longitude: 72.8777,
+      },
+      correlationId
+    );
+    return {
+      isCivicIssue: Boolean(ai.confidence > 0),
+      confidence: Number(ai.confidence ?? 0.9),
+    };
   }
 
   private async toIssueDto(entity: IssueMasterEntity): Promise<IssueDto> {

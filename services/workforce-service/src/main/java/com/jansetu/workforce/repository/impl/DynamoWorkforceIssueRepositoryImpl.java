@@ -115,13 +115,32 @@ public class DynamoWorkforceIssueRepositoryImpl implements WorkforceIssueReposit
                 members.add(mapTeam(item));
             }
         }
+        var roleResp = ddb.query(QueryRequest.builder()
+                .tableName(tableName)
+                .indexName("GSI-1")
+                .keyConditionExpression("GSI1_PK = :pk")
+                .expressionAttributeValues(Map.of(
+                        ":pk", AttributeValue.fromS("ROLE#FIELD_JE")
+                ))
+                .build());
+        for (var item : roleResp.items()) {
+            TeamMemberEntity tm = mapTeam(item);
+            boolean deptOk = "ALL".equalsIgnoreCase(deptCode) || deptCode.equalsIgnoreCase(tm.deptCode());
+            boolean distOk = "ALL".equalsIgnoreCase(districtCode) || districtCode == null || districtCode.isBlank()
+                    || districtCode.equalsIgnoreCase(tm.districtCode());
+            if (deptOk && distOk && members.stream().noneMatch(m -> m.officerId().equals(tm.officerId()))) {
+                members.add(tm);
+            }
+        }
         return members;
     }
 
     @Override
     public Optional<TeamMemberEntity> findTeamMemberByOfficerId(String officerId, String deptCode, String districtCode) {
         return findTeamByDepartment(deptCode, districtCode).stream()
-                .filter(m -> m.officerId().equals(officerId) || m.userId().equals(officerId))
+                .filter(m -> m.officerId().equals(officerId)
+                        || m.userId().equals(officerId)
+                        || m.name().equalsIgnoreCase(officerId))
                 .findFirst();
     }
 
@@ -166,6 +185,52 @@ public class DynamoWorkforceIssueRepositoryImpl implements WorkforceIssueReposit
         } catch (ConditionalCheckFailedException ignored) {
             // Already viewed earlier
         }
+    }
+
+    @Override
+    public void updateProgress(
+            IssueMasterEntity issue, String status, String note,
+            String actorName, String nowIso, long nowEpoch
+    ) {
+        String safeStatus = (status == null || status.isBlank()) ? "WORK_IN_PROGRESS" : status.trim().toUpperCase();
+        Map<String, AttributeValue> timelineAttr = Map.of(
+                "status", AttributeValue.fromS(safeStatus),
+                "actor", AttributeValue.fromS(actorName == null || actorName.isBlank() ? "Department Officer" : actorName),
+                "note", AttributeValue.fromS(note == null ? "" : note),
+                "timestamp", AttributeValue.fromS(nowIso)
+        );
+        AttributeValue entryList = AttributeValue.fromL(List.of(AttributeValue.fromM(timelineAttr)));
+
+        ddb.transactWriteItems(TransactWriteItemsRequest.builder()
+                .transactItems(
+                        TransactWriteItem.builder().update(Update.builder()
+                                .tableName(tableName)
+                                .key(issueMetaKey(issue.semanticIssueId()))
+                                .updateExpression("SET #st = :st, GSI1_SK = :g1, GSI2_SK = :g2, " +
+                                        "viewedAt = if_not_exists(viewedAt, :now), " +
+                                        "timeline = list_append(if_not_exists(timeline, :empty), :entry)")
+                                .expressionAttributeNames(Map.of("#st", "status"))
+                                .expressionAttributeValues(Map.of(
+                                        ":st", AttributeValue.fromS(safeStatus),
+                                        ":g1", AttributeValue.fromS(safeStatus + "#" + nowEpoch),
+                                        ":g2", AttributeValue.fromS(issue.deptCode() + "#" + safeStatus),
+                                        ":now", AttributeValue.fromS(nowIso),
+                                        ":empty", AttributeValue.fromL(List.of()),
+                                        ":entry", entryList
+                                ))
+                                .build()).build(),
+                        TransactWriteItem.builder().update(Update.builder()
+                                .tableName(tableName)
+                                .key(officeIndexKey(issue.semanticIssueId()))
+                                .updateExpression("SET #st = :st, GSI1_SK = :g1")
+                                .expressionAttributeNames(Map.of("#st", "status"))
+                                .expressionAttributeValues(Map.of(
+                                        ":st", AttributeValue.fromS(safeStatus),
+                                        ":g1", AttributeValue.fromS(issue.deptCode() + "#" + safeStatus + "#" + nowEpoch)
+                                ))
+                                .build()).build()
+                )
+                .build());
     }
 
     @Override
@@ -302,8 +367,8 @@ public class DynamoWorkforceIssueRepositoryImpl implements WorkforceIssueReposit
                                         "afterMediaType = :amt, afterProcessedKey = :apk, afterThumbnailKey = :atk, " +
                                         "afterSubmittedBy = :asb, afterSubmittedAt = :asa, afterGeofenceMeters = :agm, " +
                                         "resolutionNotes = :notes, citizenVotingDeadline = :cvd, " +
-                                        "citizenVotesYes = if_not_exists(citizenVotesYes, :zero), " +
-                                        "citizenVotesNo = if_not_exists(citizenVotesNo, :zero), " +
+                                        "citizenVotesYes = :zero, " +
+                                        "citizenVotesNo = :zero, " +
                                         "timeline = list_append(if_not_exists(timeline, :empty), :entry) " +
                                         "REMOVE GSI3_PK, GSI3_SK")
                                 .expressionAttributeNames(Map.of("#st", "status"))
@@ -336,6 +401,23 @@ public class DynamoWorkforceIssueRepositoryImpl implements WorkforceIssueReposit
                                 .build()).build()
                 )
                 .build());
+
+        // Clear any previous-round citizen votes so citizens can re-verify this new repair submission
+        var prevVotes = ddb.query(QueryRequest.builder()
+                .tableName(tableName)
+                .keyConditionExpression("PK = :pk AND begins_with(SK, :votePrefix)")
+                .expressionAttributeValues(Map.of(
+                        ":pk", AttributeValue.fromS(DynamoKeys.issuePk(issue.semanticIssueId())),
+                        ":votePrefix", AttributeValue.fromS("VOTE#")
+                ))
+                .projectionExpression("PK, SK")
+                .build());
+        for (Map<String, AttributeValue> voteItem : prevVotes.items()) {
+            ddb.deleteItem(DeleteItemRequest.builder()
+                    .tableName(tableName)
+                    .key(Map.of("PK", voteItem.get("PK"), "SK", voteItem.get("SK")))
+                    .build());
+        }
     }
 
     @Override

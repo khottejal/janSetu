@@ -64,6 +64,25 @@ public class WorkforceController {
         ));
     }
 
+    @PostMapping("/issues/{semanticIssueId}/progress")
+    public ResponseEntity<ApiEnvelopeRes<Map<String, Object>>> postProgress(
+            @AuthenticationPrincipal UserClaimsPrincipal principal,
+            @PathVariable String semanticIssueId,
+            @RequestBody Map<String, String> body,
+            HttpServletRequest request
+    ) {
+        String status = body.getOrDefault("status", "WORK_IN_PROGRESS");
+        String note = body.getOrDefault("note", "");
+        String actorName = body.getOrDefault("actorName", "");
+        workforceService.postProgressUpdate(principal, semanticIssueId, status, note, actorName);
+        return ResponseEntity.ok(EnvelopeFactory.ok(
+                Map.of("semanticIssueId", semanticIssueId, "status", status),
+                "Progress update saved.",
+                request,
+                200
+        ));
+    }
+
     @PostMapping("/delegate")
     public ResponseEntity<ApiEnvelopeRes<DelegateWorkRes>> delegate(
             @AuthenticationPrincipal UserClaimsPrincipal principal,

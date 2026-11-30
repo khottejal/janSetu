@@ -45,7 +45,7 @@ public class WorkforceServiceImpl implements WorkforceService {
             EventBridgePublisher eventHelper,
             @Value("${jansetu.workforce.resolution-geofence-meters:30.0}") double resolutionGeofenceMeters,
             @Value("${jansetu.workforce.redflag-geofence-meters:50.0}") double redFlagGeofenceMeters,
-            @Value("${jansetu.workforce.voting-window-seconds:45}") long votingWindowSeconds
+            @Value("${jansetu.workforce.voting-window-seconds:172800}") long votingWindowSeconds
     ) {
         this.issueRepo = issueRepo;
         this.isolationHelper = isolationHelper;
@@ -155,6 +155,14 @@ public class WorkforceServiceImpl implements WorkforceService {
         if (issue.viewedAt() == null || issue.viewedAt().isBlank()) {
             issueRepo.markViewedIfUnset(semanticIssueId, principal.userId(), Instant.now().toString());
         }
+    }
+
+    @Override
+    public void postProgressUpdate(UserClaimsPrincipal principal, String semanticIssueId, String status, String note, String actorName) {
+        IssueMasterEntity issue = loadAndAuthorizeIssue(principal, semanticIssueId);
+        Instant now = Instant.now();
+        String actor = (actorName != null && !actorName.isBlank()) ? actorName : principal.role().name();
+        issueRepo.updateProgress(issue, status, note, actor, now.toString(), now.getEpochSecond());
     }
 
     @Override
@@ -299,11 +307,12 @@ public class WorkforceServiceImpl implements WorkforceService {
                 ? issue.delegatedToName()
                 : principal.role().name();
 
+        // Schedule voting evaluation before mutating DynamoDB so a missing scheduler config never leaves
+        // an issue stuck in PENDING_CITIZEN_VOTE without a closing timer.
+        eventHelper.scheduleVotingEvaluation(issue.semanticIssueId(), votingEnds);
         issueRepo.updatePendingCitizenVote(
                 issue, afterMedia, actorDisplay, distance, req.resolutionNotes(), votingEndsIso, nowIso, nowEpoch
         );
-
-        eventHelper.scheduleVotingEvaluation(issue.semanticIssueId(), votingEnds);
         eventHelper.publishDomainEvent("resolution.submitted", Map.of(
                 "semanticIssueId", issue.semanticIssueId(),
                 "deptCode", issue.deptCode(),

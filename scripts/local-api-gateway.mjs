@@ -41,7 +41,53 @@ const [
 // Local in-memory store used ONLY when AWS credentials are absent
 const LOCAL_STORE_PATH = path.join(__dirname, ".local-issues.json");
 const LOCAL_USERS_PATH = path.join(__dirname, ".local-users.json");
+const LOCAL_MEDIA_DIR = path.join(__dirname, ".local-media");
 const localMedia = new Map();
+
+function saveLocalMedia(rec) {
+  try {
+    fs.mkdirSync(LOCAL_MEDIA_DIR, { recursive: true });
+    const safeId = path.basename(String(rec.trackingId || ""));
+    if (!safeId) return;
+    fs.writeFileSync(path.join(LOCAL_MEDIA_DIR, `${safeId}.bin`), rec.buffer || Buffer.alloc(0));
+    fs.writeFileSync(
+      path.join(LOCAL_MEDIA_DIR, `${safeId}.json`),
+      JSON.stringify({
+        trackingId: rec.trackingId,
+        mediaType: rec.mediaType,
+        mimeType: rec.mimeType,
+        status: rec.status,
+      })
+    );
+  } catch {
+    // ignore disk write error
+  }
+}
+
+function getLocalMedia(trackingId) {
+  if (localMedia.has(trackingId)) return localMedia.get(trackingId);
+  try {
+    const safeId = path.basename(String(trackingId || ""));
+    const metaPath = path.join(LOCAL_MEDIA_DIR, `${safeId}.json`);
+    const binPath = path.join(LOCAL_MEDIA_DIR, `${safeId}.bin`);
+    if (fs.existsSync(metaPath) && fs.existsSync(binPath)) {
+      const meta = JSON.parse(fs.readFileSync(metaPath, "utf8"));
+      const buffer = fs.readFileSync(binPath);
+      const base64 = buffer.toString("base64");
+      const rec = {
+        ...meta,
+        buffer,
+        base64,
+        dataUrl: `data:${meta.mimeType || "image/jpeg"};base64,${base64}`,
+      };
+      localMedia.set(trackingId, rec);
+      return rec;
+    }
+  } catch {
+    // ignore disk read error
+  }
+  return null;
+}
 const localIssues = new Map();
 const localUsers = new Map(); // email -> { officerId, name, email, password, designation, role, departmentCode, districtCode, officeId }
 const localVotes = new Map(); // semanticIssueId -> Map<userId, "YES_FIXED" | "STILL_BROKEN">
@@ -148,6 +194,23 @@ function envelope(data, message, pathName, correlationId, statusCode = 200) {
   };
 }
 
+function getLocalUserId(req) {
+  const authHeader = String(req.headers?.authorization || "");
+  if (authHeader.startsWith("Bearer ")) {
+    const token = authHeader.slice(7).trim();
+    const parts = token.split(".");
+    if (parts.length >= 2) {
+      try {
+        const payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
+        if (payload?.sub) return String(payload.sub);
+      } catch {
+        // ignore invalid token payload in local mode
+      }
+    }
+  }
+  return "cit_local_01";
+}
+
 function toApiGwEvent(req, url, body, authContext) {
   const queryStringParameters = {};
   for (const [k, v] of url.searchParams.entries()) {
@@ -226,24 +289,70 @@ async function callAiFallbackOffice(payload, ai, dept, correlationId) {
 
 async function callRealAiAnalyze(mediaRec, payload, correlationId) {
   const aiUrl = `${process.env.AI_GATEWAY_LOCAL_URL}/internal/v1/ai/analyze`;
-  const resp = await fetch(aiUrl, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "X-Correlation-ID": correlationId },
-    body: JSON.stringify({
-      mediaTrackingId: mediaRec.trackingId,
-      mediaType: mediaRec.mediaType,
-      s3Bucket: "local-memory",
-      keyframeKeys: [mediaRec.trackingId],
-      citizenDescription: payload.description || "",
-      reverseGeocodedAddress: payload.reportedAddress || "",
-      latitude: payload.latitude,
-      longitude: payload.longitude,
-      inlineImageBase64: mediaRec.base64,
-    }),
-  });
+  let resp;
+  try {
+    resp = await fetch(aiUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Correlation-ID": correlationId },
+      body: JSON.stringify({
+        mediaTrackingId: mediaRec.trackingId,
+        mediaType: mediaRec.mediaType,
+        s3Bucket: "local-memory",
+        keyframeKeys: [mediaRec.trackingId],
+        citizenDescription: payload.description || "",
+        reverseGeocodedAddress: payload.reportedAddress || "",
+        latitude: payload.latitude,
+        longitude: payload.longitude,
+        inlineImageBase64: mediaRec.base64,
+      }),
+    });
+  } catch (networkErr) {
+    console.warn(`[local-api-gateway] AI gateway unreachable at ${aiUrl} (${networkErr?.message || networkErr}); using local heuristic fallback.`);
+    const desc = String(payload.description || "").toLowerCase();
+    let departmentCode = "RD";
+    let departmentName = "Roads & Bridges Department";
+    let subcategory = "Pothole / Road Damage";
+    let infrastructureAssetHint = "MUNICIPAL_STREET";
+    if (desc.includes("water") || desc.includes("pipe") || desc.includes("leak")) {
+      departmentCode = "WS";
+      departmentName = "Water Supply Department";
+      subcategory = "Pipeline Leak";
+      infrastructureAssetHint = "MUNICIPAL_WATER_MAIN";
+    } else if (desc.includes("drain") || desc.includes("sewer") || desc.includes("manhole")) {
+      departmentCode = "DS";
+      departmentName = "Drainage & Sewerage Department";
+      subcategory = "Blocked Drain / Manhole";
+      infrastructureAssetHint = "SEWER_MANHOLE";
+    } else if (desc.includes("light") || desc.includes("electric") || desc.includes("pole")) {
+      departmentCode = "EL";
+      departmentName = "Electricity & Streetlights";
+      subcategory = "Streetlight Outage";
+      infrastructureAssetHint = "MUNICIPAL_STREETLIGHT";
+    } else if (desc.includes("garbage") || desc.includes("waste") || desc.includes("trash")) {
+      departmentCode = "SW";
+      departmentName = "Solid Waste Management";
+      subcategory = "Uncollected Garbage Dump";
+      infrastructureAssetHint = "SOLID_WASTE_DUMP";
+    }
+    return {
+      departmentCode,
+      departmentName,
+      subcategory,
+      infrastructureAssetHint,
+      predictedOfficeType: "Municipal Ward Office",
+      aiRoutingReasoning: "Local fallback classification (start ai-gateway-service on port 8000 for live Vision AI).",
+      severity: "HIGH",
+      visualScale: "MEDIUM",
+      aiEstimatedHours: 24,
+      confidence: 0.78,
+      providerUsed: "LOCAL_FALLBACK",
+      cacheHit: false,
+      detectedLabels: ["Outdoors", "Civic"],
+    };
+  }
   const json = await resp.json();
   if (!json.success) {
-    const err = new Error(json.message || "AI analysis failed");
+    const err = new Error(json.error?.details || json.message || "AI analysis failed");
     err.statusCode = json.statusCode || 500;
     err.errorCode = json.error?.errorCode || "AI_ERROR";
     throw err;
@@ -294,16 +403,23 @@ const server = http.createServer(async (req, res) => {
     // Local S3 upload/read endpoints when running without AWS credentials
     if (USE_LOCAL_STORE && pathname.startsWith("/local-s3/")) {
       const trackingId = decodeURIComponent(pathname.replace("/local-s3/", ""));
-      const rec = localMedia.get(trackingId);
-      if (!rec) return sendJson(res, 404, { error: "Not found" });
+      const rec = getLocalMedia(trackingId);
       if (method === "PUT") {
+        if (!rec) return sendJson(res, 404, { error: "Not found" });
         rec.buffer = rawBuf;
         rec.base64 = rawBuf.toString("base64");
         rec.dataUrl = `data:${rec.mimeType};base64,${rec.base64}`;
         rec.status = "READY";
+        saveLocalMedia(rec);
         return sendJson(res, 200, { ok: true });
       }
       if (method === "GET") {
+        if (!rec) {
+          const fallbackSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240"><rect width="400" height="240" fill="#e2e8f0"/><text x="200" y="115" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#475569">Previous local session image</text><text x="200" y="138" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#64748b">${trackingId.replace(/[^a-zA-Z0-9_-]/g, "")}</text></svg>`;
+          res.statusCode = 200;
+          res.setHeader("Content-Type", "image/svg+xml");
+          return res.end(fallbackSvg);
+        }
         res.statusCode = 200;
         res.setHeader("Content-Type", rec.mimeType || "image/jpeg");
         return res.end(rec.buffer);
@@ -333,13 +449,17 @@ const server = http.createServer(async (req, res) => {
       }
 
       if (pathname === "/v1/auth/otp/verify" && method === "POST") {
+        // Build a minimal fake JWT so getLocalUserId() can decode "sub" = "cit_local_01" from payload
+        const jwtHeader = Buffer.from(JSON.stringify({ alg: "HS256", typ: "JWT" })).toString("base64url");
+        const jwtPayload = Buffer.from(JSON.stringify({ sub: "cit_local_01", role: "CITIZEN", iat: Math.floor(Date.now() / 1000), exp: Math.floor(Date.now() / 1000) + 3600 })).toString("base64url");
+        const localToken = `${jwtHeader}.${jwtPayload}.local_sig`;
         return sendJson(
           res,
           200,
           envelope(
             {
-              accessToken: "local_citizen_token",
-              idToken: "local_citizen_token",
+              accessToken: localToken,
+              idToken: localToken,
               refreshToken: "local_refresh_token",
               expiresIn: 3600,
               user: { userId: "cit_local_01", role: "CITIZEN", reputationScore: 100 },
@@ -497,7 +617,7 @@ const server = http.createServer(async (req, res) => {
 
       const mediaMatch = pathname.match(/^\/v1\/media\/([^/]+)$/);
       if (mediaMatch && method === "GET") {
-        const rec = localMedia.get(decodeURIComponent(mediaMatch[1]));
+        const rec = getLocalMedia(decodeURIComponent(mediaMatch[1]));
         if (!rec) {
           return sendJson(res, 404, {
             success: false,
@@ -531,7 +651,7 @@ const server = http.createServer(async (req, res) => {
 
       if (pathname === "/v1/issues/preview-routing" && method === "POST") {
         const payload = JSON.parse(bodyStr || "{}");
-        const mediaRec = localMedia.get(payload.mediaTrackingId);
+        const mediaRec = getLocalMedia(payload.mediaTrackingId);
         if (!mediaRec || mediaRec.status !== "READY") {
           return sendJson(res, 400, {
             success: false,
@@ -594,7 +714,7 @@ const server = http.createServer(async (req, res) => {
 
       if (pathname === "/v1/issues" && method === "POST") {
         const payload = JSON.parse(bodyStr || "{}");
-        const mediaRec = localMedia.get(payload.mediaTrackingId);
+        const mediaRec = getLocalMedia(payload.mediaTrackingId);
         const ai = mediaRec?.ai || (await callRealAiAnalyze(mediaRec, payload, correlationId));
         const dept = payload.citizenCategoryOverride || ai.departmentCode;
         const gis = await callRealGis(
@@ -652,6 +772,8 @@ const server = http.createServer(async (req, res) => {
           supportCount: 1,
           evidenceCount: 1,
           mergedDuplicatesCount: 0,
+          createdByUserId: getLocalUserId(req),
+          supporters: [getLocalUserId(req)],
           createdAt: nowIso,
           beforeMedia: { type: mediaRec.mediaType, url: mediaUrl, thumbnail: mediaUrl },
           evidenceClips: [],
@@ -660,6 +782,90 @@ const server = http.createServer(async (req, res) => {
         localIssues.set(semanticIssueId, issue);
         saveLocalIssues();
         return sendJson(res, 201, envelope(issue, "Civic issue registered (local mode).", pathname, correlationId, 201));
+      }
+
+      if (pathname === "/v1/issues/verify-photo" && method === "POST") {
+        const payload = JSON.parse(bodyStr || "{}");
+        if (!payload.mediaTrackingId) {
+          return sendJson(res, 400, {
+            success: false,
+            statusCode: 400,
+            message: "mediaTrackingId is required.",
+            data: null,
+            error: { errorCode: "VALIDATION_ERROR" },
+            metadata: { timestamp: new Date().toISOString(), correlationId, path: pathname, version: "v1" },
+          });
+        }
+        return sendJson(
+          res,
+          200,
+          envelope({ isCivicIssue: true, confidence: 0.95 }, "Photo verified as civic issue (local mode).", pathname, correlationId, 200)
+        );
+      }
+
+      if (pathname === "/v1/issues/my" && method === "GET") {
+        const uid = getLocalUserId(req);
+        const items = Array.from(localIssues.values())
+          .map((i) => {
+            const supporters = Array.isArray(i.supporters) ? i.supporters : [];
+            const isReported = !i.createdByUserId || i.createdByUserId === uid;
+            const isSupported = supporters.includes(uid);
+            return {
+              ...i,
+              isReportedByMe: isReported,
+              hasCurrentUserSupported: isSupported,
+            };
+          })
+          .filter((i) => i.isReportedByMe || i.hasCurrentUserSupported)
+          .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+        return sendJson(res, 200, envelope(items, "User reported & supported issues fetched (local mode).", pathname, correlationId, 200));
+      }
+
+      const supportMatch = pathname.match(/^\/v1\/issues\/([^/]+)\/support$/);
+      if (supportMatch && method === "POST") {
+        const semanticId = decodeURIComponent(supportMatch[1]);
+        const issue = localIssues.get(semanticId);
+        if (!issue) {
+          return sendJson(res, 404, {
+            success: false,
+            statusCode: 404,
+            message: "Issue not found.",
+            data: null,
+            error: { errorCode: "ISSUE_NOT_FOUND" },
+            metadata: { timestamp: new Date().toISOString(), correlationId, path: pathname, version: "v1" },
+          });
+        }
+        const uid = getLocalUserId(req);
+        if (!Array.isArray(issue.supporters)) issue.supporters = [];
+        if (issue.supporters.includes(uid)) {
+          return sendJson(res, 409, {
+            success: false,
+            statusCode: 409,
+            message: "You are already supporting this issue.",
+            data: null,
+            error: { errorCode: "DUPLICATE_SUPPORT_BLOCKED" },
+            metadata: { timestamp: new Date().toISOString(), correlationId, path: pathname, version: "v1" },
+          });
+        }
+        issue.supporters.push(uid);
+        issue.supportCount = Number(issue.supportCount || 1) + 1;
+        if (issue.supportCount >= 50) issue.severity = "CRITICAL";
+        saveLocalIssues();
+        return sendJson(
+          res,
+          200,
+          envelope(
+            {
+              semanticIssueId: semanticId,
+              updatedSupportCount: issue.supportCount,
+              isPriorityBumped: issue.severity === "CRITICAL",
+            },
+            "Issue supported (local mode).",
+            pathname,
+            correlationId,
+            200
+          )
+        );
       }
 
       const getIssueMatch = pathname.match(/^\/v1\/issues\/([^/]+)$/);
@@ -877,6 +1083,7 @@ const server = http.createServer(async (req, res) => {
         const issue = localIssues.get(decodeURIComponent(wfViewMatch[1]));
         if (issue && !issue.viewedAt) {
           issue.viewedAt = new Date().toISOString();
+          saveLocalIssues();
         }
         return sendJson(
           res,
@@ -900,6 +1107,7 @@ const server = http.createServer(async (req, res) => {
           note: payload.note || `Status updated to ${nextStatus}`,
           timestamp: new Date().toISOString(),
         });
+        saveLocalIssues();
         return sendJson(
           res,
           200,
@@ -918,10 +1126,11 @@ const server = http.createServer(async (req, res) => {
         issue.timeline.push({
           status: "WORK_ASSIGNED",
           actor: "Department Head",
-          note: payload.internalDirective || "Delegated for field action.",
+          note: `${payload.internalDirective || "Delegated for field action."} (Assigned to: ${issue.delegatedToName})`,
           timestamp: new Date().toISOString(),
         });
-        return sendJson(res, 200, envelope({ semanticIssueId: issue.semanticIssueId, status: issue.status }, "Work order delegated.", pathname, correlationId, 200));
+        saveLocalIssues();
+        return sendJson(res, 200, envelope({ semanticIssueId: issue.semanticIssueId, status: issue.status, delegatedToName: issue.delegatedToName }, "Work order delegated.", pathname, correlationId, 200));
       }
 
       if (pathname === "/v1/workforce/red-flag" && method === "POST") {
@@ -970,7 +1179,7 @@ const server = http.createServer(async (req, res) => {
           type: "IMAGE",
           url: afterUrl,
           thumbnail: afterUrl,
-          submittedBy: "Department Engineer",
+          submittedBy: issue.delegatedToName || "Department Engineer",
           submittedAt: new Date().toISOString(),
           geofenceDistanceMeters: Math.round(dist * 10) / 10,
           resolutionNotes: payload.resolutionNotes || "Repair completed.",
@@ -982,7 +1191,9 @@ const server = http.createServer(async (req, res) => {
           votesNo: 0,
           currentApprovalRate: 0,
         };
-        issue.timeline.push({ status: "PENDING_CITIZEN_VOTE", actor: "Department Engineer", note: payload.resolutionNotes, timestamp: new Date().toISOString() });
+        localVotes.delete(issue.semanticIssueId);
+        issue.timeline.push({ status: "PENDING_CITIZEN_VOTE", actor: issue.delegatedToName || "Department Engineer", note: payload.resolutionNotes, timestamp: new Date().toISOString() });
+        saveLocalIssues();
         return sendJson(res, 200, envelope({ semanticIssueId: issue.semanticIssueId, status: issue.status, geofenceDistanceMeters: Math.round(dist * 10) / 10 }, "Resolution submitted for citizen vote.", pathname, correlationId, 200));
       }
 
@@ -1110,7 +1321,8 @@ const server = http.createServer(async (req, res) => {
         const noVotes = votes.filter((v) => v === "STILL_BROKEN").length;
         const totalVotes = yesVotes + noVotes;
         const approvalRate = totalVotes > 0 ? Math.round((yesVotes / totalVotes) * 1000) / 10 : 0;
-        const userChoice = votesMap.get("cit_local_01");
+        const uid = getLocalUserId(req);
+        const userChoice = votesMap.get(uid);
         return sendJson(
           res,
           200,
@@ -1154,10 +1366,11 @@ const server = http.createServer(async (req, res) => {
         const payload = JSON.parse(bodyStr || "{}");
         if (!localVotes.has(semanticId)) localVotes.set(semanticId, new Map());
         const votesMap = localVotes.get(semanticId);
-        if (votesMap.has("cit_local_01")) {
+        const uid = getLocalUserId(req);
+        if (votesMap.has(uid)) {
           return sendJson(res, 409, { success: false, statusCode: 409, message: "You have already voted on this issue.", data: null, error: { errorCode: "DUPLICATE_VOTE" }, metadata: { timestamp: new Date().toISOString(), correlationId, path: pathname, version: "v1" } });
         }
-        votesMap.set("cit_local_01", payload.vote === "STILL_BROKEN" ? "STILL_BROKEN" : "YES_FIXED");
+        votesMap.set(uid, payload.vote === "STILL_BROKEN" ? "STILL_BROKEN" : "YES_FIXED");
         const votes = Array.from(votesMap.values());
         const yesVotes = votes.filter((v) => v === "YES_FIXED").length;
         const noVotes = votes.filter((v) => v === "STILL_BROKEN").length;
@@ -1169,13 +1382,30 @@ const server = http.createServer(async (req, res) => {
           issue.voting.votesNo = noVotes;
           issue.voting.currentApprovalRate = approvalRate;
         }
+        if (total >= 1) {
+          const nowIso = new Date().toISOString();
+          if (approvalRate > 30) {
+            issue.status = "CLOSED";
+            issue.timeline = [
+              ...(issue.timeline || []),
+              { status: "CLOSED", actor: `Citizen Verification (${approvalRate}% Approved)`, timestamp: nowIso },
+            ];
+          } else {
+            issue.status = "REOPENED";
+            issue.timeline = [
+              ...(issue.timeline || []),
+              { status: "REOPENED", actor: `Citizen Verification (${approvalRate}% — Reopened)`, timestamp: nowIso },
+            ];
+          }
+          saveLocalIssues();
+        }
         return sendJson(
           res,
           200,
           envelope(
             {
               semanticIssueId: semanticId,
-              receiptHash: crypto.createHash("sha256").update(`${semanticId}:cit_local_01`).digest("hex").slice(0, 16),
+              receiptHash: crypto.createHash("sha256").update(`${semanticId}:${uid}`).digest("hex").slice(0, 16),
               currentTally: { yesVotes, noVotes, approvalRate },
             },
             "Vote recorded (local mode).",
@@ -1200,6 +1430,7 @@ const server = http.createServer(async (req, res) => {
 
     const needsAuth =
       pathname.startsWith("/v1/media/") ||
+      pathname === "/v1/issues/my" ||
       (pathname.startsWith("/v1/issues") && !(method === "GET" && /^\/v1\/issues\/[^/]+$/.test(pathname)));
 
     let authContext = undefined;

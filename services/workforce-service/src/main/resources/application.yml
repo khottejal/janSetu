@@ -21,7 +21,7 @@ jansetu:
   workforce:
     resolution-geofence-meters: ${RESOLUTION_GEOFENCE_METERS:30.0}
     redflag-geofence-meters: ${REDFLAG_GEOFENCE_METERS:50.0}
-    voting-window-seconds: ${VOTING_WINDOW_SECONDS:45}
+    voting-window-seconds: ${VOTING_WINDOW_SECONDS:172800}
     district-hourly-social-cap: ${DISTRICT_HOURLY_SOCIAL_CAP:10}
   security:
     allow-local-header-claims: ${ALLOW_LOCAL_HEADER_CLAIMS:false}

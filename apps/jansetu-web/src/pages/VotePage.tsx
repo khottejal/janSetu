@@ -14,6 +14,7 @@ interface VotePageProps {
   onRequireCitizenAuth: (reason: string) => void;
   onOpenAttachBrokenPhoto: (semanticId: string) => void;
   onOpenAuth: () => void;
+  onDataChanged?: () => void;
   onApiError: (msg: string, code?: string, corrId?: string) => void;
 }
 
@@ -30,6 +31,7 @@ export const VotePage: React.FC<VotePageProps> = ({
   onRequireCitizenAuth,
   onOpenAttachBrokenPhoto,
   onOpenAuth,
+  onDataChanged,
   onApiError,
 }) => {
   const { semanticId = "MUM-KW-RD-2026-0042" } = useParams<{
@@ -63,6 +65,7 @@ export const VotePage: React.FC<VotePageProps> = ({
         prev
           ? {
               ...prev,
+              votingActive: false,
               hasCurrentUserVoted: true,
               userVoteChoice: choice,
               receiptHash: res.receiptHash,
@@ -76,6 +79,7 @@ export const VotePage: React.FC<VotePageProps> = ({
             }
           : prev
       );
+      onDataChanged?.();
     } catch (err) {
       const parsed = extractApiError(err);
       onApiError(parsed.message, parsed.code, parsed.correlationId);
@@ -104,22 +108,21 @@ export const VotePage: React.FC<VotePageProps> = ({
           </div>
         ) : (
           <>
-            <div className="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
-              <div className="space-y-1 min-w-0">
+            <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant/40 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+              <div className="space-y-1.5 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
                   <SemanticIdBadge semanticId={semanticId} />
-                  <StatusBadge status="PENDING_CITIZEN_VOTE" />
+                  <StatusBadge status={ballot.votingActive ? "PENDING_CITIZEN_VOTE" : "CLOSED"} />
                 </div>
-                <div className="text-xs font-medium text-on-surface-variant flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[16px] text-secondary">
-                    location_on
-                  </span>
-                  <span className="truncate">{ballot.location}</span>
-                </div>
+                <p className="text-sm font-medium text-on-surface-variant truncate">
+                  {ballot.location}
+                </p>
               </div>
 
-              <div className="px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-mono text-xs font-bold tabular-nums">
-                ⏱️ {formatCountdown(ballot.remainingSeconds)} left
+              <div className="px-3.5 py-2 rounded-xl bg-surface-container-low border border-outline-variant/40 text-xs font-semibold text-on-surface tabular-nums">
+                {ballot.votingActive && ballot.remainingSeconds > 0
+                  ? `Time left: ${formatCountdown(ballot.remainingSeconds)}`
+                  : "Voting window closed"}
               </div>
             </div>
 

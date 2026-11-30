@@ -34,7 +34,12 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({
       zoom: 14,
     })
       .then((res) => {
-        if (active) setPins(res.features || []);
+        if (active) {
+          const sorted = [...(res.features || [])].sort((a, b) =>
+            String(b.properties.createdAt || "").localeCompare(String(a.properties.createdAt || ""))
+          );
+          setPins(sorted);
+        }
       })
       .catch(() => {
         if (active) setPins([]);

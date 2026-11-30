@@ -11,6 +11,8 @@ export interface IIssueRepository {
     userId: string
   ): Promise<void>;
   findBySemanticId(semanticIssueId: string): Promise<IssueMasterEntity | null>;
+  findIssuesByReporter(userId: string): Promise<IssueMasterEntity[]>;
+  findIssuesSupportedByUser(userId: string): Promise<IssueMasterEntity[]>;
   atomicIncrementSupport(semanticIssueId: string, userId: string): Promise<{ supportCount: number; severity: string }>;
   bumpPriorityToCritical(semanticIssueId: string): Promise<void>;
   addCorroboratingEvidence(semanticIssueId: string, evidenceItem: Record<string, unknown>): Promise<number>;

@@ -14,6 +14,7 @@ public interface WorkforceIssueRepository {
     Optional<TeamMemberEntity> findTeamMemberByOfficerId(String officerId, String deptCode, String districtCode);
     Optional<MediaReadyInfo> findReadyMedia(String trackingId);
     void markViewedIfUnset(String semanticIssueId, String viewerOfficerId, String viewedAtIso);
+    void updateProgress(IssueMasterEntity issue, String status, String note, String actorName, String nowIso, long nowEpoch);
     void updateDelegation(IssueMasterEntity issue, TeamMemberEntity assignee, String directive, String actorName, String nowIso, long nowEpoch);
     void updateRedFlaggedAndEnqueue(IssueMasterEntity issue, String officerId, String officerName, String officerDesignation,
                                     String reasonCode, String explanation, String proofMediaKey,

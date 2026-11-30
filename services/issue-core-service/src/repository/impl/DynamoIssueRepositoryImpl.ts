@@ -3,6 +3,7 @@ import {
   DynamoDBDocumentClient,
   GetCommand,
   QueryCommand,
+  ScanCommand,
   TransactWriteCommand,
   UpdateCommand,
 } from "@aws-sdk/lib-dynamodb";
@@ -120,6 +121,67 @@ export class DynamoIssueRepositoryImpl implements IIssueRepository {
       })
     );
     return (resp.Item as IssueMasterEntity) || null;
+  }
+
+  async findIssuesByReporter(userId: string): Promise<IssueMasterEntity[]> {
+    const deduped = new Map<string, IssueMasterEntity>();
+    let lastKey: Record<string, unknown> | undefined;
+    do {
+      const resp = await this.docClient.send(
+        new ScanCommand({
+          TableName: this.tableName,
+          FilterExpression:
+            "begins_with(PK, :issuePrefix) AND SK = :meta AND (createdByUserId = :uid OR reportedByUserId = :uid)",
+          ExpressionAttributeValues: {
+            ":issuePrefix": "ISSUE#",
+            ":meta": DynamoKeys.metaSk(),
+            ":uid": userId,
+          },
+          ExclusiveStartKey: lastKey,
+        })
+      );
+      for (const item of (resp.Items || []) as IssueMasterEntity[]) {
+        if (item.semanticIssueId) {
+          deduped.set(item.semanticIssueId, item);
+        }
+      }
+      lastKey = resp.LastEvaluatedKey as Record<string, unknown> | undefined;
+    } while (lastKey);
+
+    return Array.from(deduped.values()).sort((a, b) =>
+      (b.createdAt || "").localeCompare(a.createdAt || "")
+    );
+  }
+
+  async findIssuesSupportedByUser(userId: string): Promise<IssueMasterEntity[]> {
+    const supportedPks = new Set<string>();
+    let lastKey: Record<string, unknown> | undefined;
+    do {
+      const resp = await this.docClient.send(
+        new ScanCommand({
+          TableName: this.tableName,
+          FilterExpression: "begins_with(PK, :issuePrefix) AND SK = :supportSk",
+          ExpressionAttributeValues: {
+            ":issuePrefix": "ISSUE#",
+            ":supportSk": DynamoKeys.supportSk(userId),
+          },
+          ExclusiveStartKey: lastKey,
+        })
+      );
+      for (const item of resp.Items || []) {
+        if (typeof item.PK === "string" && item.PK.startsWith("ISSUE#")) {
+          supportedPks.add(item.PK.slice("ISSUE#".length));
+        }
+      }
+      lastKey = resp.LastEvaluatedKey as Record<string, unknown> | undefined;
+    } while (lastKey);
+
+    const entities = await Promise.all(
+      Array.from(supportedPks).map((semanticId) => this.findBySemanticId(semanticId))
+    );
+    return entities
+      .filter((e): e is IssueMasterEntity => Boolean(e))
+      .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
   }
 
   async atomicIncrementSupport(
