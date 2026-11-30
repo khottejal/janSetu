@@ -69,10 +69,17 @@ public class WorkforceServiceImpl implements WorkforceService {
         if (principal.role() == RoleEnum.OFFICE_HEAD && !"ALL_OFFICES".equalsIgnoreCase(principal.officeId())) {
             rawIssues = issueRepo.findInboxByOffice(principal.officeId());
         } else if (principal.role() == RoleEnum.FIELD_JE) {
+            var myTeamEntry = issueRepo.findTeamByDepartment(principal.deptCode(), principal.districtCode()).stream()
+                    .filter(m -> principal.userId().equals(m.userId()) || principal.userId().equals(m.officerId()))
+                    .findFirst();
+            String myOfficerId = myTeamEntry.map(m -> m.officerId()).orElse("");
+            String myName = myTeamEntry.map(m -> m.name()).orElse("");
             rawIssues = issueRepo.findInboxByDepartment(principal.deptCode(), principal.districtCode()).stream()
                     .filter(i -> "ALL_OFFICES".equalsIgnoreCase(principal.officeId())
                             || principal.officeId().equalsIgnoreCase(i.officeId())
-                            || principal.userId().equals(i.delegatedToOfficerId()))
+                            || principal.userId().equals(i.delegatedToOfficerId())
+                            || (!myOfficerId.isBlank() && myOfficerId.equals(i.delegatedToOfficerId()))
+                            || (!myName.isBlank() && myName.equalsIgnoreCase(i.delegatedToName())))
                     .toList();
         } else {
             String targetDept = "ALL".equalsIgnoreCase(principal.deptCode()) ? "RD" : principal.deptCode();
@@ -126,7 +133,8 @@ public class WorkforceServiceImpl implements WorkforceService {
                             i.internalDirective(),
                             new WorkOrderDto.MediaPreview(i.mediaType(), signedUrl, signedThumb.isBlank() ? signedUrl : signedThumb),
                             i.socialMediaPostUrl(),
-                            i.dlpActive()
+                            i.dlpActive(),
+                            i.timeline()
                     );
                 })
                 .toList();

@@ -601,45 +601,6 @@ export const IssueDetailPage: React.FC<IssueDetailPageProps> = ({
                   </div>
                 ))}
               </div>
-
-              {Array.isArray(issue.timeline) && issue.timeline.length > 0 && (
-                <div className="pt-3 mt-1 border-t border-outline-variant/25 space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-on-surface-variant">
-                      Full Workflow Chain
-                    </span>
-                    <span className="text-[11px] font-medium text-on-surface-variant">
-                      {issue.timeline.length} event{issue.timeline.length === 1 ? "" : "s"}
-                    </span>
-                  </div>
-                  <div className="space-y-2">
-                    {issue.timeline.map((ev, i) => (
-                      <div
-                        key={`${ev.timestamp}-${i}`}
-                        className="flex items-start gap-2.5 rounded-lg bg-surface-container-low/70 px-3 py-2 text-xs"
-                      >
-                        <span className="w-5 h-5 rounded-full bg-secondary/15 text-secondary font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
-                          {i + 1}
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center justify-between gap-1">
-                            <span className="font-semibold text-on-surface">
-                              {ev.status.replace(/_/g, " ")}
-                            </span>
-                            <span className="text-[11px] text-on-surface-variant">
-                              {new Date(ev.timestamp).toLocaleString()}
-                            </span>
-                          </div>
-                          <div className="text-[11px] text-on-surface-variant">
-                            {ev.actor}
-                            {ev.note ? ` — ${ev.note}` : ""}
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
 
             {/* Compact Before / After Resolution Preview Card (Exact Stitch issue_details_with_flag + Vote CTA) */}

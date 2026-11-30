@@ -808,7 +808,7 @@ const server = http.createServer(async (req, res) => {
         const items = Array.from(localIssues.values())
           .map((i) => {
             const supporters = Array.isArray(i.supporters) ? i.supporters : [];
-            const isReported = !i.createdByUserId || i.createdByUserId === uid;
+            const isReported = i.createdByUserId === uid;
             const isSupported = supporters.includes(uid);
             return {
               ...i,

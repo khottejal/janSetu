@@ -366,7 +366,7 @@ export const OfficerPortalPage: React.FC<OfficerPortalPageProps> = ({
       const officer = team.find((t) => t.officerId === assigneeId);
       await delegateWorkOrder({
         semanticIssueId: selectedIssue.semanticIssueId,
-        assigneeOfficerId: officer?.name || assigneeId,
+        assigneeOfficerId: officer?.officerId || assigneeId,
         internalDirective: directiveText || "Assigned for inspection and resolution.",
       });
       setShowAssignModal(false);
@@ -1332,21 +1332,31 @@ export const OfficerPortalPage: React.FC<OfficerPortalPageProps> = ({
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-xs">
-                    {team.map((member) => (
-                      <tr key={member.officerId} className="hover:bg-slate-50/80">
-                        <td className="py-3 px-4 font-semibold text-slate-900">{member.name}</td>
-                        <td className="py-3 px-4 text-slate-600">{member.designation}</td>
-                        <td className="py-3 px-4">
-                          <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-medium text-[11px]">
-                            {member.role === "FIELD_JE" ? "Lead Officer" : member.role}
-                          </span>
-                        </td>
-                        <td className="py-3 px-4 text-slate-600">{member.departmentCode}</td>
-                        <td className="py-3 px-4 text-right font-mono text-slate-700">
-                          {member.activeAssignedCount ?? 0}
-                        </td>
-                      </tr>
-                    ))}
+                    {team.map((member) => {
+                      const liveAssignedCount = items.filter(
+                        (it) =>
+                          it.status !== "CLOSED" &&
+                          it.status !== "DISCARDED" &&
+                          ((it.delegatedToOfficerId && it.delegatedToOfficerId === member.officerId) ||
+                            (it.delegatedToName &&
+                              it.delegatedToName.trim().toLowerCase() === member.name.trim().toLowerCase()))
+                      ).length;
+                      return (
+                        <tr key={member.officerId} className="hover:bg-slate-50/80">
+                          <td className="py-3 px-4 font-semibold text-slate-900">{member.name}</td>
+                          <td className="py-3 px-4 text-slate-600">{member.designation}</td>
+                          <td className="py-3 px-4">
+                            <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-medium text-[11px]">
+                              {member.role === "FIELD_JE" ? "Lead Officer" : member.role}
+                            </span>
+                          </td>
+                          <td className="py-3 px-4 text-slate-600">{member.departmentCode}</td>
+                          <td className="py-3 px-4 text-right font-mono text-slate-700">
+                            {liveAssignedCount}
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

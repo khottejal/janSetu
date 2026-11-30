@@ -1306,9 +1306,9 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
                         type="button"
                         disabled={submitting}
                         onClick={() => handleSubmitFinalIssue(true)}
-                        className="text-xs font-semibold text-on-surface-variant underline underline-offset-4 py-1 hover:text-primary"
+                        className="text-xs font-semibold text-primary underline underline-offset-4 py-1 hover:text-primary-container"
                       >
-                        Report as a Different Issue
+                        Ignore &amp; Post as a New Issue
                       </button>
                     </div>
                   </div>
@@ -1321,29 +1321,27 @@ export const LiveCaptureModal: React.FC<LiveCaptureModalProps> = ({
                 </div>
               )}
 
-              {!duplicateAlert && (
-                <div className="flex items-center gap-3">
-                  <button
-                    type="button"
-                    disabled={submitting}
-                    onClick={() => {
-                      stopCamera();
-                      onClose();
-                    }}
-                    className="w-1/3 min-h-[48px] rounded-xl bg-surface-container-high hover:bg-surface-container text-on-surface font-semibold text-sm"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="button"
-                    disabled={submitting}
-                    onClick={() => handleSubmitFinalIssue(false)}
-                    className="flex-1 min-h-[48px] rounded-xl bg-secondary hover:bg-on-secondary-fixed-variant disabled:opacity-50 text-on-secondary font-semibold text-sm shadow-sm"
-                  >
-                    {submitting ? "Posting Issue..." : "Post Issue"}
-                  </button>
-                </div>
-              )}
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  disabled={submitting}
+                  onClick={() => {
+                    stopCamera();
+                    onClose();
+                  }}
+                  className="w-1/3 min-h-[48px] rounded-xl bg-surface-container-high hover:bg-surface-container text-on-surface font-semibold text-sm"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  disabled={submitting}
+                  onClick={() => handleSubmitFinalIssue(Boolean(duplicateAlert))}
+                  className="flex-1 min-h-[48px] rounded-xl bg-secondary hover:bg-on-secondary-fixed-variant disabled:opacity-50 text-on-secondary font-semibold text-sm shadow-sm"
+                >
+                  {submitting ? "Posting Issue..." : "Post Issue"}
+                </button>
+              </div>
             </div>
           )}
 

@@ -1,5 +1,8 @@
 package com.jansetu.workforce.dto;
 
+import java.util.List;
+import java.util.Map;
+
 public record WorkOrderDto(
         String semanticIssueId,
         String status,
@@ -24,7 +27,8 @@ public record WorkOrderDto(
         String internalDirective,
         MediaPreview beforeMedia,
         String socialMediaPostUrl,
-        boolean dlpFlagged
+        boolean dlpFlagged,
+        List<Map<String, String>> timeline
 ) {
     public record MediaPreview(String type, String url, String thumbnail) {}
 }
