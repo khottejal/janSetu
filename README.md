@@ -1,92 +1,162 @@
-# JanSetu — Build Summary & Development Process
+JanSetu – AI-Powered Civic Grievance Management Platform
 
-**Team:** Team Mixologists · **Event:** AWS Hackathon · **Live App:** https://main.dezz54qem2gxz.amplifyapp.com
+Team: Team Mixologists | Event: AWS Hackathon
+Live Application: https://main.dezz54qem2gxz.amplifyapp.com
 
----
+1. Project Overview
 
-## 1. Problem & Solution Overview
+JanSetu is an AI-powered, GIS-enabled civic grievance management platform that simplifies complaint registration, department allocation, and resolution verification.
 
-Maharashtra's existing civic grievance portal (`grievances.maharashtra.gov.in`) requires citizens to manually identify administrative boundaries, select a department and grievance subtype from long dropdowns, and write a structured complaint. Many citizens drop off or misroute complaints.
+Citizens can report civic issues using live camera evidence. AI automatically classifies complaints, GIS identifies the responsible administrative authority, and nearby citizens verify completed work through voting.
 
-**JanSetu** replaces that manual form with a **camera-first, AI- and GIS-automated Progressive Web App (PWA)**:
-1. Citizen captures live camera evidence on-site (no gallery uploads).
-2. GPS coordinates + in-memory GeoJSON boundary checks resolve the exact district, local body, and responsible office.
-3. Multimodal AI classifies the department, issue subcategory, asset type, severity, and drafts the complaint summary automatically.
-4. Once resolved within a strict 30m geofence, nearby citizens verify the before/after proof by voting before the issue is closed and cleared from the active map.
+2. Key Features
+Live Camera Reporting: Capture real-time evidence without gallery uploads.
+AI Classification: Automatically identifies issue categories, departments, and severity.
+GIS Integration: Determines district, local body, and responsible office using GPS.
+Smart Allocation: Routes complaints to the appropriate department.
+Geofenced Resolution: Verifies field-level resolution within a 30-metre radius.
+Citizen Voting: Enables citizens to verify completed complaints.
+Admin Dashboard: Supports monitoring, fraud detection, and escalation.
+3. Development Process
 
----
+The project was developed through four phases:
 
-## 2. Development Process (How We Built It)
+Architecture & API Contracts: Defined shared API responses, DynamoDB schemas, and standardized service architecture.
+Parallel Development: Distributed frontend, infrastructure, and microservice development across three team members.
+GIS & Data Integration: Integrated Maharashtra grievance records, GeoJSON boundaries, and department directories.
+Integration & Deployment: Connected AWS services, implemented AI fallback mechanisms, and deployed the application using AWS Amplify.
+4. System Architecture
 
-### Phase 1: Contract-First Architecture & Frozen Schemas
-Before writing service code, the team locked:
-- **Universal API Envelope & Error Codes** in [`shared/contracts/envelope.ts`](file:///c:/Users/HP/Desktop/janSetu/shared/contracts/envelope.ts) and [`shared/contracts/errorCodes.ts`](file:///c:/Users/HP/Desktop/janSetu/shared/contracts/errorCodes.ts) so all `/v1/*` endpoints return a consistent `{ success, statusCode, message, data, error, metadata }` contract.
-- **Single-Table DynamoDB Key Schema** in [`shared/contracts/dynamoKeys.ts`](file:///c:/Users/HP/Desktop/janSetu/shared/contracts/dynamoKeys.ts) (`PK`, `SK`, `GSI-1` for department/office/fraud queues, `GSI-2` for 5-char geohash spatial queries, and sparse `GSI-3` for SLA tracking).
-- **3-Layer Service Standard** across every microservice: `Controller -> Service (interface + impl) -> Repository (interface + impl)` with strict `Request -> DTO -> Entity -> DTO -> Response` separation.
+JanSetu follows a serverless microservices architecture.
 
-### Phase 2: Parallel Sprint Execution & Branch Isolation
-Work was divided across three team members with strict folder isolation and a 3-tier Git branching model (`main` <- `integration` <- `member-*/sprint*`):
+Infrastructure:
 
-| Member | Ownership |
-| :--- | :--- |
-| **Member A** | Frontend PWA (`apps/jansetu-web`), `analytics-map-service`, `voting-service` |
-| **Member B** | AWS SAM infrastructure (`infra/`), `iam-service`, `gis-service`, `issue-core-service`, `workforce-service` |
-| **Member C** | `media-service` (TS presigner + Python FFmpeg worker), `ai-gateway-service`, `notification-social-service` |
+Frontend: React 18, Vite, TypeScript, Tailwind CSS, Leaflet
+API: AWS API Gateway
+Authentication: Amazon Cognito
+Compute: AWS Lambda
+Database: Amazon DynamoDB
+Storage: Amazon S3
+AI: Amazon Bedrock, Google Gemini, Amazon Rekognition
+Messaging: EventBridge, SQS, SNS
+Hosting: AWS Amplify
+5. Microservices
+Service	Responsibility
+IAM Service	Authentication and authorization
+Media Service	Evidence upload and processing
+AI Gateway	AI classification and moderation
+GIS Service	Location and jurisdiction identification
+Issue Core	Complaint creation and tracking
+Workforce Service	Department allocation and resolution
+Voting Service	Citizen verification
+Analytics Map	Map visualization and analytics
+Notification Social	Alerts and SLA escalation
+6. Application Workflow
+Citizen captures live evidence.
+GPS identifies the geographical location.
+AI classifies the complaint.
+GIS identifies the responsible department.
+Complaint is assigned to the appropriate authority.
+Field personnel upload resolution evidence.
+Nearby citizens vote on the resolution.
+Approved complaints are closed; rejected complaints are reopened.
+7. Getting Started
+Prerequisites
 
-### Phase 3: Real Grievance & GIS Data Integration
-- Audited and structured real Maharashtra grievance records across **Sangli (`SAN`)**, **Kolhapur (`KOL`)**, **Mumbai (`MUM`)**, and **Pune (`PUN`)**.
-- Built GIS boundary datasets (`urban_wards.geojson`, `rural_blocks.geojson`, `highways_nhai_pwd.geojson`) and `office_directory.json` in `infra/seed-data/` and bundled them into `gis-service/data/` for fast zero-DB spatial lookups.
-- Partitioned cleaned Aaple Sarkar directory files (`infra/seed-data/aaple_sarkar/{DIST}_{DEPT}.json`) by district and department for S3 retrieval and AI-assisted office fallback outside pilot polygons.
+Install the following tools:
 
-### Phase 4: Integration, Resilience Hardening & AWS Deployment
-- Connected all 9 Lambda microservices through **API Gateway HTTP API**, **EventBridge**, **SQS + DLQ**, and **EventBridge Scheduler**, hosted frontend via **AWS Amplify**.
-- Hardened the AI pipeline after live deployment testing:
-  - Added **DynamoDB TTL perceptual-hash caching** to avoid duplicate LLM calls on repeated evidence.
-  - Configured an **AI circuit-breaker failover** in [`msi_router_helper.py`](file:///c:/Users/HP/Desktop/janSetu/services/ai-gateway-service/app/service/helper/msi_router_helper.py) from Amazon Bedrock to Google Gemini (`gemini-3.5-flash-lite` primary with `gemini-3.1-flash-lite` backup) when Bedrock model access or upstream Gemini capacity returns errors.
-  - Added S3 read permissions and signed URL generation in `analytics-map-service` so map pin thumbnails render cleanly.
+Node.js 20+
+npm
+Git
+Python 3.11 (for Python services)
+Java 21 (for Java services)
+AWS CLI (for AWS integration and deployment)
+AWS SAM CLI (for infrastructure deployment)
+Clone the Repository
+bash
+git clone https://github.com/khottejal/janSetu.git
+cd janSetu
 
----
+Install Dependencies
 
-## 3. Serverless Architecture & Cost Model ($0/Month Free Tier)
+Install frontend dependencies:
 
-Designed to run strictly on **AWS Free Tier Serverless** — zero EC2, zero RDS/PostGIS, zero Redis/ElastiCache, and zero NAT Gateways:
+bash
+cd apps/jansetu-web
+npm install
 
-- **Frontend & Edge:** React 18 + Vite 5 + TypeScript + TailwindCSS + Leaflet (`react-leaflet`, `leaflet.markercluster`) + Recharts on **AWS Amplify** + CloudFront caching.
-- **API & Auth:** **API Gateway HTTP API** with custom Node.js 20 Lambda Authorizer validating **Amazon Cognito** JWTs across separate Citizen and Officer pools.
-- **Compute:** 9 polyglot **AWS Lambda** services (Node.js 20 TypeScript, Python 3.11 + FastAPI/Mangum + FFmpeg layer, Java 21 Spring Boot 3.3 with Lambda Web Adapter + SnapStart).
-- **Storage & Database:** Single-table **Amazon DynamoDB** (`JanSetuMasterTable-dev`) + two **Amazon S3** buckets (`jansetu-media-raw` and `jansetu-media-processed`).
-- **Async & Observability:** **Amazon EventBridge**, **EventBridge Scheduler**, **Amazon SQS + DLQ**, **Amazon SNS**, **AWS CloudWatch**, and **AWS X-Ray**.
+Configure Environment Variables
 
----
+Create a .env file using the project's environment variable template, if available.
 
-## 4. Microservices Built
+Configure the required values for:
 
-| Service | Runtime | Core Responsibility |
-| :--- | :--- | :--- |
-| **`iam-service`** | Node.js 20 (TS) | Citizen OTP + Officer Cognito login, JWT authorizer injecting `userId`, `role`, `deptCode`, `officeId`, `districtCode` |
-| **`media-service`** | Node.js 20 (TS) + Python 3.11 | Live camera presigned URLs (180s), 2MB/15s caps, FFmpeg EXIF stripping, 720p scaling, `.webp` thumbnail & max-5 keyframes |
-| **`ai-gateway-service`** | Python 3.11 (FastAPI + Mangum) | Rekognition content moderation, perceptual-hash DynamoDB cache, Bedrock -> Gemini classification & geo fallback |
-| **`gis-service`** | Node.js 20 (TS) + `@turf/turf` | In-memory point-in-polygon resolution across wards, rural blocks, and NHAI/PWD highways |
-| **`issue-core-service`** | Node.js 20 (TS) | Atomic counter Semantic IDs (`{DIST}-{OFFICE}-{DEPT}-{YEAR}-{SEQ}`), 30m duplicate check on `GSI-2`, transactional `+1` support |
-| **`workforce-service`** | Java 21 (Spring Boot 3.3 + SnapStart) | Dept/office isolation, team delegation, `<= 30m` Haversine resolution geofence, red-flagging, Admin discard/kill-switch |
-| **`voting-service`** | Node.js 20 (TS) | Conditional-write 1-citizen-1-vote, 48h EventBridge Scheduler evaluation (`>50%` closes & purges pin; else reopens) |
-| **`analytics-map-service`** | Node.js 20 (TS) + `supercluster` | Clustered active map GeoJSON (`CLOSED` / `DISCARDED` excluded), signed thumbnails, public scoreboard |
-| **`notification-social-service`** | Python 3.11 | Dual-target alerts strictly to Dept Head + Responsible Office Head, SLA monitoring, admin-gated social escalation |
+API Gateway endpoint
+Amazon Cognito
+AWS service configuration
+Application environment
 
----
+Never commit actual credentials, secret keys, or production environment files.
 
-## 5. End-to-End Civic Accountability Workflow
+8. Running the Application Locally
 
-1. **Auto-Classified Reporting:** Live photo -> S3 upload -> FFmpeg keyframes -> AI classification + GIS office resolution -> 30m duplicate check -> Semantic ID created (`REPORTED`).
-2. **Targeted Delegation:** Only Dept Head and Responsible Office Head are notified; Dept Head delegates to a Field JE (`WORK_ASSIGNED` -> `WORK_IN_PROGRESS`).
-3. **Geofenced Proof:** Field JE must upload live "after" evidence within `<= 30m` of the reported GPS coordinates (`PENDING_CITIZEN_VOTE`).
-4. **Citizen Verification:** Citizens inspect before/after proof and vote over a 48h window. Majority approval moves the issue to `CLOSED` and removes it from the active map; rejection returns it to `REOPENED`.
-5. **Fraud & Escalation Guardrails:** Departments can red-flag spam/duplicates for Admin review (`RED_FLAGGED` -> `DISCARDED`), and unaddressed SLA breaches trigger escalation governed by an Admin kill-switch.
+Start the frontend development server:
 
----
+bash
+cd apps/jansetu-web
+npm run dev
 
-## 6. Next Steps
 
-- Expand GIS GeoJSON boundary coverage beyond the pilot districts so fewer locations require AI geographic fallback.
-- Onboard real municipal/rural department test accounts per district (`MUM`, `SAN`, `KOL`, `PUN`) and align district-wide vs. district-scoped inbox views.
-- Tune SLA thresholds, voting quorum, and social escalation rules with municipal administrators.
+Open the local URL displayed in your terminal, typically:
+
+text
+http://localhost:5173
+
+
+Note: The frontend may require the deployed AWS API endpoints or locally running backend services. Start the required backend services and configure their environment variables before testing complete application workflows.
+
+For individual backend services, refer to their respective README files and package configuration.
+
+9. AWS Deployment
+
+The application uses AWS serverless infrastructure.
+
+Deployment components include:
+
+AWS Amplify for frontend hosting.
+API Gateway for API management.
+Lambda for microservice execution.
+DynamoDB for application data.
+S3 for media storage.
+Cognito for authentication.
+EventBridge and SQS for asynchronous processing.
+
+Infrastructure deployment is managed through AWS SAM templates in the infra/ directory.
+
+Refer to the infrastructure configuration and AWS SAM deployment scripts for environment-specific deployment instructions.
+
+10. Security & Reliability
+JWT-based authentication and role-based authorization.
+Department and office-level access isolation.
+Presigned URLs for secure media uploads.
+DynamoDB TTL-based AI caching.
+AI provider fallback mechanisms.
+SQS dead-letter queues for failed asynchronous tasks.
+Geofenced resolution verification.
+Admin-controlled fraud review and escalation.
+11. Future Enhancements
+Expand GIS coverage across Maharashtra.
+Onboard additional municipal and rural departments.
+Improve department-wise dashboards and reporting.
+Optimize SLA monitoring and citizen voting mechanisms.
+Expand AI-based complaint classification.
+12. Team Contributions
+
+Team Mixologists – AWS Hackathon
+
+Member	Responsibilities
+Member A	Frontend PWA, Analytics Map, Voting Service
+Member B	AWS Infrastructure, IAM, GIS, Issue Core, Workforce
+Member C	Media Processing, AI Gateway, Notifications
+
+JanSetu – Connecting Citizens, Technology, and Governance.
