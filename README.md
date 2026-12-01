@@ -1,6 +1,6 @@
 # JanSetu — Location-First Civic Intelligence Platform
 
-> 1. Problem & Solution Overview
+1. Problem & Solution Overview
 
 Maharashtra's existing civic grievance portal (grievances.maharashtra.gov.in) requires citizens to manually identify administrative boundaries, select a department and grievance subtype from long dropdowns, and write a structured complaint. Many citizens drop off or misroute complaints.
 
