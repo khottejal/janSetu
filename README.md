@@ -1,6 +1,15 @@
 # JanSetu — Location-First Civic Intelligence Platform
 
-> **Locked Architecture Policy:** Read [GEMINI.md](./GEMINI.md) before writing code. Only use the **Service-Wise Build Blueprint ($0.00/mo AWS Free Tier Serverless)** stack.
+> 1. Problem & Solution Overview
+
+Maharashtra's existing civic grievance portal (grievances.maharashtra.gov.in) requires citizens to manually identify administrative boundaries, select a department and grievance subtype from long dropdowns, and write a structured complaint. Many citizens drop off or misroute complaints.
+
+JanSetu replaces that manual form with a camera-first, AI- and GIS-automated Progressive Web App (PWA):
+
+Citizen captures live camera evidence on-site (no gallery uploads).
+GPS coordinates + in-memory GeoJSON boundary checks resolve the exact district, local body, and responsible office.
+Multimodal AI classifies the department, issue subcategory, asset type, severity, and drafts the complaint summary automatically.
+Once resolved within a strict 30m geofence, nearby citizens verify the before/after proof by voting before the issue is closed and cleared from the active map.
 
 ---
 
