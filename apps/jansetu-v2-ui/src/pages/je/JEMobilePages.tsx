@@ -1,547 +1,1569 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import { NavLink, useNavigate, useSearchParams } from "react-router-dom";
-import {
-  Camera,
-  CheckCircle2,
-  MapPin,
-  Clock,
-  Home,
-  History,
-  User,
-  Sparkles,
-  ArrowLeft,
-  ShieldCheck,
-  Navigation,
-  Loader2,
-} from "lucide-react";
-import { StatusBadge, Avatar } from "../../components/ui/Primitives";
-import { ISSUES, FIELD_OFFICERS } from "../../data/mockData";
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
-const MobileFrame: React.FC<{ children: React.ReactNode; showNav?: boolean; title?: string }> = ({
-  children,
-  showNav = true,
-  title = "JanSetu JE",
-}) => {
+const BEFORE_POTHOLE_IMG =
+  "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?w=600&q=80";
+const AFTER_REPAIRED_IMG =
+  "https://images.unsplash.com/photo-1590496793929-36417d3117de?w=600&q=80";
+
+const FILL_ICON: React.CSSProperties = {
+  fontVariationSettings: "'FILL' 1",
+};
+
+/**
+ * 11. JanSetu Field JE — Mobile Login (`je_11_login.html`)
+ */
+export const JELoginPage: React.FC = () => {
   const navigate = useNavigate();
+  const [employeeId, setEmployeeId] = useState("MH-SAN-JE-042");
+  const [pin, setPin] = useState("4829");
+  const [showPin, setShowPin] = useState(false);
+  const [gpsEnabled, setGpsEnabled] = useState(true);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    navigate("/je/home");
+  };
+
   return (
-    <div className="min-h-screen w-full bg-canvas sm:bg-slate-100 flex flex-col sm:items-center sm:py-6 sm:px-4">
-      <div className="hidden sm:flex mb-4 items-center gap-3 text-xs text-ink-muted flex-wrap justify-center">
-        <button onClick={() => navigate("/")} className="text-primary font-medium hover:underline">
-          ← Screen Hub
-        </button>
-        <span>·</span>
-        <span>JE Mobile Companion (390×844)</span>
-        <span>·</span>
-        <div className="flex gap-1.5">
-          {[
-            { label: "11", to: "/je/login" },
-            { label: "12", to: "/je/home" },
-            { label: "13", to: "/je/task" },
-            { label: "14", to: "/je/camera" },
-            { label: "15", to: "/je/ai-check" },
-            { label: "16", to: "/je/profile" },
-          ].map((s) => (
-            <NavLink
-              key={s.to}
-              to={s.to}
-              className={({ isActive }) =>
-                `px-2 py-0.5 rounded font-mono border ${
-                  isActive ? "bg-primary text-white border-primary" : "bg-white border-line text-ink-variant"
-                }`
-              }
+    <div className="min-h-screen w-full bg-[#F5F7FA] text-[#0F172A] antialiased">
+      <div className="mx-auto min-h-screen w-full max-w-[390px] bg-[#F5F7FA] sm:shadow-sm flex flex-col justify-between px-4 py-6">
+        {/* Top Brand Header */}
+        <header className="flex flex-col items-center text-center gap-3 pt-4">
+          <div className="h-14 w-14 rounded-xl bg-[#2563EB] flex items-center justify-center text-white">
+            <span
+              className="material-symbols-outlined text-[28px]"
+              style={FILL_ICON}
+              aria-hidden="true"
             >
-              {s.label}
-            </NavLink>
-          ))}
-        </div>
-      </div>
-
-      <div className="w-full min-h-screen sm:min-h-0 sm:h-[780px] sm:max-w-[390px] bg-canvas sm:bg-white sm:rounded-[36px] sm:border-[8px] sm:border-slate-900 sm:shadow-2xl sm:overflow-hidden flex flex-col">
-        {/* Desktop preview status bar */}
-        <div className="hidden sm:flex h-10 bg-slate-900 text-white px-6 items-center justify-between text-[11px] font-medium shrink-0">
-          <span>14:52</span>
-          <span className="truncate font-semibold">{title}</span>
-          <span>5G · 84%</span>
-        </div>
-
-        {/* Native compact header on real mobile */}
-        <div className="sm:hidden sticky top-0 z-20 h-12 bg-white/95 backdrop-blur border-b border-line px-4 flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-2 min-w-0">
-            <div className="w-6 h-6 rounded-lg bg-primary text-white text-[10px] font-bold flex items-center justify-center shrink-0">
-              JS
-            </div>
-            <span className="text-sm font-semibold text-ink truncate">{title}</span>
+              engineering
+            </span>
           </div>
-          <button
-            type="button"
-            onClick={() => navigate("/")}
-            className="text-[11px] font-medium text-primary whitespace-nowrap"
+          <div className="flex flex-col gap-1">
+            <h1 className="text-[20px] leading-[28px] tracking-[-0.15px] font-semibold text-[#0F172A]">
+              JanSetu Field JE
+            </h1>
+            <p className="text-[12px] leading-[16px] font-normal text-[#475569]">
+              Miraj Block Panchayat Samiti • Roads Cell
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DBEAFE] px-3 py-1 font-mono text-[12px] leading-[16px] tracking-[0.1px] font-medium text-[#1E40AF]">
+            <span>RD_SAN_MIR • SANGLI (MH)</span>
+          </span>
+        </header>
+
+        {/* Sign-In Card */}
+        <main className="my-auto py-6">
+          <section
+            aria-label="Field Officer Sign In"
+            className="rounded-lg border border-[#E2E8F0] bg-white p-4 flex flex-col gap-4"
           >
-            Hub
-          </button>
-        </div>
+            <div className="flex flex-col gap-1">
+              <h2 className="text-[16px] leading-[24px] font-semibold text-[#0F172A]">
+                Officer Sign In
+              </h2>
+              <p className="text-[12px] leading-[16px] font-normal text-[#475569]">
+                Use your government Employee ID or registered mobile number.
+              </p>
+            </div>
 
-        <div className="flex-1 sm:overflow-y-auto bg-canvas">{children}</div>
-
-        {showNav && (
-          <nav className="sticky sm:static bottom-0 z-20 h-16 bg-white border-t border-line grid grid-cols-3 text-[11px] font-medium shrink-0 pb-[env(safe-area-inset-bottom)]">
-            {[
-              { label: "Tasks", to: "/je/home", icon: Home },
-              { label: "Capture", to: "/je/camera", icon: Camera },
-              { label: "History", to: "/je/profile", icon: History },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  className={({ isActive }) =>
-                    `flex flex-col items-center justify-center gap-1 active:scale-95 transition ${
-                      isActive ? "text-primary" : "text-ink-muted"
-                    }`
-                  }
+            <form className="flex flex-col gap-3" onSubmit={handleSubmit}>
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="employee-id"
+                  className="text-[12px] leading-[16px] tracking-[0.1px] font-medium text-[#0F172A]"
                 >
-                  <Icon className="w-5 h-5" />
-                  {item.label}
-                </NavLink>
-              );
-            })}
-          </nav>
-        )}
+                  Employee ID or Mobile
+                </label>
+                <div className="relative flex items-center">
+                  <span
+                    className="material-symbols-outlined text-[18px] text-[#475569] absolute left-3 pointer-events-none"
+                    aria-hidden="true"
+                  >
+                    badge
+                  </span>
+                  <input
+                    id="employee-id"
+                    type="text"
+                    value={employeeId}
+                    onChange={(e) => setEmployeeId(e.target.value)}
+                    placeholder="e.g. MH-SAN-JE-042"
+                    className="w-full rounded border border-[#E2E8F0] bg-white pl-10 pr-3 py-2.5 font-mono text-[13px] leading-[18px] font-medium text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <div className="flex items-center justify-between">
+                  <label
+                    htmlFor="pin-input"
+                    className="text-[12px] leading-[16px] tracking-[0.1px] font-medium text-[#0F172A]"
+                  >
+                    4-Digit Field PIN
+                  </label>
+                  <button
+                    type="button"
+                    className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#2563EB]"
+                  >
+                    <span>Use OTP instead</span>
+                  </button>
+                </div>
+                <div className="relative flex items-center">
+                  <span
+                    className="material-symbols-outlined text-[18px] text-[#475569] absolute left-3 pointer-events-none"
+                    aria-hidden="true"
+                  >
+                    lock
+                  </span>
+                  <input
+                    id="pin-input"
+                    type={showPin ? "text" : "password"}
+                    value={pin}
+                    onChange={(e) => setPin(e.target.value)}
+                    placeholder="Enter 4-digit PIN"
+                    className="w-full rounded border border-[#E2E8F0] bg-white pl-10 pr-10 py-2.5 font-mono text-[13px] leading-[18px] font-medium text-[#0F172A] tracking-widest focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPin((prev) => !prev)}
+                    aria-label="Toggle PIN visibility"
+                    className="absolute right-3 text-[#475569]"
+                  >
+                    <span
+                      className="material-symbols-outlined text-[18px]"
+                      aria-hidden="true"
+                    >
+                      {showPin ? "visibility" : "visibility_off"}
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <label className="flex items-center gap-2 pt-1 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={gpsEnabled}
+                  onChange={(e) => setGpsEnabled(e.target.checked)}
+                  className="h-4 w-4 rounded border-[#E2E8F0] text-[#2563EB] focus:ring-[#2563EB]"
+                />
+                <span className="text-[12px] leading-[16px] font-normal text-[#475569]">
+                  Enable live GPS tracking during shift
+                </span>
+              </label>
+
+              <button
+                type="submit"
+                className="w-full inline-flex items-center justify-center gap-2 rounded bg-[#2563EB] px-4 py-3 text-[14px] leading-[20px] font-medium text-white mt-1"
+              >
+                <span
+                  className="material-symbols-outlined text-[18px]"
+                  aria-hidden="true"
+                >
+                  login
+                </span>
+                <span>Sign In to Field Portal</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => navigate("/je/home")}
+                className="w-full inline-flex items-center justify-center gap-2 rounded border border-[#E2E8F0] bg-white px-4 py-2.5 text-[12px] leading-[16px] tracking-[0.1px] font-medium text-[#0F172A]"
+              >
+                <span
+                  className="material-symbols-outlined text-[18px] text-[#2563EB]"
+                  aria-hidden="true"
+                >
+                  fingerprint
+                </span>
+                <span>Unlock with Biometrics</span>
+              </button>
+            </form>
+          </section>
+        </main>
+
+        {/* Footer Status */}
+        <footer className="flex flex-col items-center gap-2 text-center pb-2">
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#DCFCE7] px-3 py-1 text-[#166534]">
+            <span
+              className="inline-block h-2 w-2 rounded-full bg-[#16A34A]"
+              aria-hidden="true"
+            />
+            <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold">
+              Offline Queue Synced • v2.4.1
+            </span>
+          </div>
+          <p className="text-[12px] leading-[16px] font-normal text-[#475569]">
+            Need access? Contact BDO Office Control (
+            <span className="font-mono text-[12px] leading-[16px] tracking-[0.1px] font-medium">
+              RD_SAN_MIR
+            </span>
+            )
+          </p>
+        </footer>
       </div>
     </div>
   );
 };
 
-export const JELoginPage: React.FC = () => {
-  const navigate = useNavigate();
-  return (
-    <MobileFrame showNav={false} title="JE Sign In">
-      <div className="p-6 flex flex-col justify-center min-h-[calc(100vh-48px)] sm:min-h-[680px]">
-        <div className="w-12 h-12 rounded-2xl bg-primary text-white font-bold text-lg flex items-center justify-center mb-5 shadow-card">
-          JS
-        </div>
-        <h1 className="text-xl font-semibold text-ink tracking-tight">Field Engineer Sign In</h1>
-        <p className="text-xs text-ink-muted mt-1 mb-6">
-          11. JE Mobile Login · Ward K-West (MUM_KW)
-        </p>
-        <div className="space-y-3">
-          <input className="saas-input" defaultValue="JS-JE-4012" placeholder="Employee ID" />
-          <input className="saas-input" type="password" defaultValue="••••••••" placeholder="PIN / Password" />
-          <button onClick={() => navigate("/je/home")} className="saas-btn-primary w-full py-2.5 justify-center">
-            Sign In to Field Ops
-          </button>
-        </div>
-        <div className="mt-6 p-3 rounded-xl bg-primary-soft border border-blue-200 text-[11px] text-primary-dark flex gap-2">
-          <ShieldCheck className="w-4 h-4 shrink-0" />
-          Live camera-only & 30m GPS geofence are enforced on resolution uploads.
-        </div>
-      </div>
-    </MobileFrame>
-  );
-};
-
-type TaskFilter = "ALL" | "URGENT" | "IN_PROGRESS";
-
-const TASK_FILTERS: { value: TaskFilter; label: string }[] = [
-  { value: "ALL", label: "All" },
-  { value: "URGENT", label: "Urgent" },
-  { value: "IN_PROGRESS", label: "In Progress" },
-];
-
+/**
+ * 12. JanSetu Field JE — Home & Assigned Tasks (`je_12_home.html`)
+ */
 export const JEHomePage: React.FC = () => {
   const navigate = useNavigate();
-  const [filter, setFilter] = useState<TaskFilter>("ALL");
+  const [activeFilter, setActiveFilter] = useState("all");
 
-  const jeTasks = useMemo(() => ISSUES.slice(0, 5), []);
-
-  const filteredTasks = useMemo(() => {
-    if (filter === "URGENT") {
-      return jeTasks.filter(
-        (iss) => iss.priority === "CRITICAL" || iss.status === "ESCALATED" || (iss.slaRemainingHours > 0 && iss.slaRemainingHours <= 4)
-      );
-    }
-    if (filter === "IN_PROGRESS") {
-      return jeTasks.filter(
-        (iss) => iss.status === "IN_PROGRESS" || iss.status === "ASSIGNED" || iss.status === "PENDING_CITIZEN_VOTE"
-      );
-    }
-    return jeTasks;
-  }, [filter, jeTasks]);
-
-  const urgentCount = useMemo(
-    () =>
-      jeTasks.filter(
-        (iss) => iss.priority === "CRITICAL" || iss.status === "ESCALATED" || (iss.slaRemainingHours > 0 && iss.slaRemainingHours <= 4)
-      ).length,
-    [jeTasks]
-  );
+  const filters = [
+    { id: "all", label: "All (5)" },
+    { id: "urgent", label: "Urgent (2)" },
+    { id: "in_progress", label: "In Progress (2)" },
+    { id: "retake", label: "Needs Retake (1)" },
+  ];
 
   return (
-    <MobileFrame title="Assigned Tasks">
-      <div className="p-4 space-y-4">
-        <div className="flex items-center justify-between gap-2">
-          <div>
-            <div className="text-xs text-ink-muted">Good afternoon,</div>
-            <div className="text-base font-semibold text-ink">Rohan Verma (JE)</div>
+    <div className="min-h-screen w-full bg-[#F5F7FA] text-[#0F172A] antialiased">
+      <div className="mx-auto min-h-screen w-full max-w-[390px] bg-[#F5F7FA] sm:shadow-sm flex flex-col pb-24">
+        {/* Top Header */}
+        <header className="bg-white border-b border-[#E2E8F0] px-4 py-3 flex items-center justify-between gap-3 sticky top-0 z-10">
+          <div className="min-w-0">
+            <h1 className="text-[16px] leading-[24px] font-semibold text-[#0F172A]">
+              Hi, Amit Kulkarni
+            </h1>
+            <p className="font-mono text-[12px] leading-[16px] tracking-[0.1px] font-medium text-[#475569]">
+              RD_SAN_MIR • MH-SAN-JE-042
+            </p>
           </div>
-          <StatusBadge variant="emerald" dot>On Site</StatusBadge>
-        </div>
 
-        <div className="grid grid-cols-3 gap-2">
-          <div className="saas-card p-3 text-center">
-            <div className="text-lg font-semibold text-ink tabular-nums">{jeTasks.length}</div>
-            <div className="text-[10px] text-ink-muted">Assigned</div>
-          </div>
-          <div className="saas-card p-3 text-center">
-            <div className="text-lg font-semibold text-danger tabular-nums">{urgentCount}</div>
-            <div className="text-[10px] text-ink-muted">Urgent SLA</div>
-          </div>
-          <div className="saas-card p-3 text-center">
-            <div className="text-lg font-semibold text-success tabular-nums">38</div>
-            <div className="text-[10px] text-ink-muted">Closed Dec</div>
-          </div>
-        </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCFCE7] px-2.5 py-1 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#166534]">
+              <span
+                className="inline-block h-2 w-2 rounded-full bg-[#16A34A]"
+                aria-hidden="true"
+              />
+              <span>Tracking ON</span>
+            </span>
 
-        <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
-          {TASK_FILTERS.map((opt) => (
-            <button
-              key={opt.value}
-              type="button"
-              onClick={() => setFilter(opt.value)}
-              className={`px-3 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap transition active:scale-95 ${
-                filter === opt.value
-                  ? "bg-primary text-white border-primary"
-                  : "bg-white text-ink-variant border-line hover:bg-slate-50"
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))}
-        </div>
-
-        {filteredTasks.length === 0 ? (
-          <div className="saas-card p-6 text-center space-y-2">
-            <div className="text-sm font-semibold text-ink">No tasks in this view</div>
-            <p className="text-xs text-ink-muted">Try switching back to All assigned tasks.</p>
             <button
               type="button"
-              onClick={() => setFilter("ALL")}
-              className="saas-btn-secondary mx-auto text-xs"
+              aria-label="Notifications"
+              className="relative inline-flex h-9 w-9 items-center justify-center rounded border border-[#E2E8F0] bg-white text-[#475569]"
             >
-              Show All Tasks
-            </button>
-          </div>
-        ) : (
-          <div className="space-y-2.5">
-            {filteredTasks.map((iss) => (
-              <button
-                key={iss.id}
-                type="button"
-                onClick={() => navigate(`/je/task?issueId=${iss.id}`)}
-                className="w-full text-left saas-card p-3.5 hover:border-primary/40 active:scale-[0.985] active:bg-slate-50 transition space-y-2"
+              <span
+                className="material-symbols-outlined text-[20px]"
+                aria-hidden="true"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="mono-id text-[10px]">{iss.semanticId}</span>
-                  <span
-                    className={`text-[10px] font-semibold flex items-center gap-1 whitespace-nowrap ${
-                      iss.slaRemainingHours > 0 && iss.slaRemainingHours <= 4
-                        ? "text-danger"
-                        : "text-ink-muted"
-                    }`}
-                  >
-                    <Clock className="w-3 h-3" />
-                    {iss.slaRemainingHours > 0 ? `${iss.slaRemainingHours}h left` : "In vote"}
-                  </span>
-                </div>
-                <div className="text-sm font-semibold text-ink leading-snug">{iss.title}</div>
-                <div className="text-[11px] text-ink-muted flex items-center justify-between gap-2">
-                  <span className="flex items-center gap-1 truncate">
-                    <MapPin className="w-3 h-3 shrink-0" /> {iss.ward} · 420m away
-                  </span>
-                  <span className="text-[10px] font-medium text-primary shrink-0">
-                    {iss.status.replace(/_/g, " ")}
-                  </span>
-                </div>
-              </button>
-            ))}
+                notifications
+              </span>
+            </button>
           </div>
-        )}
+        </header>
+
+        {/* Main Content */}
+        <main className="px-4 pt-4 flex flex-col gap-4">
+          {/* Horizontal 2-Stat Strip */}
+          <section
+            aria-label="Task Summary"
+            className="grid grid-cols-2 gap-2 items-stretch"
+          >
+            <div className="rounded-lg border border-[#E2E8F0] bg-white p-3 flex flex-col gap-1">
+              <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#475569]">
+                Assigned
+              </span>
+              <span className="text-[20px] leading-[28px] tracking-[-0.15px] font-semibold text-[#0F172A] tabular-nums">
+                5
+              </span>
+            </div>
+            <div className="rounded-lg border border-[#E2E8F0] bg-white p-3 flex flex-col gap-1">
+              <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#475569]">
+                Due Today
+              </span>
+              <span className="text-[20px] leading-[28px] tracking-[-0.15px] font-semibold text-[#DC2626] tabular-nums">
+                2
+              </span>
+            </div>
+          </section>
+
+          {/* Filter Pills */}
+          <section
+            aria-label="Filter Tasks"
+            className="flex items-center gap-2 overflow-x-auto pb-1"
+          >
+            {filters.map((f) => {
+              const active = activeFilter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setActiveFilter(f.id)}
+                  className={
+                    active
+                      ? "shrink-0 rounded-full bg-[#2563EB] px-3.5 py-1.5 text-[12px] leading-[16px] tracking-[0.1px] font-medium text-white"
+                      : "shrink-0 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-[12px] leading-[16px] tracking-[0.1px] font-medium text-[#475569]"
+                  }
+                >
+                  <span>{f.label}</span>
+                </button>
+              );
+            })}
+          </section>
+
+          {/* Task Cards Stack */}
+          <section aria-label="Assigned Tasks" className="flex flex-col gap-3">
+            {/* Task 1 */}
+            <article className="rounded-lg border border-[#E2E8F0] bg-white p-4 flex flex-col gap-3">
+              <header className="flex items-start justify-between gap-2">
+                <div>
+                  <h2 className="text-[14px] leading-[20px] font-semibold text-[#0F172A]">
+                    RD-SAN-0142 • Deep Pothole
+                  </h2>
+                  <p className="text-[12px] leading-[16px] font-normal text-[#475569]">
+                    Budhagaon (CT) • 1.2 km away
+                  </p>
+                </div>
+                <span className="shrink-0 inline-flex items-center rounded-full bg-[#FEE2E2] px-2.5 py-0.5 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#991B1B] tabular-nums">
+                  <span>4h 15m SLA</span>
+                </span>
+              </header>
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center rounded bg-[#F1F5F9] px-2 py-0.5 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#334155]">
+                  <span>Track A: Routine O&amp;M</span>
+                </span>
+              </div>
+              <footer className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => navigate("/je/task")}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded border border-[#E2E8F0] bg-white px-3 py-2 text-[12px] leading-[16px] tracking-[0.1px] font-medium text-[#0F172A]"
+                >
+                  <span
+                    className="material-symbols-outlined text-[16px]"
+                    aria-hidden="true"
+                  >
+                    directions
+                  </span>
+                  <span>Navigate</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate("/je/task")}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded bg-[#2563EB] px-3 py-2 text-[12px] leading-[16px] tracking-[0.1px] font-medium text-white"
+                >
+                  <span
+                    className="material-symbols-outlined text-[16px]"
+                    aria-hidden="true"
+                  >
+                    photo_camera
+                  </span>
+                  <span>Start / Upload</span>
+                </button>
+              </footer>
+            </article>
+
+            {/* Task 3 */}
+            <article className="rounded-lg border border-[#E2E8F0] bg-white p-4 flex flex-col gap-3">
+              <header className="flex items-start justify-between gap-2">
+                <div>
+                  <h2 className="text-[14px] leading-[20px] font-semibold text-[#0F172A]">
+                    RD-SAN-0139 • Culvert Crack
+                  </h2>
+                  <p className="text-[12px] leading-[16px] font-normal text-[#475569]">
+                    Kupwad • 2.4 km away
+                  </p>
+                </div>
+                <span className="shrink-0 inline-flex items-center rounded bg-[#F1F5F9] px-2 py-0.5 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#334155]">
+                  <span>Track B: DLP Warranty</span>
+                </span>
+              </header>
+              <footer className="flex items-center">
+                <button
+                  type="button"
+                  onClick={() => navigate("/je/task")}
+                  className="w-full inline-flex items-center justify-center gap-1.5 rounded border border-[#E2E8F0] bg-white px-3 py-2 text-[12px] leading-[16px] tracking-[0.1px] font-medium text-[#0F172A]"
+                >
+                  <span
+                    className="material-symbols-outlined text-[16px]"
+                    aria-hidden="true"
+                  >
+                    visibility
+                  </span>
+                  <span>Inspect Site</span>
+                </button>
+              </footer>
+            </article>
+          </section>
+        </main>
+
+        {/* Bottom Fixed Navigation Bar */}
+        <nav
+          aria-label="Field JE Navigation"
+          className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-white border-t border-[#E2E8F0] px-2 py-2 grid grid-cols-4 z-20"
+        >
+          <Link
+            to="/je/home"
+            aria-current="page"
+            className="flex flex-col items-center justify-center gap-0.5 text-[#2563EB]"
+          >
+            <span
+              className="material-symbols-outlined text-[22px]"
+              style={FILL_ICON}
+              aria-hidden="true"
+            >
+              checklist
+            </span>
+            <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold">
+              Tasks
+            </span>
+          </Link>
+          <Link
+            to="/je/home"
+            className="flex flex-col items-center justify-center gap-0.5 text-[#475569]"
+          >
+            <span
+              className="material-symbols-outlined text-[22px]"
+              aria-hidden="true"
+            >
+              map
+            </span>
+            <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold">
+              Map
+            </span>
+          </Link>
+          <Link
+            to="/je/profile"
+            className="flex flex-col items-center justify-center gap-0.5 text-[#475569]"
+          >
+            <span
+              className="material-symbols-outlined text-[22px]"
+              aria-hidden="true"
+            >
+              history
+            </span>
+            <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold">
+              History
+            </span>
+          </Link>
+          <Link
+            to="/je/profile"
+            className="flex flex-col items-center justify-center gap-0.5 text-[#475569]"
+          >
+            <span
+              className="material-symbols-outlined text-[22px]"
+              aria-hidden="true"
+            >
+              person
+            </span>
+            <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold">
+              Profile
+            </span>
+          </Link>
+        </nav>
       </div>
-    </MobileFrame>
+    </div>
   );
 };
 
-const RESOLUTION_TRACKS = [
-  "Standard On-Site Repair",
-  "Temporary Patch + Follow-up",
-  "Escalate Utility Dependency",
-];
-
+/**
+ * 13. JanSetu Field JE — Task Detail & Track Selection (`je_13_task_detail.html`)
+ */
 export const JETaskDetailPage: React.FC = () => {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const issueId = searchParams.get("issueId");
-  const iss = ISSUES.find((i) => i.id === issueId) ?? ISSUES[0];
-  const [selectedTrack, setSelectedTrack] = useState<string>(RESOLUTION_TRACKS[0]);
+  const [track, setTrack] = useState<"A" | "B" | "C">("A");
+  const [activeTab, setActiveTab] = useState<"updates" | "history">("updates");
+  const [updateStatus, setUpdateStatus] = useState("Work In Progress");
+  const [note, setNote] = useState("");
 
   return (
-    <MobileFrame title="Task Detail">
-      <div className="p-4 space-y-4">
-        <button
-          type="button"
-          onClick={() => navigate("/je/home")}
-          className="text-xs text-ink-muted hover:text-ink flex items-center gap-1 py-1"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" /> Back to Tasks
-        </button>
-        <img src={iss.thumbnail} alt={iss.title} className="w-full h-44 object-cover rounded-xl border border-line" />
-        <div>
-          <span className="mono-id">{iss.semanticId}</span>
-          <h2 className="text-base font-semibold text-ink mt-2">{iss.title}</h2>
-          <p className="text-xs text-ink-muted mt-1">{iss.description}</p>
-        </div>
-        <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs text-emerald-800">
-          <span className="flex items-center gap-1.5 font-medium">
-            <Navigation className="w-3.5 h-3.5" /> Inside 30m Geofence
-          </span>
-          <span className="font-mono font-semibold">{iss.geofenceDistanceM ?? 12}m away</span>
-        </div>
-        <div className="space-y-2">
-          <div className="flex items-center justify-between gap-2">
-            <div className="text-xs font-semibold text-ink">Select Resolution Track</div>
-            <span className="text-[10px] font-medium text-primary truncate">Active</span>
+    <div className="min-h-screen w-full bg-[#F5F7FA] text-[#0F172A] antialiased">
+      <div className="mx-auto min-h-screen w-full max-w-[390px] bg-[#F5F7FA] sm:shadow-sm flex flex-col pb-24">
+        {/* Contextual Back Header */}
+        <header className="bg-white border-b border-[#E2E8F0] px-4 py-3 flex items-center justify-between gap-3 sticky top-0 z-10">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <Link
+              to="/je/home"
+              aria-label="Back to Assigned Tasks"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded border border-[#E2E8F0] bg-white text-[#0F172A]"
+            >
+              <span
+                className="material-symbols-outlined text-[20px]"
+                aria-hidden="true"
+              >
+                arrow_back
+              </span>
+            </Link>
+            <div className="min-w-0">
+              <h1 className="text-[14px] leading-[20px] font-semibold text-[#0F172A] font-mono tabular-nums">
+                RD-SAN-0142
+              </h1>
+              <p className="text-[12px] leading-[16px] font-normal text-[#475569] truncate">
+                Deep Pothole • Budhagaon (CT)
+              </p>
+            </div>
           </div>
-          {RESOLUTION_TRACKS.map((t) => {
-            const isSelected = selectedTrack === t;
-            return (
+
+          <span className="shrink-0 inline-flex items-center rounded-full bg-[#FEE2E2] px-2.5 py-1 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#991B1B] tabular-nums">
+            <span>4h 15m SLA</span>
+          </span>
+        </header>
+
+        {/* Main Content */}
+        <main className="px-4 pt-4 flex flex-col gap-4">
+          {/* Citizen Evidence Photo */}
+          <section
+            aria-label="Citizen Report Evidence"
+            className="rounded-lg border border-[#E2E8F0] bg-white overflow-hidden flex flex-col"
+          >
+            <div className="relative">
+              <img
+                src={BEFORE_POTHOLE_IMG}
+                alt="Deep pothole reported near Budhagaon Bus Stand"
+                className="w-full h-48 object-cover"
+              />
+              <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded bg-[#0F172A]/90 px-2.5 py-1 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-white">
+                <span>Before Photo • Citizen</span>
+              </span>
+            </div>
+
+            <div className="p-4 flex flex-col gap-2">
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <h2 className="text-[14px] leading-[20px] font-semibold text-[#0F172A]">
+                    Main Bus Stand Approach Road
+                  </h2>
+                  <p className="text-[12px] leading-[16px] font-normal text-[#475569] mt-0.5">
+                    Water-filled pothole (~45 cm wide) causing two-wheeler skids
+                    near Ward 4 junction.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <span className="inline-flex items-center gap-1 rounded bg-[#F1F5F9] px-2 py-1 font-mono text-[12px] leading-[16px] tracking-[0.1px] font-medium text-[#334155] tabular-nums">
+                  <span
+                    className="material-symbols-outlined text-[14px]"
+                    aria-hidden="true"
+                  >
+                    location_on
+                  </span>
+                  <span>16.8624° N, 74.6012° E</span>
+                </span>
+                <span className="inline-flex items-center gap-1 rounded bg-[#DBEAFE] px-2 py-1 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#1E40AF] tabular-nums">
+                  <span
+                    className="material-symbols-outlined text-[14px]"
+                    aria-hidden="true"
+                  >
+                    near_me
+                  </span>
+                  <span>1.2 km from you</span>
+                </span>
+              </div>
+            </div>
+          </section>
+
+          {/* Track Selection */}
+          <section
+            aria-label="Execution Track Selection"
+            className="flex flex-col gap-2"
+          >
+            <div className="flex items-center justify-between">
+              <h2 className="text-[14px] leading-[20px] font-semibold text-[#0F172A]">
+                Confirm Execution Track
+              </h2>
+              <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#475569]">
+                Required before capture
+              </span>
+            </div>
+
+            <div
+              className="flex flex-col gap-2"
+              role="radiogroup"
+              aria-label="Execution Track"
+            >
+              {/* Track A */}
               <label
-                key={t}
-                className={`flex items-center gap-2.5 p-3 rounded-xl border text-xs font-medium cursor-pointer transition ${
-                  isSelected
-                    ? "bg-primary-soft/60 border-primary text-primary-dark"
-                    : "bg-white border-line text-ink hover:bg-slate-50"
-                }`}
+                className={
+                  track === "A"
+                    ? "rounded-lg border-2 border-[#2563EB] bg-[#DBEAFE]/30 p-3 flex items-start gap-3 cursor-pointer"
+                    : "rounded-lg border border-[#E2E8F0] bg-white p-3 flex items-start gap-3 cursor-pointer"
+                }
               >
                 <input
                   type="radio"
                   name="track"
-                  checked={isSelected}
-                  onChange={() => setSelectedTrack(t)}
-                  className="accent-primary"
+                  value="A"
+                  checked={track === "A"}
+                  onChange={() => setTrack("A")}
+                  className="mt-0.5 h-4 w-4 text-[#2563EB] border-[#64748B] focus:ring-[#2563EB]"
                 />
-                <span className="flex-1">{t}</span>
-                {isSelected && <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />}
+                <div className="flex-1 flex flex-col gap-0.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[14px] leading-[20px] font-semibold text-[#0F172A]">
+                      Track A: Routine O&amp;M
+                    </span>
+                    <span className="rounded-full bg-[#DBEAFE] px-2 py-0.5 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#1E40AF]">
+                      <span>24h SLA</span>
+                    </span>
+                  </div>
+                  <p className="text-[12px] leading-[16px] font-normal text-[#475569]">
+                    Direct cold-mix / asphalt patch by departmental gang. AI
+                    auto-close eligible.
+                  </p>
+                </div>
               </label>
-            );
-          })}
-          <div className="text-[11px] text-ink-muted px-1">
-            Selected track: <span className="font-semibold text-ink">{selectedTrack}</span>
-          </div>
-        </div>
-        <button
-          type="button"
-          onClick={() => navigate("/je/camera")}
-          className="saas-btn-primary w-full py-3 justify-center active:scale-[0.985] transition"
-        >
-          <Camera className="w-4 h-4" /> Capture After-Work Proof
-        </button>
-      </div>
-    </MobileFrame>
-  );
-};
 
-export const JECameraCapturePage: React.FC = () => {
-  const navigate = useNavigate();
-  const [analyzing, setAnalyzing] = useState(false);
-  const timerRef = useRef<number | null>(null);
+              {/* Track B */}
+              <label
+                className={
+                  track === "B"
+                    ? "rounded-lg border-2 border-[#2563EB] bg-[#DBEAFE]/30 p-3 flex items-start gap-3 cursor-pointer"
+                    : "rounded-lg border border-[#E2E8F0] bg-white p-3 flex items-start gap-3 cursor-pointer"
+                }
+              >
+                <input
+                  type="radio"
+                  name="track"
+                  value="B"
+                  checked={track === "B"}
+                  onChange={() => setTrack("B")}
+                  className="mt-0.5 h-4 w-4 text-[#2563EB] border-[#64748B] focus:ring-[#2563EB]"
+                />
+                <div className="flex-1 flex flex-col gap-0.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[14px] leading-[20px] font-semibold text-[#0F172A]">
+                      Track B: DLP Warranty
+                    </span>
+                    <span className="rounded-full bg-[#F1F5F9] px-2 py-0.5 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#334155]">
+                      <span>Contractor</span>
+                    </span>
+                  </div>
+                  <p className="text-[12px] leading-[16px] font-normal text-[#475569]">
+                    Route notice to Defect Liability Period contractor for
+                    zero-cost rectification.
+                  </p>
+                </div>
+              </label>
 
-  useEffect(() => {
-    return () => {
-      if (timerRef.current !== null) {
-        window.clearTimeout(timerRef.current);
-      }
-    };
-  }, []);
+              {/* Track C */}
+              <label
+                className={
+                  track === "C"
+                    ? "rounded-lg border-2 border-[#2563EB] bg-[#DBEAFE]/30 p-3 flex items-start gap-3 cursor-pointer"
+                    : "rounded-lg border border-[#E2E8F0] bg-white p-3 flex items-start gap-3 cursor-pointer"
+                }
+              >
+                <input
+                  type="radio"
+                  name="track"
+                  value="C"
+                  checked={track === "C"}
+                  onChange={() => setTrack("C")}
+                  className="mt-0.5 h-4 w-4 text-[#2563EB] border-[#64748B] focus:ring-[#2563EB]"
+                />
+                <div className="flex-1 flex flex-col gap-0.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[14px] leading-[20px] font-semibold text-[#0F172A]">
+                      Track C: Estimate / Tender
+                    </span>
+                    <span className="rounded-full bg-[#FEF3C7] px-2 py-0.5 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#92400E]">
+                      <span>BDO Approval</span>
+                    </span>
+                  </div>
+                  <p className="text-[12px] leading-[16px] font-normal text-[#475569]">
+                    Requires BOQ measurement &amp; formal budget sanction from
+                    Office Head.
+                  </p>
+                </div>
+              </label>
+            </div>
+          </section>
 
-  const handleCapture = () => {
-    if (analyzing) return;
-    setAnalyzing(true);
-    timerRef.current = window.setTimeout(() => {
-      navigate("/je/ai-check");
-    }, 700);
-  };
+          {/* Status Progression (7-Step Horizontal Stepper) */}
+          <section
+            aria-label="Status Progression"
+            className="rounded-lg border border-[#E2E8F0] bg-white p-4 flex flex-col gap-3"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-[14px] leading-[20px] font-semibold text-[#0F172A]">
+                Status Progression
+              </h2>
+              <span className="rounded-full bg-[#DBEAFE] px-2.5 py-0.5 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#1E40AF] tabular-nums">
+                Step 3 of 7
+              </span>
+            </div>
 
-  return (
-    <MobileFrame title="Live Camera Capture">
-      <div className="relative min-h-[calc(100vh-112px)] sm:h-[640px] bg-slate-900 text-white flex flex-col justify-between p-4">
-        <div className="flex items-center justify-between text-[11px]">
-          <span className="px-2.5 py-1 rounded-full bg-black/50 border border-white/20">
-            ENVIRONMENT_CAMERA
-          </span>
-          <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-            GPS: 12m ✓
-          </span>
-        </div>
-
-        <div className="border-2 border-dashed border-white/40 rounded-2xl h-72 flex flex-col items-center justify-center text-center p-4 bg-white/5">
-          {analyzing ? (
-            <>
-              <Loader2 className="w-9 h-9 text-primary-soft animate-spin mb-3" />
-              <div className="text-sm font-semibold">Analyzing photo...</div>
-              <div className="text-[11px] text-white/70 mt-1">
-                Verifying repair match, moderation & GPS geofence
+            <div className="grid grid-cols-7 gap-1 items-start text-center">
+              {/* 1: Reported */}
+              <div className="flex flex-col items-center gap-1">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#16A34A] text-white">
+                  <span
+                    className="material-symbols-outlined text-[14px]"
+                    aria-hidden="true"
+                  >
+                    check
+                  </span>
+                </span>
+                <span className="text-[10px] font-semibold leading-tight text-[#0F172A]">
+                  Reported
+                </span>
               </div>
-            </>
-          ) : (
-            <>
-              <Camera className="w-8 h-8 text-white/70 mb-2" />
-              <div className="text-xs font-medium">Align repaired surface inside frame</div>
-              <div className="text-[10px] text-white/60 mt-1">Gallery uploads disabled · EXIF stripped</div>
-            </>
-          )}
-        </div>
+              {/* 2: Ack */}
+              <div className="flex flex-col items-center gap-1">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#16A34A] text-white">
+                  <span
+                    className="material-symbols-outlined text-[14px]"
+                    aria-hidden="true"
+                  >
+                    check
+                  </span>
+                </span>
+                <span className="text-[10px] font-semibold leading-tight text-[#0F172A]">
+                  Ack
+                </span>
+              </div>
+              {/* 3: Assigned (Current) */}
+              <div className="flex flex-col items-center gap-1">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#2563EB] bg-[#DBEAFE] text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#1E40AF] tabular-nums">
+                  3
+                </span>
+                <span className="text-[10px] font-semibold leading-tight text-[#2563EB]">
+                  Assigned
+                </span>
+              </div>
+              {/* 4: In Prog */}
+              <div className="flex flex-col items-center gap-1">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#F1F5F9] text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#475569] tabular-nums">
+                  4
+                </span>
+                <span className="text-[10px] font-semibold leading-tight text-[#475569]">
+                  In Prog
+                </span>
+              </div>
+              {/* 5: Submit */}
+              <div className="flex flex-col items-center gap-1">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#F1F5F9] text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#475569] tabular-nums">
+                  5
+                </span>
+                <span className="text-[10px] font-semibold leading-tight text-[#475569]">
+                  Submit
+                </span>
+              </div>
+              {/* 6: Verify */}
+              <div className="flex flex-col items-center gap-1">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#F1F5F9] text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#475569] tabular-nums">
+                  6
+                </span>
+                <span className="text-[10px] font-semibold leading-tight text-[#475569]">
+                  Verify
+                </span>
+              </div>
+              {/* 7: Closed */}
+              <div className="flex flex-col items-center gap-1">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#F1F5F9] text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#475569] tabular-nums">
+                  7
+                </span>
+                <span className="text-[10px] font-semibold leading-tight text-[#475569]">
+                  Closed
+                </span>
+              </div>
+            </div>
+          </section>
 
-        <div className="flex flex-col items-center gap-3 pb-2">
+          {/* Progress Updates & Activity History */}
+          <section
+            aria-label="Progress Updates and Activity History"
+            className="rounded-lg border border-[#E2E8F0] bg-white p-4 flex flex-col gap-3"
+          >
+            {/* Header Tabs + Post Update CTA */}
+            <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0]">
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("updates")}
+                  className={
+                    activeTab === "updates"
+                      ? "border-b-2 border-[#2563EB] pb-2.5 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#2563EB]"
+                      : "border-b-2 border-transparent pb-2.5 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#475569]"
+                  }
+                >
+                  Progress Updates (4)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("history")}
+                  className={
+                    activeTab === "history"
+                      ? "border-b-2 border-[#2563EB] pb-2.5 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#2563EB]"
+                      : "border-b-2 border-transparent pb-2.5 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#475569]"
+                  }
+                >
+                  Activity History
+                </button>
+              </div>
+              <button
+                type="button"
+                className="mb-2 inline-flex items-center gap-1 rounded bg-[#0F172A] px-2.5 py-1.5 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-white"
+              >
+                <span
+                  className="material-symbols-outlined text-[14px]"
+                  aria-hidden="true"
+                >
+                  add
+                </span>
+                <span>Post Update</span>
+              </button>
+            </div>
+
+            {/* Inline Update Composer */}
+            <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 flex flex-col gap-2">
+              <div className="flex flex-col gap-1">
+                <label
+                  htmlFor="je-status-select"
+                  className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#475569]"
+                >
+                  Update Status
+                </label>
+                <select
+                  id="je-status-select"
+                  value={updateStatus}
+                  onChange={(e) => setUpdateStatus(e.target.value)}
+                  className="w-full rounded border border-[#E2E8F0] bg-white px-3 py-2 text-[12px] leading-[16px] font-normal text-[#0F172A] focus:border-[#2563EB] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+                >
+                  <option value="Work In Progress">Work In Progress</option>
+                  <option value="Material / Crew Delayed">
+                    Material / Crew Delayed
+                  </option>
+                  <option value="Blocked — Waiting on Another Dept">
+                    Blocked — Waiting on Another Dept
+                  </option>
+                </select>
+              </div>
+              <textarea
+                rows={2}
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                aria-label="Progress note"
+                placeholder="Enter progress note (e.g., Repair team dispatched, material arranged)..."
+                className="w-full rounded border border-[#E2E8F0] bg-white px-3 py-2 text-[12px] leading-[16px] font-normal text-[#0F172A] placeholder:text-[#475569] focus:border-[#2563EB] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+              />
+              <div className="flex items-center justify-end gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setNote("")}
+                  className="rounded px-3 py-1.5 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#475569] hover:bg-[#F1F5F9]"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setNote("")}
+                  className="rounded bg-[#2563EB] px-3.5 py-1.5 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-white"
+                >
+                  Save Update
+                </button>
+              </div>
+            </div>
+
+            {/* Compact Timeline Log Rows */}
+            <div className="divide-y divide-[#E2E8F0]">
+              <div className="py-2.5 flex flex-col gap-0.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#2563EB]">
+                    WORK ASSIGNED
+                  </span>
+                  <span className="text-[12px] leading-[16px] font-normal text-[#475569] tabular-nums">
+                    Dec 28, 10:15 AM
+                  </span>
+                </div>
+                <p className="text-[12px] leading-[16px] font-normal text-[#475569]">
+                  Office Head assigned to Amit Kulkarni
+                </p>
+              </div>
+              <div className="py-2.5 flex flex-col gap-0.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#0F172A]">
+                    ACKNOWLEDGED
+                  </span>
+                  <span className="text-[12px] leading-[16px] font-normal text-[#475569] tabular-nums">
+                    Dec 28, 9:40 AM
+                  </span>
+                </div>
+                <p className="text-[12px] leading-[16px] font-normal text-[#475569]">
+                  RD_SAN_MIR acknowledged report
+                </p>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        {/* Bottom Sticky Action Bar */}
+        <footer className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-white border-t border-[#E2E8F0] px-4 py-3 flex items-center gap-2 z-20">
           <button
             type="button"
-            disabled={analyzing}
-            onClick={handleCapture}
-            aria-label="Capture repair photo"
-            className="w-16 h-16 rounded-full bg-white border-4 border-primary flex items-center justify-center shadow-lg active:scale-95 transition disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-1.5 rounded border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-[12px] leading-[16px] tracking-[0.1px] font-medium text-[#0F172A]"
           >
-            <div className={`w-11 h-11 rounded-full ${analyzing ? "bg-slate-400" : "bg-primary"}`} />
+            <span
+              className="material-symbols-outlined text-[18px]"
+              aria-hidden="true"
+            >
+              directions
+            </span>
+            <span>Navigate</span>
           </button>
-          <span className="text-[11px] text-white/80">
-            {analyzing ? "Running AI Pre-Check..." : "Tap to run Instant AI Pre-Check"}
-          </span>
-        </div>
+          <button
+            type="button"
+            onClick={() => navigate("/je/camera")}
+            className="flex-1 inline-flex items-center justify-center gap-2 rounded bg-[#2563EB] px-4 py-2.5 text-[12px] leading-[16px] tracking-[0.1px] font-medium text-white"
+          >
+            <span
+              className="material-symbols-outlined text-[18px]"
+              aria-hidden="true"
+            >
+              photo_camera
+            </span>
+            <span>Capture Live After Photo (≤30m)</span>
+          </button>
+        </footer>
       </div>
-    </MobileFrame>
+    </div>
   );
 };
 
-export const JEAiCheckPage: React.FC = () => {
-  const navigate = useNavigate();
-  const [submitted, setSubmitted] = useState(false);
-  const timerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (timerRef.current !== null) {
-        window.clearTimeout(timerRef.current);
-      }
-    };
-  }, []);
-
-  const handleSubmitProof = () => {
-    if (submitted) return;
-    setSubmitted(true);
-    timerRef.current = window.setTimeout(() => {
-      navigate("/je/profile");
-    }, 1400);
-  };
-
+/**
+ * 14. JanSetu Field JE — Live Camera Capture (`je_14_camera.html`)
+ */
+export const JECameraCapturePage: React.FC = () => {
   return (
-    <MobileFrame title="AI Pre-Check Result">
-      <div className="p-4 space-y-4">
-        {submitted && (
-          <div className="p-3.5 rounded-xl bg-success-soft border border-success-border text-xs text-success-dark flex items-center gap-2 shadow-card">
-            <CheckCircle2 className="w-4 h-4 shrink-0 text-success" />
-            <span>
-              <strong>Proof submitted!</strong> Issue moved to{" "}
-              <span className="font-mono font-semibold">PENDING_CITIZEN_VOTE</span>.
+    <div className="min-h-screen w-full bg-[#0F172A] text-white antialiased">
+      <div className="mx-auto min-h-screen w-full max-w-[390px] bg-[#0F172A] sm:shadow-sm flex flex-col justify-between">
+        {/* Top Camera Bar */}
+        <header className="px-4 py-3 flex items-center justify-between gap-2 border-b border-[#475569]">
+          <Link
+            to="/je/task"
+            aria-label="Close Camera"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#475569] text-white"
+          >
+            <span
+              className="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+            >
+              close
+            </span>
+          </Link>
+          <div className="text-center">
+            <h1 className="text-[14px] leading-[20px] font-semibold text-white font-mono tabular-nums">
+              RD-SAN-0142 • After Proof
+            </h1>
+            <p className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#E2E8F0]">
+              Live Camera Only (Gallery Disabled)
+            </p>
+          </div>
+          <button
+            type="button"
+            aria-label="Toggle Flash"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#475569] text-white"
+          >
+            <span
+              className="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+            >
+              flash_auto
+            </span>
+          </button>
+        </header>
+
+        {/* Viewfinder Area */}
+        <main className="relative flex-1 flex flex-col justify-between p-3 gap-3">
+          {/* Live Feed Container */}
+          <div className="relative flex-1 rounded-xl overflow-hidden border border-[#475569] min-h-[420px] flex flex-col justify-between">
+            <img
+              src={AFTER_REPAIRED_IMG}
+              alt="Live camera preview of repaired road patch"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+
+            {/* Top Telemetry Overlay */}
+            <div className="relative z-10 p-3 flex items-start justify-between gap-2">
+              <div className="rounded bg-[#0F172A]/90 px-2.5 py-1.5 flex flex-col gap-0.5">
+                <span className="font-mono text-[12px] leading-[16px] tracking-[0.1px] font-medium text-white tabular-nums">
+                  16.8624° N, 74.6012° E
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-white">
+                  <span
+                    className="inline-block h-2 w-2 rounded-full bg-[#16A34A]"
+                    aria-hidden="true"
+                  />
+                  <span>GPS Lock: 8m • Geofence OK</span>
+                </span>
+              </div>
+
+              <span className="rounded bg-[#0F172A]/90 px-2.5 py-1 font-mono text-[12px] leading-[16px] tracking-[0.1px] font-medium text-white tabular-nums">
+                <span>12:55 PM</span>
+              </span>
+            </div>
+
+            {/* Framing Guide Corner Box */}
+            <div className="relative z-10 mx-auto my-auto w-64 h-44 border-2 border-dashed border-white/80 rounded-lg flex items-end justify-center p-2">
+              <span className="rounded bg-[#0F172A]/85 px-2.5 py-1 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-white">
+                <span>Align repaired patch inside frame</span>
+              </span>
+            </div>
+
+            {/* Bottom Reference Overlay */}
+            <div className="relative z-10 p-3 flex items-end justify-between gap-3">
+              <div className="rounded-lg border border-white/40 bg-[#0F172A]/90 p-1.5 flex items-center gap-2">
+                <img
+                  src={BEFORE_POTHOLE_IMG}
+                  alt="Citizen Before Photo reference"
+                  className="h-12 w-12 rounded object-cover"
+                />
+                <div className="pr-2 flex flex-col">
+                  <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-white">
+                    Before Ref.
+                  </span>
+                  <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#E2E8F0]">
+                    Match angle
+                  </span>
+                </div>
+              </div>
+
+              <span className="rounded-full bg-[#7C3AED] px-2.5 py-1 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-white">
+                <span>AI Angle Match: 92%</span>
+              </span>
+            </div>
+          </div>
+        </main>
+
+        {/* Bottom Shutter Controls */}
+        <footer className="px-4 py-4 flex items-center justify-between gap-4 border-t border-[#475569]">
+          <div className="w-16 flex flex-col items-center gap-1">
+            <span
+              className="material-symbols-outlined text-[20px] text-[#E2E8F0]"
+              aria-hidden="true"
+            >
+              grid_on
+            </span>
+            <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#E2E8F0]">
+              Grid ON
             </span>
           </div>
-        )}
 
-        <div className="saas-card p-5 text-center space-y-3">
-          <div className="w-12 h-12 rounded-full bg-success-soft text-success mx-auto flex items-center justify-center">
-            <CheckCircle2 className="w-7 h-7" />
-          </div>
-          <h2 className="text-base font-semibold text-ink">AI Pre-Check Passed!</h2>
-          <p className="text-xs text-ink-muted">
-            Repair matches reported pothole location and passes moderation & quality checks.
-          </p>
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-primary-soft px-3 py-1 rounded-full">
-            <Sparkles className="w-3.5 h-3.5" /> 96.8% Match Confidence
-          </div>
-        </div>
+          <Link
+            to="/je/ai-check"
+            aria-label="Capture After Photo"
+            className="h-16 w-16 rounded-full border-4 border-white bg-[#2563EB] flex items-center justify-center text-white"
+          >
+            <span
+              className="material-symbols-outlined text-[28px]"
+              aria-hidden="true"
+            >
+              photo_camera
+            </span>
+          </Link>
 
-        <div className="saas-card p-4 space-y-2.5 text-xs">
-          <div className="flex justify-between gap-2">
-            <span className="text-ink-muted">Geofence Distance</span>
-            <span className="font-mono font-semibold text-success">12m (Pass &lt;= 30m)</span>
+          <div className="w-16 flex flex-col items-center gap-1">
+            <span
+              className="material-symbols-outlined text-[20px] text-[#E2E8F0]"
+              aria-hidden="true"
+            >
+              flip_camera_android
+            </span>
+            <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#E2E8F0]">
+              Wide 1x
+            </span>
           </div>
-          <div className="flex justify-between gap-2">
-            <span className="text-ink-muted">EXIF Metadata</span>
-            <span className="font-mono text-ink">Stripped by FFmpeg</span>
-          </div>
-          <div className="flex justify-between gap-2">
-            <span className="text-ink-muted">Next Workflow State</span>
-            <span className="font-mono text-indigo-700 font-semibold">PENDING_CITIZEN_VOTE</span>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          disabled={submitted}
-          onClick={handleSubmitProof}
-          className="saas-btn-primary w-full py-3 justify-center disabled:opacity-75"
-        >
-          {submitted ? (
-            <>
-              <CheckCircle2 className="w-4 h-4" /> Proof Submitted — Redirecting...
-            </>
-          ) : (
-            "Submit Proof for 48h Citizen Vote"
-          )}
-        </button>
+        </footer>
       </div>
-    </MobileFrame>
+    </div>
   );
 };
 
-export const JEHistoryProfilePage: React.FC = () => {
-  const je = FIELD_OFFICERS[0];
+/**
+ * 15. JanSetu Field JE — Instant AI Pre-Check Result (`je_15_ai_check.html`)
+ */
+export const JEAiCheckPage: React.FC = () => {
+  const [remarks, setRemarks] = useState(
+    "Cold-mix asphalt patch compacted with hand roller; drainage edge cleared."
+  );
+
   return (
-    <MobileFrame title="History & Profile">
-      <div className="p-4 space-y-4">
-        <div className="saas-card p-4 flex items-center gap-3">
-          <Avatar name={je.name} size="lg" />
-          <div className="min-w-0">
-            <div className="font-semibold text-sm text-ink truncate">{je.name}</div>
-            <div className="text-xs text-ink-muted truncate">{je.officeName}</div>
-            <span className="mono-id mt-1 inline-block">{je.employeeId}</span>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
-          <div className="saas-card p-3.5">
-            <div className="text-[11px] text-ink-muted">SLA On-Time</div>
-            <div className="text-xl font-semibold text-success tabular-nums">{je.slaRate}%</div>
-          </div>
-          <div className="saas-card p-3.5">
-            <div className="text-[11px] text-ink-muted">Geofence Pass</div>
-            <div className="text-xl font-semibold text-primary tabular-nums">{je.geofencePassRate}%</div>
-          </div>
-        </div>
-
-        <div className="saas-card divide-y divide-line-subtle">
-          <div className="px-4 py-2.5 text-xs font-semibold text-ink flex items-center gap-1.5">
-            <User className="w-3.5 h-3.5 text-primary" /> Recent Completions
-          </div>
-          {ISSUES.slice(0, 3).map((i) => (
-            <div key={i.id} className="px-4 py-3 flex items-center justify-between gap-2 text-xs">
-              <div className="min-w-0">
-                <div className="font-medium text-ink line-clamp-1">{i.title}</div>
-                <div className="text-[10px] font-mono text-ink-muted mt-0.5 truncate">{i.semanticId}</div>
-              </div>
-              <StatusBadge variant="emerald">Verified</StatusBadge>
+    <div className="min-h-screen w-full bg-[#F5F7FA] text-[#0F172A] antialiased">
+      <div className="mx-auto min-h-screen w-full max-w-[390px] bg-[#F5F7FA] sm:shadow-sm flex flex-col pb-24">
+        {/* Contextual Back Header */}
+        <header className="bg-white border-b border-[#E2E8F0] px-4 py-3 flex items-center justify-between gap-3 sticky top-0 z-10">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <Link
+              to="/je/camera"
+              aria-label="Back to Camera"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded border border-[#E2E8F0] bg-white text-[#0F172A]"
+            >
+              <span
+                className="material-symbols-outlined text-[20px]"
+                aria-hidden="true"
+              >
+                arrow_back
+              </span>
+            </Link>
+            <div className="min-w-0">
+              <h1 className="text-[14px] leading-[20px] font-semibold text-[#0F172A]">
+                AI Pre-Check Result
+              </h1>
+              <p className="font-mono text-[12px] leading-[16px] tracking-[0.1px] font-medium text-[#475569] tabular-nums">
+                RD-SAN-0142 • Track A
+              </p>
             </div>
-          ))}
-        </div>
+          </div>
+
+          <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#EDE9FE] px-2.5 py-1 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#5B21B6] tabular-nums">
+            <span
+              className="material-symbols-outlined text-[14px]"
+              aria-hidden="true"
+            >
+              auto_awesome
+            </span>
+            <span>94% Match</span>
+          </span>
+        </header>
+
+        {/* Main Content */}
+        <main className="px-4 pt-4 flex flex-col gap-4">
+          {/* AI Verdict Banner */}
+          <section
+            aria-label="AI Verdict"
+            className="rounded-lg border border-[#16A34A] bg-[#DCFCE7] p-4 flex items-start gap-3"
+          >
+            <span
+              className="material-symbols-outlined text-[24px] text-[#166534] shrink-0"
+              style={FILL_ICON}
+              aria-hidden="true"
+            >
+              verified
+            </span>
+            <div className="flex flex-col gap-1">
+              <h2 className="text-[14px] leading-[20px] font-semibold text-[#166534]">
+                Pre-Check Passed • Ready to Submit
+              </h2>
+              <p className="text-[12px] leading-[16px] font-normal text-[#166534]">
+                Before and after photos match location, road background, and
+                asphalt repair quality.
+              </p>
+            </div>
+          </section>
+
+          {/* Before vs After Comparison */}
+          <section
+            aria-label="Before and After Comparison"
+            className="grid grid-cols-2 gap-2"
+          >
+            <div className="rounded-lg border border-[#E2E8F0] bg-white overflow-hidden flex flex-col">
+              <img
+                src={BEFORE_POTHOLE_IMG}
+                alt="Before repair pothole"
+                className="w-full h-32 object-cover"
+              />
+              <div className="p-2 flex items-center justify-between">
+                <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#475569]">
+                  Before
+                </span>
+                <span className="font-mono text-[12px] leading-[16px] tracking-[0.1px] font-medium text-[#475569]">
+                  Citizen
+                </span>
+              </div>
+            </div>
+            <div className="rounded-lg border border-[#16A34A] bg-white overflow-hidden flex flex-col">
+              <img
+                src={AFTER_REPAIRED_IMG}
+                alt="After repair asphalt patch"
+                className="w-full h-32 object-cover"
+              />
+              <div className="p-2 flex items-center justify-between">
+                <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#166534]">
+                  After (Live)
+                </span>
+                <span className="font-mono text-[12px] leading-[16px] tracking-[0.1px] font-medium text-[#166534]">
+                  12:55 PM
+                </span>
+              </div>
+            </div>
+          </section>
+
+          {/* Automated Verification Checks */}
+          <section
+            aria-label="Automated Checks"
+            className="rounded-lg border border-[#E2E8F0] bg-white p-4 flex flex-col gap-3"
+          >
+            <h2 className="text-[14px] leading-[20px] font-semibold text-[#0F172A]">
+              Verification Checks
+            </h2>
+
+            <ul className="flex flex-col gap-2">
+              <li className="flex items-center justify-between gap-2 pb-2 border-b border-[#E2E8F0]">
+                <div className="flex items-center gap-2">
+                  <span
+                    className="material-symbols-outlined text-[18px] text-[#16A34A]"
+                    style={FILL_ICON}
+                    aria-hidden="true"
+                  >
+                    check_circle
+                  </span>
+                  <span className="text-[12px] leading-[16px] font-normal text-[#0F172A]">
+                    GPS Geofence Match
+                  </span>
+                </div>
+                <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#166534] tabular-nums">
+                  8m from site
+                </span>
+              </li>
+              <li className="flex items-center justify-between gap-2 pb-2 border-b border-[#E2E8F0]">
+                <div className="flex items-center gap-2">
+                  <span
+                    className="material-symbols-outlined text-[18px] text-[#16A34A]"
+                    style={FILL_ICON}
+                    aria-hidden="true"
+                  >
+                    check_circle
+                  </span>
+                  <span className="text-[12px] leading-[16px] font-normal text-[#0F172A]">
+                    Background Alignment
+                  </span>
+                </div>
+                <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#166534] tabular-nums">
+                  92% match
+                </span>
+              </li>
+              <li className="flex items-center justify-between gap-2 pb-2 border-b border-[#E2E8F0]">
+                <div className="flex items-center gap-2">
+                  <span
+                    className="material-symbols-outlined text-[18px] text-[#16A34A]"
+                    style={FILL_ICON}
+                    aria-hidden="true"
+                  >
+                    check_circle
+                  </span>
+                  <span className="text-[12px] leading-[16px] font-normal text-[#0F172A]">
+                    Surface &amp; Patch Quality
+                  </span>
+                </div>
+                <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#166534]">
+                  Compacted
+                </span>
+              </li>
+              <li className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span
+                    className="material-symbols-outlined text-[18px] text-[#16A34A]"
+                    style={FILL_ICON}
+                    aria-hidden="true"
+                  >
+                    check_circle
+                  </span>
+                  <span className="text-[12px] leading-[16px] font-normal text-[#0F172A]">
+                    Live Tamper Check
+                  </span>
+                </div>
+                <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#166534]">
+                  Verified
+                </span>
+              </li>
+            </ul>
+          </section>
+
+          {/* Field Remarks */}
+          <section aria-label="JE Remarks" className="flex flex-col gap-1.5">
+            <label
+              htmlFor="je-remarks"
+              className="text-[12px] leading-[16px] tracking-[0.1px] font-medium text-[#0F172A]"
+            >
+              Field Remarks (Optional)
+            </label>
+            <textarea
+              id="je-remarks"
+              rows={2}
+              value={remarks}
+              onChange={(e) => setRemarks(e.target.value)}
+              placeholder="Add material or site notes..."
+              className="w-full rounded border border-[#E2E8F0] bg-white px-3 py-2 text-[12px] leading-[16px] font-normal text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+            />
+          </section>
+        </main>
+
+        {/* Bottom Sticky Action Bar */}
+        <footer className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-white border-t border-[#E2E8F0] px-4 py-3 flex items-center gap-2 z-20">
+          <Link
+            to="/je/camera"
+            className="inline-flex items-center justify-center gap-1.5 rounded border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-[12px] leading-[16px] tracking-[0.1px] font-medium text-[#0F172A]"
+          >
+            <span
+              className="material-symbols-outlined text-[18px]"
+              aria-hidden="true"
+            >
+              replay
+            </span>
+            <span>Retake</span>
+          </Link>
+          <Link
+            to="/je/home"
+            className="flex-1 inline-flex items-center justify-center gap-2 rounded bg-[#2563EB] px-4 py-2.5 text-[12px] leading-[16px] tracking-[0.1px] font-medium text-white"
+          >
+            <span
+              className="material-symbols-outlined text-[18px]"
+              aria-hidden="true"
+            >
+              send
+            </span>
+            <span>Submit Proof &amp; Close Task</span>
+          </Link>
+        </footer>
       </div>
-    </MobileFrame>
+    </div>
+  );
+};
+
+/**
+ * 16. JanSetu Field JE — History & Profile (`je_16_profile.html`)
+ */
+export const JEHistoryProfilePage: React.FC = () => {
+  return (
+    <div className="min-h-screen w-full bg-[#F5F7FA] text-[#0F172A] antialiased">
+      <div className="mx-auto min-h-screen w-full max-w-[390px] bg-[#F5F7FA] sm:shadow-sm flex flex-col pb-24">
+        {/* Top Header */}
+        <header className="bg-white border-b border-[#E2E8F0] px-4 py-3 flex items-center justify-between gap-3 sticky top-0 z-10">
+          <div className="min-w-0">
+            <h1 className="text-[16px] leading-[24px] font-semibold text-[#0F172A]">
+              Profile &amp; History
+            </h1>
+            <p className="font-mono text-[12px] leading-[16px] tracking-[0.1px] font-medium text-[#475569]">
+              RD_SAN_MIR • MH-SAN-JE-042
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCFCE7] px-2.5 py-1 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#166534]">
+              <span
+                className="inline-block h-2 w-2 rounded-full bg-[#16A34A]"
+                aria-hidden="true"
+              />
+              <span>Tracking ON</span>
+            </span>
+
+            <button
+              type="button"
+              aria-label="Notifications"
+              className="relative inline-flex h-9 w-9 items-center justify-center rounded border border-[#E2E8F0] bg-white text-[#475569]"
+            >
+              <span
+                className="material-symbols-outlined text-[20px]"
+                aria-hidden="true"
+              >
+                notifications
+              </span>
+            </button>
+          </div>
+        </header>
+
+        {/* Main Content */}
+        <main className="px-4 pt-4 flex flex-col gap-4">
+          {/* Officer Identity Card */}
+          <section
+            aria-label="Officer Identity"
+            className="rounded-lg border border-[#E2E8F0] bg-white p-4 flex flex-col gap-3"
+          >
+            <div className="flex items-center gap-3">
+              <div className="h-12 w-12 rounded-full bg-[#DBEAFE] text-[#1E40AF] flex items-center justify-center text-[14px] leading-[20px] font-semibold shrink-0">
+                <span>AK</span>
+              </div>
+              <div className="min-w-0 flex-1">
+                <h2 className="text-[14px] leading-[20px] font-semibold text-[#0F172A]">
+                  Amit Kulkarni
+                </h2>
+                <p className="text-[12px] leading-[16px] font-normal text-[#475569]">
+                  Junior Engineer • Roads &amp; Bridges (RD)
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded bg-[#F8FAFC] px-3 py-2 flex items-center justify-between gap-2">
+              <div>
+                <p className="text-[12px] leading-[16px] tracking-[0.1px] font-medium text-[#0F172A]">
+                  Live GPS Shift Tracking
+                </p>
+                <p className="text-[12px] leading-[16px] font-normal text-[#475569]">
+                  Shared with BDO Office Control
+                </p>
+              </div>
+              <span className="inline-flex items-center rounded-full bg-[#DCFCE7] px-2.5 py-1 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#166534]">
+                <span>Active</span>
+              </span>
+            </div>
+          </section>
+
+          {/* 30-Day Performance Strip */}
+          <section
+            aria-label="30-Day Performance"
+            className="grid grid-cols-3 gap-2 items-stretch"
+          >
+            <div className="rounded-lg border border-[#E2E8F0] bg-white p-3 flex flex-col gap-1">
+              <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#475569]">
+                Resolved
+              </span>
+              <span className="text-[20px] leading-[28px] tracking-[-0.15px] font-semibold text-[#0F172A] tabular-nums">
+                24
+              </span>
+            </div>
+            <div className="rounded-lg border border-[#E2E8F0] bg-white p-3 flex flex-col gap-1">
+              <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#475569]">
+                AI Pass
+              </span>
+              <span className="text-[20px] leading-[28px] tracking-[-0.15px] font-semibold text-[#166534] tabular-nums">
+                96%
+              </span>
+            </div>
+            <div className="rounded-lg border border-[#E2E8F0] bg-white p-3 flex flex-col gap-1">
+              <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#475569]">
+                Avg SLA
+              </span>
+              <span className="text-[20px] leading-[28px] tracking-[-0.15px] font-semibold text-[#2563EB] tabular-nums">
+                3.2h
+              </span>
+            </div>
+          </section>
+
+          {/* Recent Completed History */}
+          <section
+            aria-label="Completed History"
+            className="flex flex-col gap-2"
+          >
+            <div className="flex items-center justify-between">
+              <h2 className="text-[14px] leading-[20px] font-semibold text-[#0F172A]">
+                Recent Completed Tasks
+              </h2>
+              <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#475569]">
+                Last 7 days
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <article className="rounded-lg border border-[#E2E8F0] bg-white p-3 flex items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-[14px] leading-[20px] font-semibold text-[#0F172A]">
+                    RD-SAN-0135 • Asphalt Patch
+                  </h3>
+                  <p className="text-[12px] leading-[16px] font-normal text-[#475569]">
+                    Kupwad • 26 Dec, 4:10 PM
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-full bg-[#DCFCE7] px-2.5 py-0.5 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#166534]">
+                  <span>AI Closed</span>
+                </span>
+              </article>
+
+              <article className="rounded-lg border border-[#E2E8F0] bg-white p-3 flex items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-[14px] leading-[20px] font-semibold text-[#0F172A]">
+                    RD-SAN-0129 • Culvert Desilting
+                  </h3>
+                  <p className="text-[12px] leading-[16px] font-normal text-[#475569]">
+                    Miraj Rural • 24 Dec, 11:20 AM
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-full bg-[#DBEAFE] px-2.5 py-0.5 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#1E40AF]">
+                  <span>BDO Verified</span>
+                </span>
+              </article>
+
+              <article className="rounded-lg border border-[#E2E8F0] bg-white p-3 flex items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-[14px] leading-[20px] font-semibold text-[#0F172A]">
+                    RD-SAN-0124 • Shoulder Repair
+                  </h3>
+                  <p className="text-[12px] leading-[16px] font-normal text-[#475569]">
+                    Budhagaon (CT) • 22 Dec, 2:45 PM
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-full bg-[#DCFCE7] px-2.5 py-0.5 text-[12px] leading-[14px] tracking-[0.2px] font-semibold text-[#166534]">
+                  <span>AI Closed</span>
+                </span>
+              </article>
+            </div>
+          </section>
+
+          {/* Sign Out Action */}
+          <Link
+            to="/je/login"
+            className="w-full inline-flex items-center justify-center gap-2 rounded border border-[#DC2626] bg-white px-4 py-2.5 text-[12px] leading-[16px] tracking-[0.1px] font-medium text-[#DC2626]"
+          >
+            <span
+              className="material-symbols-outlined text-[18px]"
+              aria-hidden="true"
+            >
+              logout
+            </span>
+            <span>End Shift &amp; Sign Out</span>
+          </Link>
+        </main>
+
+        {/* Bottom Fixed Navigation Bar */}
+        <nav
+          aria-label="Field JE Navigation"
+          className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-white border-t border-[#E2E8F0] px-2 py-2 grid grid-cols-4 z-20"
+        >
+          <Link
+            to="/je/home"
+            className="flex flex-col items-center justify-center gap-0.5 text-[#475569]"
+          >
+            <span
+              className="material-symbols-outlined text-[22px]"
+              aria-hidden="true"
+            >
+              checklist
+            </span>
+            <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold">
+              Tasks
+            </span>
+          </Link>
+          <Link
+            to="/je/home"
+            className="flex flex-col items-center justify-center gap-0.5 text-[#475569]"
+          >
+            <span
+              className="material-symbols-outlined text-[22px]"
+              aria-hidden="true"
+            >
+              map
+            </span>
+            <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold">
+              Map
+            </span>
+          </Link>
+          <Link
+            to="/je/profile"
+            className="flex flex-col items-center justify-center gap-0.5 text-[#475569]"
+          >
+            <span
+              className="material-symbols-outlined text-[22px]"
+              aria-hidden="true"
+            >
+              history
+            </span>
+            <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold">
+              History
+            </span>
+          </Link>
+          <Link
+            to="/je/profile"
+            aria-current="page"
+            className="flex flex-col items-center justify-center gap-0.5 text-[#2563EB]"
+          >
+            <span
+              className="material-symbols-outlined text-[22px]"
+              style={FILL_ICON}
+              aria-hidden="true"
+            >
+              person
+            </span>
+            <span className="text-[12px] leading-[14px] tracking-[0.2px] font-semibold">
+              Profile
+            </span>
+          </Link>
+        </nav>
+      </div>
+    </div>
   );
 };

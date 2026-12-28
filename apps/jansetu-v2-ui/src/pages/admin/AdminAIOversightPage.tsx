@@ -1,207 +1,327 @@
-import React, { useMemo, useState } from "react";
-import { Cpu, Zap, ShieldCheck, AlertOctagon, Search, X } from "lucide-react";
-import { PageHeader, StatCard, StatusBadge } from "../../components/ui/Primitives";
-import { AI_AUDIT_LOGS, AIAuditLog } from "../../data/mockData";
+import { useState } from "react";
+import { AdminStitchLayout } from "./AdminStitchLayout";
 
-type StageFilter = "ALL" | AIAuditLog["stage"];
-type OutcomeFilter = "ALL" | AIAuditLog["outcome"];
+type ActionType = "AI FLAG" | "SOCIAL ESCALATION" | "AUTO-CLOSE" | "AUTO-ROUTE";
 
-const STAGE_FILTERS: { value: StageFilter; label: string }[] = [
-  { value: "ALL", label: "All Stages" },
-  { value: "REKOGNITION_GATE", label: "Rekognition" },
-  { value: "SEMANTIC_CACHE", label: "Cache" },
-  { value: "BEDROCK_CLAUDE", label: "Bedrock Claude" },
-  { value: "GEMINI_FAILOVER", label: "Gemini Failover" },
-  { value: "GIS_ROUTING", label: "GIS Routing" },
-  { value: "AUTO_TWEET_CHECK", label: "Auto-Tweet" },
+interface AuditRow {
+  timestamp: string;
+  type: ActionType;
+  target: string;
+  confidence: number;
+  actionTaken: string;
+  status: "COMPLETED" | "ESCALATED TO HEAD";
+}
+
+const AUDIT_ROWS: AuditRow[] = [
+  {
+    timestamp: "2025-03-14 14:32:08",
+    type: "AI FLAG",
+    target: "RD-SAN-0138 • RD_SAN_MIR",
+    confidence: 96,
+    actionTaken: "Flagged blurry after-photo & requested retake",
+    status: "COMPLETED",
+  },
+  {
+    timestamp: "2025-03-14 14:28:41",
+    type: "SOCIAL ESCALATION",
+    target: "PW-MIR-0892 • PWD_MIR_04",
+    confidence: 94,
+    actionTaken: "Detected X/Twitter complaint & routed to PWD Miraj",
+    status: "COMPLETED",
+  },
+  {
+    timestamp: "2025-03-14 14:19:15",
+    type: "AUTO-CLOSE",
+    target: "WS-KUP-0411 • WS_KUP_02",
+    confidence: 98,
+    actionTaken: "Verified geo-tagged repair photo & closed ticket",
+    status: "COMPLETED",
+  },
+  {
+    timestamp: "2025-03-14 14:11:03",
+    type: "AUTO-ROUTE",
+    target: "DR-WAL-0204 • DR_WAL_BLK",
+    confidence: 91,
+    actionTaken: "Auto-routed drainage complaint to Walwa Block",
+    status: "COMPLETED",
+  },
+  {
+    timestamp: "2025-03-14 13:54:29",
+    type: "AI FLAG",
+    target: "EL-SAN-0771 • EL_SAN_09",
+    confidence: 72,
+    actionTaken: "Detected GPS mismatch (>400m) on streetlight proof",
+    status: "ESCALATED TO HEAD",
+  },
+  {
+    timestamp: "2025-03-14 13:42:10",
+    type: "AUTO-CLOSE",
+    target: "RD-ISL-0519 • RD_ISL_01",
+    confidence: 97,
+    actionTaken: "Confirmed pothole resurfacing via before/after vision",
+    status: "COMPLETED",
+  },
+  {
+    timestamp: "2025-03-14 13:18:55",
+    type: "SOCIAL ESCALATION",
+    target: "SW-SAN-0302 • SW_SAN_03",
+    confidence: 89,
+    actionTaken: "Triaged viral Instagram reel on waste pileup to Ward 3",
+    status: "ESCALATED TO HEAD",
+  },
 ];
 
-const OUTCOME_FILTERS: { value: OutcomeFilter; label: string }[] = [
-  { value: "ALL", label: "All Outcomes" },
-  { value: "ROUTED", label: "Routed" },
-  { value: "FAILOVER_OK", label: "Failover OK" },
-  { value: "CACHE_HIT", label: "Cache Hit" },
-  { value: "FLAGGED", label: "Flagged" },
-  { value: "OVERRIDDEN", label: "Overridden" },
+const TYPE_BADGE_CLASS: Record<ActionType, string> = {
+  "AI FLAG": "bg-error-container/70 text-on-error-container",
+  "SOCIAL ESCALATION": "bg-primary-fixed text-on-primary-fixed-variant",
+  "AUTO-CLOSE": "bg-tertiary-fixed text-on-tertiary-fixed",
+  "AUTO-ROUTE": "bg-secondary-container text-on-secondary-container",
+};
+
+const FILTER_TABS: Array<{ id: "ALL" | ActionType; label: string }> = [
+  { id: "ALL", label: "All Autonomous Actions" },
+  { id: "AI FLAG", label: "Proof Flags" },
+  { id: "SOCIAL ESCALATION", label: "Social Media Escalations" },
+  { id: "AUTO-CLOSE", label: "Auto-Closures" },
+  { id: "AUTO-ROUTE", label: "Audit Log" },
 ];
 
-export const AdminAIOversightPage: React.FC = () => {
-  const [query, setQuery] = useState("");
-  const [stageFilter, setStageFilter] = useState<StageFilter>("ALL");
-  const [outcomeFilter, setOutcomeFilter] = useState<OutcomeFilter>("ALL");
+export function AdminAIOversightPage() {
+  const [filter, setFilter] = useState<"ALL" | ActionType>("ALL");
+  const [search, setSearch] = useState("");
 
-  const filteredLogs = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return AI_AUDIT_LOGS.filter((l) => {
-      if (stageFilter !== "ALL" && l.stage !== stageFilter) return false;
-      if (outcomeFilter !== "ALL" && l.outcome !== outcomeFilter) return false;
-      if (!q) return true;
-      return (
-        l.semanticId.toLowerCase().includes(q) ||
-        l.stage.toLowerCase().includes(q) ||
-        l.model.toLowerCase().includes(q) ||
-        l.prediction.toLowerCase().includes(q) ||
-        l.outcome.toLowerCase().includes(q)
-      );
-    });
-  }, [query, stageFilter, outcomeFilter]);
-
-  const hasFilters = query.trim().length > 0 || stageFilter !== "ALL" || outcomeFilter !== "ALL";
-
-  const clearFilters = () => {
-    setQuery("");
-    setStageFilter("ALL");
-    setOutcomeFilter("ALL");
-  };
+  const visibleRows = AUDIT_ROWS.filter((row) => {
+    const matchesTab = filter === "ALL" || row.type === filter;
+    const q = search.toLowerCase().trim();
+    const matchesQuery =
+      !q ||
+      `${row.timestamp} ${row.type} ${row.target} ${row.actionTaken} ${row.status}`
+        .toLowerCase()
+        .includes(q);
+    return matchesTab && matchesQuery;
+  });
 
   return (
-    <div>
-      <PageHeader
-        title="Agentic AI Oversight & Audit Log"
-        subtitle="Rekognition moderation gate, DynamoDB semantic cache, Bedrock Claude Haiku & Gemini 2.0 Flash failover telemetry."
-        badge={<StatusBadge variant="indigo" dot>Screen A6 · Live</StatusBadge>}
-      />
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <StatCard label="Primary Model" value="Claude 3 Haiku" hint="99.2% uptime" icon={Cpu} tone="blue" />
-        <StatCard label="Failover Rate" value="0.8%" delta="Gemini 2.0 Flash" trend="up" icon={Zap} tone="amber" />
-        <StatCard label="Cache Hit Rate" value="28.4%" hint="0ms LLM cost" icon={ShieldCheck} tone="emerald" />
-        <StatCard label="Flagged / Overrides" value={4} hint="last 24h" icon={AlertOctagon} tone="rose" />
-      </div>
-
-      <div className="saas-card overflow-hidden">
-        <div className="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div className="flex items-center gap-2 flex-wrap">
-            <h2 className="text-sm font-semibold text-ink">Immutable AI Decision Ledger</h2>
-            <StatusBadge variant="slate">{filteredLogs.length} events</StatusBadge>
+    <AdminStitchLayout
+      activeKey="ai-oversight"
+      aiLiveBadge
+      showStatePill={false}
+      breadcrumb={[
+        { label: "Admin", to: "/admin/dashboard" },
+        { label: "Agentic AI Monitor" },
+      ]}
+      statusPill={
+        <div className="hidden sm:flex items-center gap-2 rounded-full bg-tertiary-fixed/50 border border-tertiary-fixed-dim px-3 py-1 shrink-0">
+          <span className="h-1.5 w-1.5 rounded-full bg-tertiary" />
+          <span className="font-label-md text-label-md text-on-tertiary-fixed-variant whitespace-nowrap">
+            Autonomous Engine • v2.4 Active
+          </span>
+        </div>
+      }
+      headerSearch={{
+        placeholder: "Search ticket ID, office...",
+        value: search,
+        onChange: setSearch,
+        widthClass: "w-64",
+      }}
+    >
+      <main className="flex-1 p-4 sm:p-6 space-y-6 max-w-[1440px] w-full mx-auto">
+        {/* Subtle Top Banner */}
+        <div className="flex items-center justify-between gap-4 rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-tertiary" />
+            <p className="font-body-md text-body-md text-on-surface-variant">
+              All legacy manual admin tasks (flagging, social media escalations, proof verification)
+              are now handled autonomously by Agentic AI. This dashboard is read-only oversight.
+            </p>
           </div>
-          <span className="text-xs text-ink-muted font-mono">JanSetuMasterTable · Audit Stream</span>
+          <span className="hidden lg:inline-flex items-center gap-1.5 rounded-full bg-surface-container-low px-2.5 py-1 font-label-mono text-label-mono text-on-surface-variant shrink-0">
+            <span className="material-symbols-outlined" style={{ fontSize: 14 }}>
+              lock
+            </span>
+            READ-ONLY
+          </span>
         </div>
 
-        <div className="p-3.5 sm:p-4 border-b border-line bg-canvas/50 space-y-3">
-          <div className="relative">
-            <Search className="w-4 h-4 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search by issue ID, model, stage, or prediction..."
-              className="saas-input pl-9 pr-8 w-full bg-white"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery("")}
-                aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
+        {/* 4 KPI Cards */}
+        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-5">
+            <div className="flex items-center justify-between">
+              <span className="font-label-md text-label-md text-on-surface-variant">
+                AI Flags Handled (30d)
+              </span>
+              <span className="material-symbols-outlined text-primary-container" style={{ fontSize: 18 }}>
+                flag
+              </span>
+            </div>
+            <div className="mt-3 flex items-baseline justify-between gap-2">
+              <span className="font-headline-lg text-headline-lg text-on-surface">38</span>
+              <span className="rounded-full bg-tertiary-fixed/60 px-2 py-0.5 font-label-md text-label-md text-on-tertiary-fixed-variant">
+                100% Auto
+              </span>
+            </div>
           </div>
 
-          <div className="flex flex-col gap-2">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-medium text-ink-muted mr-1">Stage:</span>
-              {STAGE_FILTERS.map((opt) => (
+          <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-5">
+            <div className="flex items-center justify-between">
+              <span className="font-label-md text-label-md text-on-surface-variant">
+                Social Escalations Routed
+              </span>
+              <span className="material-symbols-outlined text-primary-container" style={{ fontSize: 18 }}>
+                share
+              </span>
+            </div>
+            <div className="mt-3 flex items-baseline justify-between gap-2">
+              <span className="font-headline-lg text-headline-lg text-on-surface">19</span>
+              <span className="rounded-full bg-primary-fixed px-2 py-0.5 font-label-md text-label-md text-on-primary-fixed-variant">
+                Avg 1.4m
+              </span>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-5">
+            <div className="flex items-center justify-between">
+              <span className="font-label-md text-label-md text-on-surface-variant">
+                Auto-Verified Closures
+              </span>
+              <span className="material-symbols-outlined text-tertiary" style={{ fontSize: 18 }}>
+                verified
+              </span>
+            </div>
+            <div className="mt-3 flex items-baseline justify-between gap-2">
+              <span className="font-headline-lg text-headline-lg text-on-surface">86%</span>
+              <span className="rounded-full bg-tertiary-fixed/60 px-2 py-0.5 font-label-md text-label-md text-on-tertiary-fixed-variant">
+                +4.2% vs last mo
+              </span>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-5">
+            <div className="flex items-center justify-between">
+              <span className="font-label-md text-label-md text-on-surface-variant">
+                Human Overrides Needed
+              </span>
+              <span className="material-symbols-outlined text-on-surface-variant" style={{ fontSize: 18 }}>
+                supervisor_account
+              </span>
+            </div>
+            <div className="mt-3 flex items-baseline justify-between gap-2">
+              <span className="font-headline-lg text-headline-lg text-on-surface">
+                2 <span className="font-body-lg text-body-lg text-on-surface-variant">(0.4%)</span>
+              </span>
+              <span className="rounded-full bg-surface-container-low px-2 py-0.5 font-label-md text-label-md text-on-surface-variant">
+                Nominal
+              </span>
+            </div>
+          </div>
+        </section>
+
+        {/* Filter Tabs + Live Audit Table */}
+        <section className="rounded-xl border border-outline-variant bg-surface-container-lowest overflow-hidden">
+          {/* Underline Filter Tabs */}
+          <div className="flex items-center justify-between border-b border-outline-variant px-4 sm:px-6 pt-3 gap-4">
+            <div className="flex items-center gap-4 sm:gap-6 overflow-x-auto max-w-full">
+              {FILTER_TABS.map((tab) => (
                 <button
-                  key={opt.value}
+                  key={tab.id}
                   type="button"
-                  onClick={() => setStageFilter(opt.value)}
-                  className={`px-2.5 py-1 rounded-full text-xs font-medium border whitespace-nowrap transition ${
-                    stageFilter === opt.value
-                      ? "bg-primary text-white border-primary"
-                      : "bg-white text-ink-variant border-line hover:bg-canvas"
+                  onClick={() => setFilter(tab.id)}
+                  className={`border-b-2 pb-3 font-label-lg text-label-lg transition-colors whitespace-nowrap ${
+                    filter === tab.id
+                      ? "border-primary-container text-primary-container"
+                      : "border-transparent text-on-surface-variant hover:text-on-surface"
                   }`}
                 >
-                  {opt.label}
+                  {tab.label}
                 </button>
               ))}
             </div>
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-medium text-ink-muted mr-1">Outcome:</span>
-              {OUTCOME_FILTERS.map((opt) => (
-                <button
-                  key={opt.value}
-                  type="button"
-                  onClick={() => setOutcomeFilter(opt.value)}
-                  className={`px-2.5 py-1 rounded-full text-xs font-medium border whitespace-nowrap transition ${
-                    outcomeFilter === opt.value
-                      ? "bg-indigo-600 text-white border-indigo-600"
-                      : "bg-white text-ink-variant border-line hover:bg-canvas"
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
+            <div className="hidden md:flex items-center gap-2 pb-3 font-label-md text-label-md text-on-surface-variant shrink-0">
+              <span className="h-2 w-2 rounded-full bg-tertiary" />
+              Live Stream
             </div>
           </div>
-        </div>
 
-        {filteredLogs.length === 0 ? (
-          <div className="p-10 text-center space-y-3">
-            <div className="w-11 h-11 rounded-full bg-surface-sidebar text-ink-muted mx-auto flex items-center justify-center">
-              <Cpu className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="text-sm font-semibold text-ink">No audit events match your filters</h3>
-              <p className="text-xs text-ink-muted mt-1">
-                Try clearing the search query or selecting a different stage or outcome.
-              </p>
-            </div>
-            {hasFilters && (
-              <button type="button" onClick={clearFilters} className="saas-btn-secondary mx-auto">
-                Clear Filters
-              </button>
-            )}
-          </div>
-        ) : (
+          {/* Read-Only Live Audit Table */}
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[780px] text-left border-collapse text-sm">
+            <table className="w-full min-w-[920px] text-left border-collapse">
               <thead>
-                <tr className="bg-canvas text-[11px] uppercase tracking-wider text-ink-muted border-b border-line whitespace-nowrap">
-                  <th className="px-4 sm:px-5 py-3">Time</th>
-                  <th className="px-4 py-3">Issue ID</th>
-                  <th className="px-4 py-3">Stage / Model</th>
-                  <th className="px-4 py-3">Prediction</th>
-                  <th className="px-4 py-3 text-right">Latency</th>
-                  <th className="px-4 py-3 text-right">Conf</th>
-                  <th className="px-4 py-3">Outcome</th>
+                <tr className="border-b border-outline-variant bg-surface-container-low/60">
+                  <th className="px-6 py-3 font-label-md text-label-md text-on-surface-variant">
+                    Timestamp
+                  </th>
+                  <th className="px-6 py-3 font-label-md text-label-md text-on-surface-variant">
+                    Action Type
+                  </th>
+                  <th className="px-6 py-3 font-label-md text-label-md text-on-surface-variant">
+                    Target Issue &amp; Office
+                  </th>
+                  <th className="px-6 py-3 font-label-md text-label-md text-on-surface-variant">
+                    AI Confidence Score
+                  </th>
+                  <th className="px-6 py-3 font-label-md text-label-md text-on-surface-variant">
+                    Autonomous Action Taken
+                  </th>
+                  <th className="px-6 py-3 font-label-md text-label-md text-on-surface-variant text-right">
+                    Status
+                  </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-line-subtle">
-                {filteredLogs.map((l) => (
-                  <tr key={l.id} className="hover:bg-canvas">
-                    <td className="px-4 sm:px-5 py-3 font-mono text-xs text-ink-muted whitespace-nowrap">{l.timestamp}</td>
-                    <td className="px-4 py-3 whitespace-nowrap"><span className="mono-id">{l.semanticId}</span></td>
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      <div className="font-mono text-xs font-medium text-ink">{l.stage}</div>
-                      <div className="text-[11px] text-ink-muted">{l.model}</div>
+              <tbody className="divide-y divide-outline-variant">
+                {visibleRows.map((row) => (
+                  <tr
+                    key={`${row.timestamp}-${row.target}`}
+                    className="hover:bg-surface-container-low/50 transition-colors"
+                  >
+                    <td className="whitespace-nowrap px-6 py-4 font-label-mono text-label-mono text-on-surface-variant">
+                      {row.timestamp}
                     </td>
-                    <td className="px-4 py-3 text-xs text-ink-variant max-w-xs truncate">{l.prediction}</td>
-                    <td className="px-4 py-3 text-right font-mono text-xs tabular-nums whitespace-nowrap">{l.latencyMs}ms</td>
-                    <td className="px-4 py-3 text-right font-mono text-xs tabular-nums whitespace-nowrap">{l.confidence}%</td>
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      <StatusBadge
-                        variant={
-                          l.outcome === "FLAGGED"
-                            ? "rose"
-                            : l.outcome === "FAILOVER_OK"
-                              ? "amber"
-                              : l.outcome === "OVERRIDDEN"
-                                ? "indigo"
-                                : "emerald"
-                        }
+                    <td className="whitespace-nowrap px-6 py-4">
+                      <span
+                        className={`inline-flex items-center rounded-full px-2.5 py-0.5 font-label-mono text-label-mono ${TYPE_BADGE_CLASS[row.type]}`}
                       >
-                        {l.outcome}
-                      </StatusBadge>
+                        {row.type}
+                      </span>
+                    </td>
+                    <td className="whitespace-nowrap px-6 py-4 font-label-mono text-label-mono text-on-surface">
+                      {row.target}
+                    </td>
+                    <td className="whitespace-nowrap px-6 py-4">
+                      <div className="flex items-center gap-2.5">
+                        <span className="w-9 font-label-mono text-label-mono text-on-surface">
+                          {row.confidence}%
+                        </span>
+                        <div className="h-1.5 w-20 overflow-hidden rounded-full bg-surface-container-high">
+                          <div
+                            className={`h-full rounded-full ${
+                              row.confidence >= 85 ? "bg-tertiary" : "bg-error"
+                            }`}
+                            style={{ width: `${row.confidence}%` }}
+                          />
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 font-body-md text-body-md text-on-surface">
+                      {row.actionTaken}
+                    </td>
+                    <td className="whitespace-nowrap px-6 py-4 text-right">
+                      {row.status === "COMPLETED" ? (
+                        <span className="inline-flex items-center rounded-full bg-tertiary-fixed px-2.5 py-0.5 font-label-md text-label-md text-on-tertiary-fixed">
+                          COMPLETED
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center rounded-full bg-error-container px-2.5 py-0.5 font-label-md text-label-md text-on-error-container">
+                          ESCALATED TO HEAD
+                        </span>
+                      )}
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        )}
-      </div>
-    </div>
+        </section>
+      </main>
+    </AdminStitchLayout>
   );
-};
+}

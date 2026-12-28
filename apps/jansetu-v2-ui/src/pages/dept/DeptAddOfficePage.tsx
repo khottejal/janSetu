@@ -1,325 +1,442 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, AlertCircle, CheckCircle2, MapPin, ShieldCheck } from "lucide-react";
-import { PageHeader, StatusBadge } from "../../components/ui/Primitives";
+import { DeptStitchLayout } from "./DeptStitchLayout";
 
-const SCOPE_OPTIONS = [
-  "Potholes",
-  "Road Cave-in",
-  "Footpath Repair",
-  "Culverts & Bridges",
-  "Stormwater Drain",
-  "Highway Service Rd",
-  "Speed Breakers",
-  "Manhole Covers",
+const ALL_CATEGORIES = [
+  { id: "potholes", label: "Potholes & Road Patching", short: "Potholes" },
+  { id: "drainage", label: "Drainage & Culvert Blockage", short: "Drainage & Culverts" },
+  { id: "road-surface", label: "Road Surface / Resurfacing", short: "Road Surface" },
+  { id: "streetlights", label: "Streetlight & Pole Maintenance", short: "Streetlights" },
+  { id: "water", label: "Water Pipeline Leakage", short: "Water Pipeline" },
+  { id: "footpath", label: "Footpath & Sidewalk Repair", short: "Footpath Repair" },
+  { id: "sanitation", label: "Illegal Dumping / Sanitation", short: "Sanitation" },
+  { id: "signage", label: "Traffic Signage & Speed Breakers", short: "Traffic Signage" },
 ];
 
 export const DeptAddOfficePage: React.FC = () => {
   const navigate = useNavigate();
-  const [officeName, setOfficeName] = useState("");
-  const [officeCode, setOfficeCode] = useState("");
-  const [officeType, setOfficeType] = useState("WARD_OFFICE");
-  const [zone, setZone] = useState("");
-  const [coverageArea, setCoverageArea] = useState("");
-  const [headName, setHeadName] = useState("");
-  const [headEmail, setHeadEmail] = useState("");
-  const [headPhone, setHeadPhone] = useState("");
-  const [selectedScopes, setSelectedScopes] = useState<string[]>([
-    "Potholes",
-    "Footpath Repair",
+  const [areaType, setAreaType] = useState<"Urban" | "Rural" | "Both">("Both");
+  const [villages, setVillages] = useState<string[]>([
+    "Budhagaon",
+    "Kupwad",
+    "Miraj Rural",
+    "Bamni",
   ]);
-  const [codeError, setCodeError] = useState<string | null>(null);
-  const [formError, setFormError] = useState<string | null>(null);
-  const [savedOffice, setSavedOffice] = useState<{ name: string; code: string } | null>(null);
+  const [villageInput, setVillageInput] = useState("");
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([
+    "potholes",
+    "drainage",
+    "road-surface",
+    "streetlights",
+  ]);
+  const [popoverOpen, setPopoverOpen] = useState(true);
+  const [issueQuery, setIssueQuery] = useState("");
+  const [otpSent, setOtpSent] = useState(false);
 
-  const toggleScope = (scope: string) =>
-    setSelectedScopes((prev) =>
-      prev.includes(scope) ? prev.filter((s) => s !== scope) : [...prev, scope]
+  const handleAddVillage = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter" && villageInput.trim()) {
+      e.preventDefault();
+      const val = villageInput.trim();
+      if (!villages.includes(val)) {
+        setVillages((prev) => [...prev, val]);
+      }
+      setVillageInput("");
+    }
+  };
+
+  const toggleCategory = (id: string) => {
+    setSelectedCategories((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
-
-  const validateOfficeCode = (raw: string): string | null => {
-    const trimmed = raw.trim();
-    if (!trimmed) return "Office Code is required.";
-    if (/^OFFICE#/i.test(trimmed)) {
-      return 'Do not include the "OFFICE#" prefix. Enter only the bare code (e.g., MUM_RC).';
-    }
-    if (!/^[A-Z0-9_]+$/i.test(trimmed)) {
-      return "Use only letters, numbers, and underscores (e.g., MUM_RC).";
-    }
-    return null;
   };
 
-  const handleCodeChange = (value: string) => {
-    setOfficeCode(value);
-    if (codeError) {
-      setCodeError(validateOfficeCode(value));
-    }
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setFormError(null);
-
-    const codeValidationError = validateOfficeCode(officeCode);
-    if (codeValidationError) {
-      setCodeError(codeValidationError);
-      setFormError("Please fix the highlighted Office Code before submitting.");
-      return;
-    }
-
-    if (!officeName.trim() || !headName.trim() || !headEmail.trim() || !headPhone.trim()) {
-      setFormError("Please fill in all required fields marked with *.");
-      return;
-    }
-
-    const normalizedCode = officeCode.trim().toUpperCase();
-    setCodeError(null);
-    setSavedOffice({ name: officeName.trim(), code: normalizedCode });
-  };
-
-  const handleReset = () => {
-    setOfficeName("");
-    setOfficeCode("");
-    setOfficeType("WARD_OFFICE");
-    setZone("");
-    setCoverageArea("");
-    setHeadName("");
-    setHeadEmail("");
-    setHeadPhone("");
-    setSelectedScopes(["Potholes", "Footpath Repair"]);
-    setCodeError(null);
-    setFormError(null);
-    setSavedOffice(null);
-  };
+  const filteredCategories = ALL_CATEGORIES.filter((c) =>
+    c.label.toLowerCase().includes(issueQuery.toLowerCase())
+  );
 
   return (
-    <div className="max-w-4xl">
-      <button
-        type="button"
-        onClick={() => navigate("/dept/offices")}
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink mb-3"
-      >
-        <ArrowLeft className="w-3.5 h-3.5" /> Back to Offices Directory
-      </button>
+    <DeptStitchLayout
+      activeNav="add-office"
+      breadcrumbParent="Offices & Heads"
+      breadcrumbParentTo="/dept/offices"
+      breadcrumbCurrent="Add New Office"
+      districtPill="Maharashtra • Sangli District"
+      searchPlaceholder="Search offices, heads, IDs..."
+    >
+      <main className="flex-1 px-4 sm:px-6 py-6 sm:py-8 min-w-0">
+        <div className="max-w-[920px] mx-auto flex flex-col gap-5">
+          {/* Page Header & Step Bar */}
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="font-headline-md text-headline-md text-on-surface">
+                  Add New Office &amp; Issue Scope
+                </h1>
+                <p className="font-body-md text-body-md text-on-surface-variant mt-0.5">
+                  Configure department jurisdiction, issue categories, and onboard the Office Head.
+                </p>
+              </div>
+            </div>
 
-      <PageHeader
-        title="Add New Office & Issue Scope"
-        subtitle="Provision a new subordinate office, appoint its Office Head, and bind GIS routing scopes."
-        badge={<StatusBadge variant="blue">Screen 4</StatusBadge>}
-      />
-
-      {savedOffice && (
-        <div
-          role="status"
-          className="mb-5 p-4 rounded-xl bg-success-soft border border-success-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm text-success-dark"
-        >
-          <div className="flex items-start gap-2.5">
-            <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
-            <div>
-              <div className="font-semibold">Office provisioned successfully</div>
-              <div className="text-xs mt-0.5">
-                {savedOffice.name} (<span className="font-mono">{savedOffice.code}</span>) saved in draft mode. Invite queued for Office Head.
+            <div className="bg-surface-container-lowest border border-outline-variant rounded-xl px-4 sm:px-5 py-3 flex items-center justify-between gap-2 overflow-x-auto">
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-md text-label-md">
+                  1
+                </span>
+                <span className="font-label-lg text-label-lg text-on-surface">
+                  1. Office Details
+                </span>
+              </div>
+              <div className="h-px flex-1 bg-primary-container/40 min-w-[24px]" />
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-md text-label-md">
+                  2
+                </span>
+                <span className="font-label-lg text-label-lg text-primary-container font-semibold">
+                  2. Issue Categories
+                </span>
+              </div>
+              <div className="h-px flex-1 bg-outline-variant min-w-[24px]" />
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="w-6 h-6 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-label-md text-label-md">
+                  3
+                </span>
+                <span className="font-label-lg text-label-lg text-on-surface-variant">
+                  3. Office Head Details
+                </span>
+              </div>
+              <div className="h-px flex-1 bg-outline-variant min-w-[24px]" />
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="w-6 h-6 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-label-md text-label-md">
+                  4
+                </span>
+                <span className="font-label-lg text-label-lg text-on-surface-variant">
+                  4. Send Invite
+                </span>
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-2 shrink-0 flex-wrap">
-            <button type="button" onClick={handleReset} className="saas-btn-secondary">
-              Add Another
-            </button>
+
+          {/* Card 1: Department / Office Details */}
+          <section className="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 sm:p-6">
+            <h2 className="font-headline-sm text-headline-sm text-on-surface mb-4">
+              1. Department / Office Details
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block font-label-lg text-label-lg text-on-surface mb-1.5">
+                  State
+                </label>
+                <select
+                  defaultValue="Maharashtra"
+                  className="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed"
+                >
+                  <option>Maharashtra</option>
+                  <option>Karnataka</option>
+                  <option>Gujarat</option>
+                </select>
+              </div>
+              <div>
+                <label className="block font-label-lg text-label-lg text-on-surface mb-1.5">
+                  District
+                </label>
+                <select
+                  defaultValue="Sangli"
+                  className="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed"
+                >
+                  <option>Sangli</option>
+                  <option>Kolhapur</option>
+                  <option>Satara</option>
+                  <option>Pune</option>
+                </select>
+              </div>
+              <div>
+                <label className="block font-label-lg text-label-lg text-on-surface mb-1.5">
+                  Department Name
+                </label>
+                <input
+                  type="text"
+                  defaultValue="Public Works & Rural Roads"
+                  className="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed"
+                />
+              </div>
+              <div>
+                <label className="block font-label-lg text-label-lg text-on-surface mb-1.5">
+                  Area Type
+                </label>
+                <div className="grid grid-cols-3 p-1 bg-surface-container-low border border-outline-variant rounded-lg">
+                  {(["Urban", "Rural", "Both"] as const).map((type) => (
+                    <button
+                      key={type}
+                      type="button"
+                      onClick={() => setAreaType(type)}
+                      className={`py-1.5 rounded-md font-label-lg text-label-lg transition-colors ${
+                        areaType === type
+                          ? "bg-primary-container text-on-primary"
+                          : "text-on-surface-variant hover:text-on-surface"
+                      }`}
+                    >
+                      {type}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="md:col-span-2">
+                <label className="block font-label-lg text-label-lg text-on-surface mb-1.5">
+                  Villages / Jurisdiction
+                </label>
+                <div className="flex flex-wrap items-center gap-2 px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg focus-within:border-primary-container focus-within:ring-2 focus-within:ring-primary-fixed">
+                  {villages.map((v) => (
+                    <span
+                      key={v}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-fixed font-label-md text-label-md"
+                    >
+                      {v}
+                      <button
+                        type="button"
+                        onClick={() => setVillages((prev) => prev.filter((item) => item !== v))}
+                        className="hover:text-error leading-none"
+                      >
+                        ×
+                      </button>
+                    </span>
+                  ))}
+                  <input
+                    type="text"
+                    value={villageInput}
+                    onChange={(e) => setVillageInput(e.target.value)}
+                    onKeyDown={handleAddVillage}
+                    placeholder="+ Add village..."
+                    className="flex-1 min-w-[140px] border-0 p-0 bg-transparent font-body-md text-body-md text-on-surface placeholder:text-outline focus:ring-0 focus:outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Card 2: Issue Categories Handled by This Office */}
+          <section className="bg-surface-container-lowest border border-primary-container ring-4 ring-primary-fixed/60 rounded-xl p-5 sm:p-6 relative">
+            <h2 className="font-headline-sm text-headline-sm text-on-surface mb-4">
+              2. Issue Categories Handled by This Office
+            </h2>
+
+            <div
+              onClick={() => setPopoverOpen((v) => !v)}
+              className="flex items-center justify-between gap-3 px-3.5 py-2.5 bg-surface-container-lowest border border-primary-container rounded-lg cursor-pointer"
+            >
+              <div className="flex flex-wrap items-center gap-2 min-w-0">
+                <span className="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-md text-label-md shrink-0 tabular-nums">
+                  {selectedCategories.length} selected
+                </span>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {selectedCategories.map((id) => {
+                    const cat = ALL_CATEGORIES.find((c) => c.id === id);
+                    if (!cat) return null;
+                    return (
+                      <span
+                        key={id}
+                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-fixed/50 text-on-primary-fixed-variant font-label-md text-label-md"
+                      >
+                        {cat.short}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleCategory(id);
+                          }}
+                          className="hover:text-error leading-none"
+                        >
+                          ×
+                        </button>
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
+              <span className="material-symbols-outlined text-on-surface-variant shrink-0">
+                {popoverOpen ? "expand_less" : "expand_more"}
+              </span>
+            </div>
+
+            {popoverOpen && (
+              <div className="mt-2 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0_12px_32px_-4px_rgba(15,23,42,0.08),0_4px_12px_-2px_rgba(15,23,42,0.04)] overflow-hidden">
+                <div className="p-3 border-b border-outline-variant space-y-2.5">
+                  <div className="relative">
+                    <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">
+                      search
+                    </span>
+                    <input
+                      type="text"
+                      value={issueQuery}
+                      onChange={(e) => setIssueQuery(e.target.value)}
+                      placeholder="Search issue categories..."
+                      className="w-full pl-9 pr-3 py-1.5 bg-surface-container-low border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between px-1">
+                    <span className="font-label-md text-label-md text-on-surface-variant">
+                      Available Categories (8)
+                    </span>
+                    <div className="flex items-center gap-3 font-label-md text-label-md">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedCategories(ALL_CATEGORIES.map((c) => c.id))}
+                        className="text-primary-container hover:underline"
+                      >
+                        Select all
+                      </button>
+                      <span className="text-outline-variant">|</span>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedCategories([])}
+                        className="text-on-surface-variant hover:text-on-surface"
+                      >
+                        Clear
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="max-h-64 overflow-y-auto divide-y divide-surface-container">
+                  {filteredCategories.map((cat) => (
+                    <label
+                      key={cat.id}
+                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-low cursor-pointer"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={selectedCategories.includes(cat.id)}
+                        onChange={() => toggleCategory(cat.id)}
+                        className="w-4 h-4 rounded border-outline-variant text-primary-container focus:ring-primary-fixed"
+                      />
+                      <span className="font-body-md text-body-md text-on-surface">{cat.label}</span>
+                    </label>
+                  ))}
+                </div>
+
+                <div className="p-3 bg-surface-container-low border-t border-outline-variant">
+                  <button
+                    type="button"
+                    onClick={() => setPopoverOpen(false)}
+                    className="w-full py-2 px-4 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors"
+                  >
+                    Apply Selection
+                  </button>
+                </div>
+              </div>
+            )}
+          </section>
+
+          {/* Card 3: Office Head Details */}
+          <section className="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 sm:p-6">
+            <h2 className="font-headline-sm text-headline-sm text-on-surface mb-4">
+              3. Office Head Details
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block font-label-lg text-label-lg text-on-surface mb-1.5">
+                  Full Name
+                </label>
+                <input
+                  type="text"
+                  defaultValue="Pravin Shinde"
+                  className="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed"
+                />
+              </div>
+              <div>
+                <label className="block font-label-lg text-label-lg text-on-surface mb-1.5">
+                  Designation
+                </label>
+                <input
+                  type="text"
+                  defaultValue="Block Development Officer (BDO)"
+                  className="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed"
+                />
+              </div>
+              <div>
+                <label className="block font-label-lg text-label-lg text-on-surface mb-1.5">
+                  Government Employee / AIS ID
+                </label>
+                <input
+                  type="text"
+                  defaultValue="MH-IAS-2019-0428"
+                  className="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-label-mono text-label-mono text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed"
+                />
+              </div>
+              <div>
+                <label className="block font-label-lg text-label-lg text-on-surface mb-1.5">
+                  Mobile Number
+                </label>
+                <input
+                  type="tel"
+                  defaultValue="+91 98220 45123"
+                  className="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block font-label-lg text-label-lg text-on-surface mb-1.5">
+                  Official Email
+                </label>
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                  <input
+                    type="email"
+                    defaultValue="pravin.shinde@gov.in"
+                    className="flex-1 min-w-0 px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOtpSent(true);
+                      window.setTimeout(() => setOtpSent(false), 2500);
+                    }}
+                    className={`px-4 py-2 rounded-lg text-on-primary font-label-lg text-label-lg transition-colors shrink-0 ${
+                      otpSent ? "bg-tertiary" : "bg-primary-container hover:bg-primary"
+                    }`}
+                  >
+                    {otpSent ? "OTP Sent" : "Send OTP"}
+                  </button>
+                </div>
+                <p className="font-body-sm text-body-sm text-on-surface-variant mt-1.5">
+                  Must end in .gov.in or .nic.in
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Info Banner */}
+          <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary-fixed/40 border border-primary-fixed-dim text-on-primary-fixed-variant">
+            <span
+              className="material-symbols-outlined shrink-0"
+              style={{ fontVariationSettings: "'FILL' 1" }}
+            >
+              info
+            </span>
+            <p className="font-body-md text-body-md">
+              Ward allocation and Field JE onboarding will be completed by the Office Head upon
+              first login.
+            </p>
+          </div>
+
+          {/* Footer Bar */}
+          <div className="flex flex-wrap items-center justify-end gap-3 pt-2 pb-6">
             <button
               type="button"
               onClick={() => navigate("/dept/offices")}
-              className="saas-btn-primary"
+              className="px-5 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-colors"
             >
-              Return to Offices Directory
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate("/dept/offices/RD_SAN_MIR")}
+              className="px-5 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors flex items-center gap-2"
+            >
+              <span className="material-symbols-outlined text-[18px]">send</span>
+              <span>Create Office &amp; Send Invite</span>
             </button>
           </div>
         </div>
-      )}
-
-      {formError && (
-        <div
-          role="alert"
-          className="mb-5 p-3.5 rounded-xl bg-danger-soft border border-danger-border flex items-center gap-2.5 text-sm text-danger-dark"
-        >
-          <AlertCircle className="w-4 h-4 shrink-0" />
-          <span>{formError}</span>
-        </div>
-      )}
-
-      <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-        <div className="saas-card p-4 sm:p-6 space-y-4">
-          <h2 className="text-sm font-semibold text-ink border-b border-line pb-3">
-            1. Office Identity & Jurisdiction
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-medium text-ink-variant mb-1.5">
-                Office Name *
-              </label>
-              <input
-                value={officeName}
-                onChange={(e) => setOfficeName(e.target.value)}
-                className="saas-input"
-                placeholder="e.g., Borivali R-Central Ward Office"
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-ink-variant mb-1.5">
-                Office Code (No OFFICE# prefix) *
-              </label>
-              <input
-                value={officeCode}
-                onChange={(e) => handleCodeChange(e.target.value)}
-                className={`saas-input font-mono ${codeError ? "border-danger focus:ring-danger/20" : ""}`}
-                placeholder="e.g., MUM_RC"
-                required
-              />
-              {codeError && (
-                <p className="text-xs text-danger mt-1">{codeError}</p>
-              )}
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-ink-variant mb-1.5">
-                Office Type
-              </label>
-              <select
-                value={officeType}
-                onChange={(e) => setOfficeType(e.target.value)}
-                className="saas-input"
-              >
-                <option value="WARD_OFFICE">WARD_OFFICE</option>
-                <option value="DIVISIONAL_PWD">DIVISIONAL_PWD</option>
-                <option value="NHAI_PIU">NHAI_PIU</option>
-                <option value="DISCOM_SUB">DISCOM_SUB</option>
-                <option value="GRAM_PANCHAYAT">GRAM_PANCHAYAT</option>
-              </select>
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-ink-variant mb-1.5">
-                Zone / Sub-District
-              </label>
-              <input
-                value={zone}
-                onChange={(e) => setZone(e.target.value)}
-                className="saas-input"
-                placeholder="e.g., Zone VII (Western North)"
-              />
-            </div>
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-ink-variant mb-1.5">
-              Coverage Description & GeoJSON Polygon Tag
-            </label>
-            <div className="relative">
-              <MapPin className="w-4 h-4 text-ink-muted absolute left-3 top-3" />
-              <textarea
-                rows={2}
-                value={coverageArea}
-                onChange={(e) => setCoverageArea(e.target.value)}
-                className="saas-input pl-9"
-                placeholder="Borivali West, IC Colony, Gorai Link Road..."
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="saas-card p-4 sm:p-6 space-y-4">
-          <h2 className="text-sm font-semibold text-ink border-b border-line pb-3">
-            2. Appoint Office Head (Dual-Target Alert Recipient)
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label className="block text-xs font-medium text-ink-variant mb-1.5">
-                Full Name *
-              </label>
-              <input
-                value={headName}
-                onChange={(e) => setHeadName(e.target.value)}
-                className="saas-input"
-                placeholder="e.g., Sanjay Deshpande"
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-ink-variant mb-1.5">
-                Official Email *
-              </label>
-              <input
-                type="email"
-                value={headEmail}
-                onChange={(e) => setHeadEmail(e.target.value)}
-                className="saas-input"
-                placeholder="s.deshpande@jansetu.gov.in"
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-ink-variant mb-1.5">
-                Mobile Number *
-              </label>
-              <input
-                value={headPhone}
-                onChange={(e) => setHeadPhone(e.target.value)}
-                className="saas-input"
-                placeholder="+91 98XXX XXXXX"
-                required
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="saas-card p-4 sm:p-6 space-y-4">
-          <div className="flex items-center justify-between gap-2 flex-wrap border-b border-line pb-3">
-            <h2 className="text-sm font-semibold text-ink">
-              3. Issue Scope & AI Asset Routing Tags
-            </h2>
-            <span className="text-xs text-ink-muted whitespace-nowrap">
-              {selectedScopes.length} selected
-            </span>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {SCOPE_OPTIONS.map((scope) => {
-              const active = selectedScopes.includes(scope);
-              return (
-                <button
-                  type="button"
-                  key={scope}
-                  onClick={() => toggleScope(scope)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
-                    active
-                      ? "bg-primary text-white border-primary"
-                      : "bg-white text-ink-variant border-line hover:bg-canvas"
-                  }`}
-                >
-                  {scope}
-                </button>
-              );
-            })}
-          </div>
-          <div className="p-3.5 rounded-lg bg-primary-soft border border-blue-200 flex items-start gap-2.5 text-xs text-primary-dark">
-            <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
-            <span>
-              In-memory `@turf/turf` routing will automatically assign matching citizen issues to
-              this office and notify both the Department Head and Office Head on intake.
-            </span>
-          </div>
-        </div>
-
-        <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3">
-          <button
-            type="button"
-            onClick={() => navigate("/dept/offices")}
-            className="saas-btn-secondary w-full sm:w-auto justify-center"
-          >
-            Cancel
-          </button>
-          <button type="submit" className="saas-btn-primary w-full sm:w-auto justify-center">
-            Create Office & Send Invite
-          </button>
-        </div>
-      </form>
-    </div>
+      </main>
+    </DeptStitchLayout>
   );
 };

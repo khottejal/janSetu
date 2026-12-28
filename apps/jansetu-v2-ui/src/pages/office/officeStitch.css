@@ -1,0 +1,139 @@
+/* Scoped exact Stitch Office Ops Portal design tokens (from office_*.html) */
+.office-stitch-root {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: #f5f7fa;
+  color: #0f172a;
+}
+
+/* Colors */
+.office-stitch-root .bg-primary { background-color: #2563eb; }
+.office-stitch-root .text-primary { color: #2563eb; }
+.office-stitch-root .border-primary { border-color: #2563eb; }
+.office-stitch-root .focus\:border-primary:focus { border-color: #2563eb; }
+.office-stitch-root .focus\:ring-primary:focus { --tw-ring-color: #2563eb; }
+.office-stitch-root .focus-visible\:ring-primary:focus-visible { --tw-ring-color: #2563eb; }
+.office-stitch-root .text-on-primary { color: #ffffff; }
+.office-stitch-root .bg-on-primary { background-color: #ffffff; }
+.office-stitch-root .bg-primary-container { background-color: #dbeafe; }
+.office-stitch-root .bg-primary-container\/25 { background-color: rgb(219 234 254 / 0.25); }
+.office-stitch-root .hover\:bg-primary-container\/30:hover { background-color: rgb(219 234 254 / 0.3); }
+.office-stitch-root .text-on-primary-container { color: #1e40af; }
+
+.office-stitch-root .bg-secondary { background-color: #475569; }
+.office-stitch-root .text-on-secondary { color: #ffffff; }
+.office-stitch-root .bg-secondary-container { background-color: #f1f5f9; }
+.office-stitch-root .text-on-secondary-container { color: #334155; }
+
+.office-stitch-root .bg-sidebar { background-color: #ffffff; }
+.office-stitch-root .bg-sidebar\/90 { background-color: rgb(255 255 255 / 0.9); }
+.office-stitch-root .text-on-sidebar { color: #0f172a; }
+.office-stitch-root .hover\:text-on-sidebar:hover { color: #0f172a; }
+.office-stitch-root .text-sidebar-muted { color: #475569; }
+.office-stitch-root .bg-sidebar-hover { background-color: #f1f5f9; }
+.office-stitch-root .hover\:bg-sidebar-hover:hover { background-color: #f1f5f9; }
+.office-stitch-root .border-sidebar-hover { border-color: #f1f5f9; }
+
+.office-stitch-root .bg-success { background-color: #16a34a; }
+.office-stitch-root .text-success { color: #16a34a; }
+.office-stitch-root .border-success { border-color: #16a34a; }
+.office-stitch-root .text-on-success { color: #272727; }
+.office-stitch-root .bg-success-container { background-color: #dcfce7; }
+.office-stitch-root .text-on-success-container { color: #166534; }
+
+.office-stitch-root .bg-warning { background-color: #d97706; }
+.office-stitch-root .text-on-warning { color: #2a2a2a; }
+.office-stitch-root .bg-warning-container { background-color: #fef3c7; }
+.office-stitch-root .text-on-warning-container { color: #92400e; }
+
+.office-stitch-root .bg-error { background-color: #dc2626; }
+.office-stitch-root .text-error { color: #dc2626; }
+.office-stitch-root .border-error { border-color: #dc2626; }
+.office-stitch-root .text-on-error { color: #ffffff; }
+.office-stitch-root .bg-on-error { background-color: #ffffff; }
+.office-stitch-root .bg-error-container { background-color: #fee2e2; }
+.office-stitch-root .bg-error-container\/30 { background-color: rgb(254 226 226 / 0.3); }
+.office-stitch-root .bg-error-container\/40 { background-color: rgb(254 226 226 / 0.4); }
+.office-stitch-root .hover\:bg-error-container\/30:hover { background-color: rgb(254 226 226 / 0.3); }
+.office-stitch-root .text-on-error-container { color: #991b1b; }
+
+.office-stitch-root .bg-ai-info { background-color: #7c3aed; }
+.office-stitch-root .text-ai-info { color: #7c3aed; }
+.office-stitch-root .text-on-ai-info { color: #ffffff; }
+.office-stitch-root .bg-ai-info-container { background-color: #ede9fe; }
+.office-stitch-root .text-on-ai-info-container { color: #5b21b6; }
+
+.office-stitch-root .bg-background { background-color: #f5f7fa; }
+.office-stitch-root .text-on-background { color: #0f172a; }
+.office-stitch-root .bg-surface { background-color: #f5f7fa; }
+.office-stitch-root .bg-surface-container-lowest { background-color: #ffffff; }
+.office-stitch-root .focus\:bg-surface-container-lowest:focus { background-color: #ffffff; }
+.office-stitch-root .bg-surface-container-low { background-color: #f8fafc; }
+.office-stitch-root .hover\:bg-surface-container-low:hover { background-color: #f8fafc; }
+.office-stitch-root .bg-surface-container { background-color: #f1f5f9; }
+.office-stitch-root .bg-surface-container-high { background-color: #e2e8f0; }
+.office-stitch-root .bg-on-surface { background-color: #0f172a; }
+.office-stitch-root .text-on-surface { color: #0f172a; }
+.office-stitch-root .hover\:text-on-surface:hover { color: #0f172a; }
+.office-stitch-root .text-on-surface-variant { color: #475569; }
+.office-stitch-root .placeholder\:text-on-surface-variant::placeholder { color: #475569; }
+.office-stitch-root .bg-outline { background-color: #64748b; }
+.office-stitch-root .border-outline-variant { border-color: #e2e8f0; }
+.office-stitch-root .bg-outline-variant { background-color: #e2e8f0; }
+.office-stitch-root .divide-outline-variant > :not([hidden]) ~ :not([hidden]) { border-color: #e2e8f0; }
+
+/* Spacing tokens */
+.office-stitch-root .p-gutter-md { padding: 12px; }
+.office-stitch-root .p-gutter-lg { padding: 16px; }
+.office-stitch-root .p-gutter-xl { padding: 24px; }
+.office-stitch-root .px-gutter-xl { padding-left: 24px; padding-right: 24px; }
+.office-stitch-root .py-gutter-lg { padding-top: 16px; padding-bottom: 16px; }
+.office-stitch-root .pb-gutter-md { padding-bottom: 12px; }
+.office-stitch-root .pt-gutter-lg { padding-top: 16px; }
+.office-stitch-root .gap-gutter-sm { gap: 8px; }
+.office-stitch-root .gap-gutter-md { gap: 12px; }
+.office-stitch-root .gap-gutter-lg { gap: 16px; }
+.office-stitch-root .gap-gutter-xl { gap: 24px; }
+
+/* Responsive gutter overrides for compact phones while keeping exact desktop spacing */
+@media (max-width: 639px) {
+  .office-stitch-root .p-gutter-xl { padding: 16px; }
+  .office-stitch-root .px-gutter-xl { padding-left: 16px; padding-right: 16px; }
+  .office-stitch-root .gap-gutter-xl { gap: 16px; }
+}
+
+/* Font families */
+.office-stitch-root .font-display,
+.office-stitch-root .font-headline,
+.office-stitch-root .font-title,
+.office-stitch-root .font-body,
+.office-stitch-root .font-label {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+.office-stitch-root .font-mono {
+  font-family: "Source Code Pro", ui-monospace, monospace;
+}
+
+/* Exact Stitch Office type scale */
+.office-stitch-root .text-display-lg { font-size: 36px; line-height: 44px; letter-spacing: -0.5px; font-weight: 700; }
+.office-stitch-root .text-headline-lg { font-size: 24px; line-height: 32px; letter-spacing: -0.25px; font-weight: 700; }
+.office-stitch-root .text-headline-md { font-size: 20px; line-height: 28px; letter-spacing: -0.15px; font-weight: 600; }
+.office-stitch-root .text-title-lg { font-size: 16px; line-height: 24px; letter-spacing: 0px; font-weight: 600; }
+.office-stitch-root .text-title-md { font-size: 14px; line-height: 20px; letter-spacing: 0px; font-weight: 600; }
+.office-stitch-root .text-body-lg { font-size: 15px; line-height: 22px; letter-spacing: 0px; font-weight: 400; }
+.office-stitch-root .text-body-md { font-size: 14px; line-height: 20px; letter-spacing: 0px; font-weight: 400; }
+.office-stitch-root .text-body-sm { font-size: 12px; line-height: 16px; letter-spacing: 0px; font-weight: 400; }
+.office-stitch-root .text-label-lg { font-size: 14px; line-height: 20px; letter-spacing: 0px; font-weight: 500; }
+.office-stitch-root .text-label-md { font-size: 12px; line-height: 16px; letter-spacing: 0.1px; font-weight: 500; }
+.office-stitch-root .text-label-sm { font-size: 12px; line-height: 14px; letter-spacing: 0.2px; font-weight: 600; }
+.office-stitch-root .text-mono-md { font-size: 13px; line-height: 18px; letter-spacing: 0px; font-weight: 500; }
+.office-stitch-root .text-mono-sm { font-size: 12px; line-height: 16px; letter-spacing: 0.1px; font-weight: 500; }
+
+/* Border radius matching Stitch Office config */
+.office-stitch-root .rounded { border-radius: 8px; }
+.office-stitch-root .rounded-sm { border-radius: 6px; }
+.office-stitch-root .rounded-md { border-radius: 10px; }
+.office-stitch-root .rounded-lg { border-radius: 12px; }
+.office-stitch-root .rounded-xl { border-radius: 16px; }
+
+/* Transition */
+.office-stitch-root .duration-state-change { transition-duration: 120ms; }

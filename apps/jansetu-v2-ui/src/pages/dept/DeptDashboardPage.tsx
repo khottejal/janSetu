@@ -1,264 +1,561 @@
-import React from "react";
-import { useNavigate } from "react-router-dom";
-import {
-  ResponsiveContainer,
-  AreaChart,
-  Area,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  BarChart,
-  Bar,
-} from "recharts";
-import {
-  Building2,
-  AlertTriangle,
-  CheckCircle2,
-  Clock,
-  Plus,
-  Download,
-  ArrowRight,
-} from "lucide-react";
-import {
-  PageHeader,
-  StatCard,
-  StatusBadge,
-  ProgressBar,
-  Avatar,
-} from "../../components/ui/Primitives";
-import {
-  OFFICES,
-  ISSUES,
-  SLA_TREND_DATA,
-  DAILY_VOLUME_DATA,
-} from "../../data/mockData";
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { DeptStitchLayout } from "./DeptStitchLayout";
 
 export const DeptDashboardPage: React.FC = () => {
   const navigate = useNavigate();
+  const [activeSubTab, setActiveSubTab] = useState<"overview" | "onboarding" | "sla">("overview");
+  const [toast, setToast] = useState<string | null>(null);
+
+  const triggerToast = (msg: string) => {
+    setToast(msg);
+    window.setTimeout(() => setToast(null), 2600);
+  };
+
+  const subHeader = (
+    <div className="bg-surface-container-lowest border-b border-outline-variant/60 px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
+      <div className="flex items-center gap-4 sm:gap-6 overflow-x-auto">
+        <button
+          type="button"
+          onClick={() => setActiveSubTab("overview")}
+          className={`py-3 border-b-2 font-label-lg text-label-lg whitespace-nowrap transition-colors ${
+            activeSubTab === "overview"
+              ? "border-primary-container text-primary-container"
+              : "border-transparent text-on-surface-variant hover:text-on-surface"
+          }`}
+        >
+          Overview
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveSubTab("onboarding")}
+          className={`py-3 border-b-2 font-label-lg text-label-lg whitespace-nowrap transition-colors ${
+            activeSubTab === "onboarding"
+              ? "border-primary-container text-primary-container"
+              : "border-transparent text-on-surface-variant hover:text-on-surface"
+          }`}
+        >
+          Onboarding
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveSubTab("sla")}
+          className={`py-3 border-b-2 font-label-lg text-label-lg whitespace-nowrap transition-colors ${
+            activeSubTab === "sla"
+              ? "border-primary-container text-primary-container"
+              : "border-transparent text-on-surface-variant hover:text-on-surface"
+          }`}
+        >
+          SLA Summary
+        </button>
+      </div>
+      <div className="flex items-center gap-2 sm:gap-3 py-2">
+        <button
+          type="button"
+          className="px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/60 text-on-surface-variant font-label-md text-label-md flex items-center gap-1.5 hover:bg-surface-container transition-colors whitespace-nowrap"
+        >
+          <span className="material-symbols-outlined text-[15px]">calendar_today</span>
+          <span>Last 30 Days</span>
+        </button>
+        <Link
+          to="/dept/offices/new"
+          className="px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center gap-1.5 hover:bg-primary transition-colors shadow-[0_1px_2px_0_rgba(15,23,42,0.04)] whitespace-nowrap"
+        >
+          <span>+ Add New Office</span>
+        </Link>
+      </div>
+    </div>
+  );
 
   return (
-    <div>
-      <PageHeader
-        title="Department Dashboard"
-        subtitle="Public Works & Roads (PWD) · Mumbai Suburban District"
-        badge={<StatusBadge variant="emerald" dot>All Systems Operational</StatusBadge>}
-        actions={
-          <>
-            <button onClick={() => navigate("/dept/reports")} className="saas-btn-secondary">
-              <Download className="w-4 h-4" />
-              Export SLA Brief
-            </button>
-            <button onClick={() => navigate("/dept/offices/new")} className="saas-btn-primary">
-              <Plus className="w-4 h-4" />
-              Add New Office
-            </button>
-          </>
-        }
-      />
-
-      {/* KPI Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <StatCard
-          label="Active Offices"
-          value={14}
-          delta="+2"
-          trend="up"
-          hint="this quarter"
-          icon={Building2}
-          tone="blue"
-        />
-        <StatCard
-          label="Open Civic Issues"
-          value={128}
-          delta="-11.4%"
-          trend="up"
-          hint="vs last week"
-          icon={Clock}
-          tone="amber"
-        />
-        <StatCard
-          label="SLA Compliance"
-          value="91.4%"
-          delta="+2.1%"
-          trend="up"
-          hint="target 90%"
-          icon={CheckCircle2}
-          tone="emerald"
-        />
-        <StatCard
-          label="Active Escalations"
-          value={9}
-          delta="+3"
-          trend="down"
-          hint="2 critical breaches"
-          icon={AlertTriangle}
-          tone="rose"
-        />
-      </div>
-
-      {/* Charts Row */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
-        <div className="saas-card p-4 sm:p-5 lg:col-span-2 min-w-0">
-          <div className="flex items-start sm:items-center justify-between gap-2 flex-wrap mb-4">
-            <div className="min-w-0">
-              <h2 className="text-sm font-semibold text-ink">SLA Compliance Trend (6 Months)</h2>
-              <p className="text-xs text-ink-muted">Monthly on-time closure rate vs 90% mandate</p>
+    <DeptStitchLayout
+      activeNav="dashboard"
+      breadcrumbParent="Department"
+      breadcrumbCurrent="Overview"
+      districtPill="MH • Sangli District"
+      searchPlaceholder="Search offices, heads, codes..."
+      subHeader={subHeader}
+    >
+      <main className="p-4 sm:p-6 space-y-4 flex-1 min-w-0">
+        {/* Top Row: 5 KPI Cards */}
+        <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+          <div className="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-4 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)]">
+            <div className="flex items-center justify-between mb-2">
+              <span className="font-label-md text-label-md text-on-surface-variant">
+                Total Offices
+              </span>
+              <span className="material-symbols-outlined text-[18px] text-primary-container">
+                corporate_fare
+              </span>
             </div>
-            <StatusBadge variant="blue">PWD: 91.4%</StatusBadge>
+            <div className="font-headline-md text-headline-md text-on-surface tabular-nums">14</div>
+            <div className="mt-1 font-body-sm text-body-sm text-tertiary">+2 this quarter</div>
           </div>
-          <div className="h-[230px] sm:h-[250px] min-w-0">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={SLA_TREND_DATA} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="pwdFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#2563EB" stopOpacity={0.18} />
-                    <stop offset="95%" stopColor="#2563EB" stopOpacity={0.01} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#64748B" }} axisLine={false} tickLine={false} />
-                <YAxis domain={[70, 100]} tick={{ fontSize: 11, fill: "#64748B" }} axisLine={false} tickLine={false} />
-                <Tooltip
-                  contentStyle={{
-                    borderRadius: 10,
-                    border: "1px solid #E2E8F0",
-                    boxShadow: "0 8px 24px -4px rgba(15,23,42,0.08)",
-                    fontSize: 12,
-                  }}
-                />
-                <Area type="monotone" dataKey="pwd" name="PWD Roads (%)" stroke="#2563EB" strokeWidth={2} fill="url(#pwdFill)" />
-                <Area type="monotone" dataKey="target" name="Target (%)" stroke="#94A3B8" strokeDasharray="4 4" fill="none" />
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
 
-        <div className="saas-card p-4 sm:p-5 min-w-0">
-          <div className="mb-4">
-            <h2 className="text-sm font-semibold text-ink">Weekly Intake vs Resolved</h2>
-            <p className="text-xs text-ink-muted">Last 7 days across district</p>
-          </div>
-          <div className="h-[230px] sm:h-[250px] min-w-0">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={DAILY_VOLUME_DATA} barGap={4} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                <XAxis dataKey="day" tick={{ fontSize: 11, fill: "#64748B" }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 11, fill: "#64748B" }} axisLine={false} tickLine={false} />
-                <Tooltip
-                  contentStyle={{ borderRadius: 10, border: "1px solid #E2E8F0", fontSize: 12 }}
-                />
-                <Bar dataKey="incoming" name="Incoming" fill="#CBD5E1" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="resolved" name="Resolved" fill="#2563EB" radius={[4, 4, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom Tables */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="saas-card lg:col-span-2 overflow-hidden min-w-0">
-          <div className="px-4 sm:px-5 py-4 border-b border-line flex items-center justify-between gap-2">
-            <div className="min-w-0">
-              <h2 className="text-sm font-semibold text-ink">Offices Performance Snapshot</h2>
-              <p className="text-xs text-ink-muted">Direct subordinate offices reporting to PWD Head</p>
+          <div className="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-4 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)]">
+            <div className="flex items-center justify-between mb-2">
+              <span className="font-label-md text-label-md text-on-surface-variant">
+                Active Heads
+              </span>
+              <span className="material-symbols-outlined text-[18px] text-tertiary">
+                verified_user
+              </span>
             </div>
-            <button
-              onClick={() => navigate("/dept/offices")}
-              className="text-xs font-medium text-primary hover:underline flex items-center gap-1 whitespace-nowrap shrink-0"
-            >
-              View directory <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            <div className="font-headline-md text-headline-md text-on-surface tabular-nums">13</div>
+            <div className="mt-1 font-body-sm text-body-sm text-on-surface-variant">
+              1 pending verification
+            </div>
           </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-canvas text-[11px] font-medium uppercase tracking-wider text-ink-muted border-b border-line">
-                  <th className="px-4 sm:px-5 py-3 whitespace-nowrap">Office & Head</th>
-                  <th className="px-4 py-3 text-right whitespace-nowrap">Active</th>
-                  <th className="px-4 py-3 text-right whitespace-nowrap">Overdue</th>
-                  <th className="px-4 py-3 whitespace-nowrap">SLA Rate</th>
-                  <th className="px-4 py-3 whitespace-nowrap">Status</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line-subtle text-sm">
-                {OFFICES.slice(0, 4).map((off) => (
-                  <tr
-                    key={off.id}
-                    onClick={() => navigate(`/dept/offices/${off.id}`)}
-                    className="hover:bg-canvas cursor-pointer transition"
-                  >
-                    <td className="px-4 sm:px-5 py-3 min-w-[210px]">
-                      <div className="flex items-center gap-3">
-                        <Avatar name={off.headName} size="sm" />
-                        <div className="min-w-0">
-                          <div className="font-medium text-ink truncate">{off.name}</div>
-                          <div className="text-xs text-ink-muted truncate">
-                            {off.headName} · <span className="font-mono">{off.code}</span>
-                          </div>
-                        </div>
-                      </div>
+
+          <div className="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-4 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)]">
+            <div className="flex items-center justify-between mb-2">
+              <span className="font-label-md text-label-md text-on-surface-variant">
+                Villages Covered
+              </span>
+              <span className="material-symbols-outlined text-[18px] text-primary-container">
+                location_on
+              </span>
+            </div>
+            <div className="font-headline-md text-headline-md text-on-surface tabular-nums">
+              248
+            </div>
+            <div className="mt-1 font-body-sm text-body-sm text-tertiary">100% mapped</div>
+          </div>
+
+          <div className="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-4 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)]">
+            <div className="flex items-center justify-between mb-2">
+              <span className="font-label-md text-label-md text-on-surface-variant">Avg SLA</span>
+              <span className="material-symbols-outlined text-[18px] text-tertiary">speed</span>
+            </div>
+            <div className="font-headline-md text-headline-md text-on-surface tabular-nums">
+              91.4%
+            </div>
+            <div className="mt-1 font-body-sm text-body-sm text-tertiary">+1.8% vs last month</div>
+          </div>
+
+          <div className="bg-error-container/15 border border-error/40 rounded-xl p-4 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)] sm:col-span-2 xl:col-span-1">
+            <div className="flex items-center justify-between mb-2">
+              <span className="font-label-md text-label-md text-error">Escalated</span>
+              <span className="material-symbols-outlined text-[18px] text-error">error</span>
+            </div>
+            <div className="font-headline-md text-headline-md text-error tabular-nums">3</div>
+            <div className="mt-1 font-body-sm text-body-sm text-on-error-container">
+              Requires immediate review
+            </div>
+          </div>
+        </section>
+
+        {/* Middle Row: 65% / 35% */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          {/* Left (8 cols): Offices Under Department Table */}
+          <div className="lg:col-span-8 bg-surface-container-lowest border border-outline-variant/60 rounded-xl shadow-[0_1px_2px_0_rgba(15,23,42,0.04)] flex flex-col min-w-0">
+            <div className="px-4 sm:px-5 py-4 border-b border-outline-variant/50 flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <h2 className="font-headline-sm text-headline-sm text-on-surface">
+                  Offices Under Department
+                </h2>
+                <p className="font-body-sm text-body-sm text-on-surface-variant">
+                  Sangli District Revenue &amp; Panchayat Offices
+                </p>
+              </div>
+              <Link
+                to="/dept/offices"
+                className="font-label-lg text-label-lg text-primary-container hover:text-primary transition-colors whitespace-nowrap shrink-0"
+              >
+                See All →
+              </Link>
+            </div>
+            <div className="overflow-x-auto flex-1">
+              <table className="w-full min-w-[700px] text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-outline-variant/50 bg-surface-container-low/50">
+                    <th className="py-2.5 pl-5 pr-2 w-8">
+                      <input
+                        type="checkbox"
+                        aria-label="Select all offices"
+                        className="w-4 h-4 rounded border-outline-variant text-primary-container focus:ring-primary-fixed"
+                      />
+                    </th>
+                    <th className="py-2.5 px-3 font-label-md text-label-md text-on-surface-variant">
+                      Office Code
+                    </th>
+                    <th className="py-2.5 px-3 font-label-md text-label-md text-on-surface-variant">
+                      Office Name
+                    </th>
+                    <th className="py-2.5 px-3 font-label-md text-label-md text-on-surface-variant">
+                      Area Type
+                    </th>
+                    <th className="py-2.5 px-3 font-label-md text-label-md text-on-surface-variant">
+                      Villages
+                    </th>
+                    <th className="py-2.5 px-3 font-label-md text-label-md text-on-surface-variant">
+                      Office Head
+                    </th>
+                    <th className="py-2.5 px-3 font-label-md text-label-md text-on-surface-variant">
+                      Status
+                    </th>
+                    <th className="py-2.5 pl-3 pr-5 text-right font-label-md text-label-md text-on-surface-variant">
+                      Action
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-outline-variant/40">
+                  <tr className="hover:bg-surface-container-low/50 transition-colors">
+                    <td className="py-3 pl-5 pr-2">
+                      <input
+                        type="checkbox"
+                        aria-label="Select Miraj Tehsil Office"
+                        className="w-4 h-4 rounded border-outline-variant text-primary-container focus:ring-primary-fixed"
+                      />
                     </td>
-                    <td className="px-4 py-3 text-right font-medium tabular-nums whitespace-nowrap">{off.activeIssues}</td>
-                    <td className="px-4 py-3 text-right tabular-nums whitespace-nowrap">
-                      <span className={off.overdueCount > 3 ? "text-danger font-semibold" : "text-ink-variant"}>
-                        {off.overdueCount}
+                    <td className="py-3 px-3 font-label-mono text-label-mono text-on-surface">
+                      RD_SAN_MIR
+                    </td>
+                    <td className="py-3 px-3 font-label-lg text-label-lg text-on-surface">
+                      Miraj Tehsil Office
+                    </td>
+                    <td className="py-3 px-3">
+                      <span className="px-2.5 py-0.5 rounded-full bg-primary-fixed text-primary font-label-md text-label-md">
+                        BOTH
                       </span>
                     </td>
-                    <td className="px-4 py-3 min-w-[140px] whitespace-nowrap">
+                    <td className="py-3 px-3 font-body-md text-body-md text-on-surface tabular-nums">
+                      38
+                    </td>
+                    <td className="py-3 px-3">
                       <div className="flex items-center gap-2">
-                        <ProgressBar
-                          value={off.slaCompliance}
-                          tone={off.slaCompliance >= 90 ? "emerald" : off.slaCompliance >= 85 ? "amber" : "rose"}
-                        />
-                        <span className="text-xs font-medium tabular-nums w-11 text-right whitespace-nowrap">
-                          {off.slaCompliance}%
+                        <span className="w-6 h-6 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md text-[11px] flex items-center justify-center shrink-0">
+                          AK
+                        </span>
+                        <span className="font-body-md text-body-md text-on-surface">
+                          Anil Kulkarni
                         </span>
                       </div>
                     </td>
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      <StatusBadge variant={off.status === "ACTIVE" ? "emerald" : "amber"} dot>
-                        {off.status === "ACTIVE" ? "Healthy" : "On Watch"}
-                      </StatusBadge>
+                    <td className="py-3 px-3">
+                      <span className="px-2.5 py-0.5 rounded-full bg-tertiary-fixed/50 text-tertiary font-label-md text-label-md">
+                        Active
+                      </span>
+                    </td>
+                    <td className="py-3 pl-3 pr-5 text-right">
+                      <button
+                        type="button"
+                        onClick={() => navigate("/dept/offices/RD_SAN_MIR")}
+                        className="px-2.5 py-1 rounded-lg border border-outline-variant/70 bg-surface-container-lowest hover:bg-surface-container-low font-label-md text-label-md text-on-surface transition-colors"
+                      >
+                        Manage
+                      </button>
                     </td>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
 
-        <div className="saas-card overflow-hidden min-w-0">
-          <div className="px-4 sm:px-5 py-4 border-b border-line flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-ink">Urgent Escalations</h2>
-            <button
-              onClick={() => navigate("/dept/escalations")}
-              className="text-xs font-medium text-primary hover:underline whitespace-nowrap shrink-0"
-            >
-              See all
-            </button>
+                  <tr className="hover:bg-surface-container-low/50 transition-colors">
+                    <td className="py-3 pl-5 pr-2">
+                      <input
+                        type="checkbox"
+                        aria-label="Select Walwa Block Office"
+                        className="w-4 h-4 rounded border-outline-variant text-primary-container focus:ring-primary-fixed"
+                      />
+                    </td>
+                    <td className="py-3 px-3 font-label-mono text-label-mono text-on-surface">
+                      RD_SAN_WAL
+                    </td>
+                    <td className="py-3 px-3 font-label-lg text-label-lg text-on-surface">
+                      Walwa Block Office
+                    </td>
+                    <td className="py-3 px-3">
+                      <span className="px-2.5 py-0.5 rounded-full bg-tertiary-fixed/50 text-tertiary font-label-md text-label-md">
+                        RURAL
+                      </span>
+                    </td>
+                    <td className="py-3 px-3 font-body-md text-body-md text-on-surface tabular-nums">
+                      54
+                    </td>
+                    <td className="py-3 px-3">
+                      <div className="flex items-center gap-2">
+                        <span className="w-6 h-6 rounded-full bg-primary-fixed text-primary font-label-md text-[11px] flex items-center justify-center shrink-0">
+                          SP
+                        </span>
+                        <span className="font-body-md text-body-md text-on-surface">
+                          Sunita Patil
+                        </span>
+                      </div>
+                    </td>
+                    <td className="py-3 px-3">
+                      <span className="px-2.5 py-0.5 rounded-full bg-tertiary-fixed/50 text-tertiary font-label-md text-label-md">
+                        Active
+                      </span>
+                    </td>
+                    <td className="py-3 pl-3 pr-5 text-right">
+                      <button
+                        type="button"
+                        onClick={() => navigate("/dept/offices/RD_SAN_WAL")}
+                        className="px-2.5 py-1 rounded-lg border border-outline-variant/70 bg-surface-container-lowest hover:bg-surface-container-low font-label-md text-label-md text-on-surface transition-colors"
+                      >
+                        Manage
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr className="hover:bg-surface-container-low/50 transition-colors">
+                    <td className="py-3 pl-5 pr-2">
+                      <input
+                        type="checkbox"
+                        aria-label="Select Kavathe Mahankal"
+                        className="w-4 h-4 rounded border-outline-variant text-primary-container focus:ring-primary-fixed"
+                      />
+                    </td>
+                    <td className="py-3 px-3 font-label-mono text-label-mono text-on-surface">
+                      RD_SAN_KAV
+                    </td>
+                    <td className="py-3 px-3 font-label-lg text-label-lg text-on-surface">
+                      Kavathe Mahankal
+                    </td>
+                    <td className="py-3 px-3">
+                      <span className="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">
+                        URBAN
+                      </span>
+                    </td>
+                    <td className="py-3 px-3 font-body-md text-body-md text-on-surface tabular-nums">
+                      19
+                    </td>
+                    <td className="py-3 px-3">
+                      <div className="flex items-center gap-2">
+                        <span className="w-6 h-6 rounded-full bg-error-container text-on-error-container font-label-md text-[11px] flex items-center justify-center shrink-0">
+                          VM
+                        </span>
+                        <span className="font-body-md text-body-md text-on-surface">
+                          Vikram More
+                        </span>
+                      </div>
+                    </td>
+                    <td className="py-3 px-3">
+                      <span className="px-2.5 py-0.5 rounded-full bg-error-container text-error font-label-md text-label-md">
+                        Pending
+                      </span>
+                    </td>
+                    <td className="py-3 pl-3 pr-5 text-right">
+                      <button
+                        type="button"
+                        onClick={() => navigate("/dept/offices/RD_SAN_KAV")}
+                        className="px-2.5 py-1 rounded-lg border border-outline-variant/70 bg-surface-container-lowest hover:bg-surface-container-low font-label-md text-label-md text-on-surface transition-colors"
+                      >
+                        Manage
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-          <div className="divide-y divide-line-subtle">
-            {ISSUES.filter((i) => i.priority === "CRITICAL").map((iss) => (
-              <div
-                key={iss.id}
-                onClick={() => navigate("/dept/escalations")}
-                className="p-4 hover:bg-canvas cursor-pointer transition min-w-0"
-              >
-                <div className="flex items-center justify-between gap-2 flex-wrap mb-1">
-                  <span className="mono-id">{iss.semanticId}</span>
-                  <StatusBadge variant="rose">
-                    {iss.slaRemainingHours > 0 ? `${iss.slaRemainingHours}h left` : "Breached"}
-                  </StatusBadge>
+
+          {/* Right (4 cols): Stacked Bento Cards */}
+          <div className="lg:col-span-4 flex flex-col gap-4 min-w-0">
+            <div className="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-5 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)]">
+              <h2 className="font-headline-sm text-headline-sm text-on-surface mb-4">
+                Area Type Distribution
+              </h2>
+              <div className="flex items-center gap-6">
+                <div className="relative w-28 h-28 shrink-0">
+                  <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
+                    <circle cx="18" cy="18" fill="none" r="14" stroke="#e0e3e5" strokeWidth="4.5" />
+                    <circle
+                      cx="18"
+                      cy="18"
+                      fill="none"
+                      r="14"
+                      stroke="#006243"
+                      strokeDasharray="44 88"
+                      strokeDashoffset="0"
+                      strokeWidth="4.5"
+                    />
+                    <circle
+                      cx="18"
+                      cy="18"
+                      fill="none"
+                      r="14"
+                      stroke="#2563eb"
+                      strokeDasharray="25.1 88"
+                      strokeDashoffset="-44"
+                      strokeWidth="4.5"
+                    />
+                    <circle
+                      cx="18"
+                      cy="18"
+                      fill="none"
+                      r="14"
+                      stroke="#565e74"
+                      strokeDasharray="18.9 88"
+                      strokeDashoffset="-69.1"
+                      strokeWidth="4.5"
+                    />
+                  </svg>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center">
+                    <span className="font-headline-sm text-headline-sm text-on-surface tabular-nums">
+                      14
+                    </span>
+                    <span className="font-label-md text-label-md text-on-surface-variant">
+                      Total
+                    </span>
+                  </div>
                 </div>
-                <div className="text-sm font-medium text-ink line-clamp-1">{iss.title}</div>
-                <div className="text-xs text-ink-muted mt-1 truncate">{iss.officeName}</div>
+                <div className="flex-1 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="flex items-center gap-2 font-body-md text-body-md text-on-surface">
+                      <span className="w-2.5 h-2.5 rounded-full bg-tertiary" />
+                      <span>Rural</span>
+                    </span>
+                    <span className="font-label-mono text-label-mono text-on-surface tabular-nums">
+                      7
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="flex items-center gap-2 font-body-md text-body-md text-on-surface">
+                      <span className="w-2.5 h-2.5 rounded-full bg-primary-container" />
+                      <span>Urban</span>
+                    </span>
+                    <span className="font-label-mono text-label-mono text-on-surface tabular-nums">
+                      4
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="flex items-center gap-2 font-body-md text-body-md text-on-surface">
+                      <span className="w-2.5 h-2.5 rounded-full bg-secondary" />
+                      <span>Both</span>
+                    </span>
+                    <span className="font-label-mono text-label-mono text-on-surface tabular-nums">
+                      3
+                    </span>
+                  </div>
+                </div>
               </div>
-            ))}
+            </div>
+
+            <div className="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-5 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)] flex-1 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <h2 className="font-headline-sm text-headline-sm text-on-surface">
+                    Onboarding Progress
+                  </h2>
+                  <span className="font-label-mono text-label-mono text-primary-container tabular-nums">
+                    13/14 verified
+                  </span>
+                </div>
+                <p className="font-body-sm text-body-sm text-on-surface-variant mb-4">
+                  1 office head pending KYC &amp; digital signature setup.
+                </p>
+                <div className="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+                  <div className="h-full bg-primary-container rounded-full" style={{ width: "92.8%" }} />
+                </div>
+              </div>
+              <div className="mt-4 pt-3 border-t border-outline-variant/40 flex items-center justify-between gap-2">
+                <span className="font-body-sm text-body-sm text-on-surface-variant">
+                  Kavathe Mahankal
+                </span>
+                <button
+                  type="button"
+                  onClick={() => triggerToast("Reminder sent to Vikram More (RD_SAN_KAV)")}
+                  className="font-label-md text-label-md text-primary-container hover:text-primary transition-colors whitespace-nowrap"
+                >
+                  Send Reminder →
+                </button>
+              </div>
+            </div>
           </div>
+        </section>
+
+        {/* Bottom Row: Recent Escalations & Alerts */}
+        <section className="bg-surface-container-lowest border border-outline-variant/60 rounded-xl shadow-[0_1px_2px_0_rgba(15,23,42,0.04)]">
+          <div className="px-4 sm:px-5 py-4 border-b border-outline-variant/50 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <h2 className="font-headline-sm text-headline-sm text-on-surface truncate">
+                Recent Escalations &amp; Alerts
+              </h2>
+              <span className="px-2 py-0.5 rounded-full bg-error-container text-error font-label-mono text-label-mono tabular-nums shrink-0">
+                3
+              </span>
+            </div>
+            <Link
+              to="/dept/escalations"
+              className="font-label-lg text-label-lg text-primary-container hover:text-primary transition-colors whitespace-nowrap shrink-0"
+            >
+              View All Escalations →
+            </Link>
+          </div>
+          <div className="divide-y divide-outline-variant/40">
+            <div className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-surface-container-low/50 transition-colors">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="w-2 h-2 rounded-full bg-error shrink-0" />
+                <div className="min-w-0">
+                  <div className="font-label-lg text-label-lg text-on-surface">
+                    SLA Breach: Land Mutation Delay (&gt; 15 Days)
+                  </div>
+                  <div className="font-body-sm text-body-sm text-on-surface-variant">
+                    RD_SAN_MIR • Miraj Tehsil Office • Ticket #JS-8841
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate("/dept/escalations")}
+                className="px-3 py-1.5 rounded-lg border border-outline-variant/70 bg-surface-container-lowest hover:bg-surface-container-low font-label-md text-label-md text-on-surface transition-colors shrink-0"
+              >
+                Review
+              </button>
+            </div>
+
+            <div className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-surface-container-low/50 transition-colors">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="w-2 h-2 rounded-full bg-error shrink-0" />
+                <div className="min-w-0">
+                  <div className="font-label-lg text-label-lg text-on-surface">
+                    Pending Office Head Verification
+                  </div>
+                  <div className="font-body-sm text-body-sm text-on-surface-variant">
+                    RD_SAN_KAV • Kavathe Mahankal • Assigned to Vikram More
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate("/dept/offices/RD_SAN_KAV")}
+                className="px-3 py-1.5 rounded-lg border border-outline-variant/70 bg-surface-container-lowest hover:bg-surface-container-low font-label-md text-label-md text-on-surface transition-colors shrink-0"
+              >
+                Review
+              </button>
+            </div>
+
+            <div className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-surface-container-low/50 transition-colors">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="w-2 h-2 rounded-full bg-error shrink-0" />
+                <div className="min-w-0">
+                  <div className="font-label-lg text-label-lg text-on-surface">
+                    High Grievance Volume Spike (+34% WoW)
+                  </div>
+                  <div className="font-body-sm text-body-sm text-on-surface-variant">
+                    RD_SAN_WAL • Walwa Block Office • Water Supply Category
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate("/dept/escalations")}
+                className="px-3 py-1.5 rounded-lg border border-outline-variant/70 bg-surface-container-lowest hover:bg-surface-container-low font-label-md text-label-md text-on-surface transition-colors shrink-0"
+              >
+                Review
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {toast && (
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-lg bg-inverse-surface text-inverse-on-surface font-body-sm text-body-sm shadow-lg">
+          <span className="material-symbols-outlined text-[18px] text-tertiary-fixed">
+            check_circle
+          </span>
+          <span>{toast}</span>
         </div>
-      </div>
-    </div>
+      )}
+    </DeptStitchLayout>
   );
 };

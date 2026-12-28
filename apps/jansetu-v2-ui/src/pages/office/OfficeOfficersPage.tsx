@@ -1,120 +1,487 @@
-import React, { useState } from "react";
+import React from "react";
 import { useNavigate } from "react-router-dom";
-import { Plus, MapPin, Battery, ArrowUpRight, Search, Users } from "lucide-react";
-import { PageHeader, StatusBadge, Avatar, ProgressBar } from "../../components/ui/Primitives";
-import { FIELD_OFFICERS } from "../../data/mockData";
+import { OfficeStitchLayout } from "./OfficeStitchLayout";
 
 export const OfficeOfficersPage: React.FC = () => {
   const navigate = useNavigate();
-  const [search, setSearch] = useState("");
-
-  const filtered = FIELD_OFFICERS.filter((je) => {
-    const q = search.trim().toLowerCase();
-    if (!q) return true;
-    return (
-      je.name.toLowerCase().includes(q) ||
-      je.role.toLowerCase().includes(q) ||
-      je.status.toLowerCase().replace("_", " ").includes(q) ||
-      je.employeeId.toLowerCase().includes(q) ||
-      je.lastLocation.toLowerCase().includes(q)
-    );
-  });
 
   return (
-    <div>
-      <PageHeader
-        title="Field Officers Directory"
-        subtitle="Junior Engineers (JEs), Sub-Officers, and Ward Inspectors assigned to this office."
-        badge={<StatusBadge variant="emerald">{filtered.length} Personnel</StatusBadge>}
-        actions={
-          <button onClick={() => navigate("/office/officers/new")} className="saas-btn-primary">
-            <Plus className="w-4 h-4" />
-            Add Field JE / Sub-Officer
-          </button>
-        }
-      />
-
-      <div className="saas-card p-3.5 mb-4 flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
-        <div className="relative w-full sm:max-w-md">
-          <Search className="w-4 h-4 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Filter by name, role, ID, status, or location..."
-            className="saas-input pl-9"
-          />
-        </div>
-        {search && (
-          <button onClick={() => setSearch("")} className="text-xs font-medium text-primary hover:underline self-start sm:self-auto">
-            Reset Search
-          </button>
-        )}
-      </div>
-
-      {filtered.length === 0 ? (
-        <div className="saas-card px-6 py-14 text-center">
-          <div className="w-11 h-11 rounded-full bg-canvas border border-line flex items-center justify-center mx-auto mb-3 text-ink-muted">
-            <Users className="w-5 h-5" />
+    <OfficeStitchLayout
+      activeNav="officers"
+      breadcrumbParent="Office Head"
+      breadcrumbCurrent="Field Officers"
+    >
+      {/* Main Workspace */}
+      <main className="p-gutter-xl flex flex-col gap-gutter-lg">
+        {/* Page Header */}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="min-w-0">
+            <h1 className="font-headline text-headline-lg text-on-surface tabular-nums">
+              Field Officers (8)
+            </h1>
+            <p className="font-body text-body-md text-on-surface-variant">
+              Manage Junior Engineers (FIELD_JE) under Miraj Block Panchayat Samiti (RD_SAN_MIR)
+            </p>
           </div>
-          <h3 className="text-sm font-semibold text-ink">No field officers match your search</h3>
-          <p className="text-xs text-ink-muted mt-1">Try searching by a different name, role, or duty status.</p>
-          <button onClick={() => setSearch("")} className="saas-btn-secondary mt-4">
-            Clear Search
+          <button
+            type="button"
+            onClick={() => navigate("/office/officers/new")}
+            className="inline-flex items-center gap-2 rounded bg-primary px-4 py-2 font-label text-label-lg text-on-primary hover:opacity-95 shrink-0"
+          >
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+              add
+            </span>
+            <span>Add Field JE</span>
           </button>
         </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-          {filtered.map((je) => (
-            <div
-              key={je.id}
-              onClick={() => navigate(`/office/officers/${je.id}`)}
-              className="saas-card p-4 sm:p-5 hover:border-primary/40 hover:shadow-popover cursor-pointer transition space-y-4 min-w-0"
+
+        {/* 3 Compact Summary Cards */}
+        <section className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg items-stretch">
+          <article className="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-1">
+            <span className="font-label text-label-md text-on-surface-variant">
+              Total Field JEs
+            </span>
+            <span className="font-headline text-headline-lg text-on-surface tabular-nums">
+              8
+            </span>
+          </article>
+          <article className="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-1">
+            <span className="font-label text-label-md text-on-surface-variant">
+              Online / Active Tracking
+            </span>
+            <span className="font-headline text-headline-lg text-on-success-container tabular-nums">
+              5
+            </span>
+          </article>
+          <article className="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-1">
+            <span className="font-label text-label-md text-on-surface-variant">
+              Total Active Caseload
+            </span>
+            <span className="font-headline text-headline-lg text-on-surface tabular-nums">
+              24
+            </span>
+          </article>
+        </section>
+
+        {/* Search + Filter Bar */}
+        <div className="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md flex flex-wrap items-center gap-gutter-md">
+          <div className="relative flex-1 min-w-[200px]">
+            <span
+              className="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              aria-hidden="true"
             >
-              <div className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-2">
-                <div className="flex items-center gap-3 min-w-0 flex-1">
-                  <Avatar name={je.name} size="lg" />
-                  <div className="min-w-0 flex-1">
-                    <div className="text-sm font-semibold text-ink truncate">{je.name}</div>
-                    <div className="text-xs text-ink-muted truncate">{je.role}</div>
-                    <span className="mono-id mt-1 inline-block">{je.employeeId}</span>
-                  </div>
-                </div>
-                <StatusBadge
-                  variant={je.status === "ON_SITE" ? "emerald" : je.status === "IN_TRANSIT" ? "blue" : "slate"}
-                  dot
-                  className="shrink-0"
-                >
-                  {je.status.replace("_", " ")}
-                </StatusBadge>
-              </div>
-
-              <div className="text-xs text-ink-muted flex items-center justify-between gap-3 border-t border-line-subtle pt-3">
-                <span className="flex items-center gap-1 min-w-0 flex-1">
-                  <MapPin className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">{je.lastLocation}</span>
-                </span>
-                <span className="flex items-center gap-1 shrink-0 tabular-nums whitespace-nowrap">
-                  <Battery className="w-3.5 h-3.5" /> {je.batteryPct}%
-                </span>
-              </div>
-
-              <div className="space-y-2">
-                <div className="flex justify-between text-xs gap-2">
-                  <span className="text-ink-muted">SLA On-Time Rate</span>
-                  <span className="font-semibold tabular-nums text-ink">{je.slaRate}%</span>
-                </div>
-                <ProgressBar value={je.slaRate} tone={je.slaRate >= 92 ? "emerald" : "amber"} />
-                <div className="flex justify-between text-xs text-ink-muted pt-1 gap-2">
-                  <span className="truncate">{je.assignedCount} Active · {je.completedMonth} Closed</span>
-                  <span className="inline-flex items-center text-primary font-medium shrink-0">
-                    Profile <ArrowUpRight className="w-3 h-3" />
-                  </span>
-                </div>
-              </div>
-            </div>
-          ))}
+              search
+            </span>
+            <input
+              type="search"
+              placeholder="Search by officer name or employee ID..."
+              aria-label="Search officers"
+              className="w-full rounded border border-outline-variant bg-surface-container-low pl-9 pr-3 py-1.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:bg-surface-container-lowest focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            />
+          </div>
+          <select
+            aria-label="Tracking Status"
+            className="w-full sm:w-auto rounded border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <option>Tracking Status: All</option>
+            <option>Online</option>
+            <option>Offline</option>
+          </select>
+          <select
+            aria-label="Assigned Area"
+            className="w-full sm:w-auto rounded border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <option>Assigned Area: All</option>
+            <option>Budhagaon CT</option>
+            <option>Kupwad</option>
+            <option>Miraj Rural</option>
+            <option>Bedag</option>
+          </select>
         </div>
-      )}
-    </div>
+
+        {/* Officers Data Table */}
+        <div className="w-full overflow-x-auto rounded-lg border border-outline-variant bg-surface-container-lowest">
+          <table className="w-full min-w-[960px] border-collapse text-left">
+            <thead className="border-b border-outline-variant bg-surface-container-low">
+              <tr>
+                <th scope="col" className="px-4 py-3 font-label text-label-md text-on-surface-variant">
+                  Officer
+                </th>
+                <th scope="col" className="px-4 py-3 font-label text-label-md text-on-surface-variant">
+                  Employee ID
+                </th>
+                <th scope="col" className="px-4 py-3 font-label text-label-md text-on-surface-variant">
+                  Designation
+                </th>
+                <th scope="col" className="px-4 py-3 font-label text-label-md text-on-surface-variant">
+                  Mobile
+                </th>
+                <th scope="col" className="px-4 py-3 font-label text-label-md text-on-surface-variant">
+                  Assigned Scope
+                </th>
+                <th scope="col" className="px-4 py-3 font-label text-label-md text-on-surface-variant">
+                  Active Issues
+                </th>
+                <th scope="col" className="px-4 py-3 font-label text-label-md text-on-surface-variant">
+                  AI Pass Rate
+                </th>
+                <th scope="col" className="px-4 py-3 font-label text-label-md text-on-surface-variant">
+                  Live Tracking
+                </th>
+                <th scope="col" className="px-4 py-3 text-right font-label text-label-md text-on-surface-variant">
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-outline-variant">
+              {/* Row 1 */}
+              <tr className="hover:bg-surface-container-low">
+                <td className="px-4 py-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-container font-label text-label-md text-on-primary-container">
+                      AK
+                    </span>
+                    <div>
+                      <div className="font-title text-title-md text-on-surface">Amit Kulkarni</div>
+                      <div className="font-body text-body-sm text-on-surface-variant">
+                        amit.kulkarni@maharashtra.gov.in
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td className="px-4 py-3 font-mono text-mono-sm text-on-surface whitespace-nowrap">
+                  MH-SAN-JE-042
+                </td>
+                <td className="px-4 py-3 font-body text-body-md text-on-surface">
+                  Junior Engineer - Roads
+                </td>
+                <td className="px-4 py-3 font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">
+                  +91 98XXXXXX45
+                </td>
+                <td className="px-4 py-3">
+                  <div className="flex flex-wrap gap-1">
+                    <span className="rounded-full bg-primary-container px-2 py-0.5 font-label text-label-sm text-on-primary-container">
+                      Budhagaon CT
+                    </span>
+                    <span className="rounded-full bg-secondary-container px-2 py-0.5 font-label text-label-sm text-on-secondary-container">
+                      Kupwad
+                    </span>
+                  </div>
+                </td>
+                <td className="px-4 py-3 font-title text-title-md text-on-surface tabular-nums">
+                  5
+                </td>
+                <td className="px-4 py-3 font-label text-label-md text-on-success-container tabular-nums">
+                  94%
+                </td>
+                <td className="px-4 py-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-success-container px-2.5 py-0.5 font-label text-label-sm text-on-success-container">
+                    <span className="inline-block h-2 w-2 rounded-full bg-success" />
+                    On
+                  </span>
+                </td>
+                <td className="px-4 py-3 text-right">
+                  <div className="inline-flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => navigate("/office/officers/MH-SAN-JE-042")}
+                      className="rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-label text-label-sm text-on-surface hover:bg-surface-container-low"
+                    >
+                      View
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              {/* Row 2 */}
+              <tr className="hover:bg-surface-container-low">
+                <td className="px-4 py-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary-container font-label text-label-md text-on-secondary-container">
+                      AP
+                    </span>
+                    <div>
+                      <div className="font-title text-title-md text-on-surface">A. Patil</div>
+                      <div className="font-body text-body-sm text-on-surface-variant">
+                        a.patil@maharashtra.gov.in
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td className="px-4 py-3 font-mono text-mono-sm text-on-surface whitespace-nowrap">
+                  JE-MIR-04
+                </td>
+                <td className="px-4 py-3 font-body text-body-md text-on-surface">
+                  Junior Engineer - Roads
+                </td>
+                <td className="px-4 py-3 font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">
+                  +91 97XXXXXX12
+                </td>
+                <td className="px-4 py-3">
+                  <div className="flex flex-wrap gap-1">
+                    <span className="rounded-full bg-primary-container px-2 py-0.5 font-label text-label-sm text-on-primary-container">
+                      Kupwad
+                    </span>
+                    <span className="rounded-full bg-secondary-container px-2 py-0.5 font-label text-label-sm text-on-secondary-container">
+                      Bedag
+                    </span>
+                  </div>
+                </td>
+                <td className="px-4 py-3 font-title text-title-md text-on-surface tabular-nums">
+                  4
+                </td>
+                <td className="px-4 py-3 font-label text-label-md text-on-success-container tabular-nums">
+                  92%
+                </td>
+                <td className="px-4 py-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-success-container px-2.5 py-0.5 font-label text-label-sm text-on-success-container">
+                    <span className="inline-block h-2 w-2 rounded-full bg-success" />
+                    On
+                  </span>
+                </td>
+                <td className="px-4 py-3 text-right">
+                  <div className="inline-flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => navigate("/office/officers/JE-MIR-04")}
+                      className="rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-label text-label-sm text-on-surface hover:bg-surface-container-low"
+                    >
+                      View
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              {/* Row 3 */}
+              <tr className="hover:bg-surface-container-low">
+                <td className="px-4 py-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-warning-container font-label text-label-md text-on-warning-container">
+                      RD
+                    </span>
+                    <div>
+                      <div className="font-title text-title-md text-on-surface">R. Deshmukh</div>
+                      <div className="font-body text-body-sm text-on-surface-variant">
+                        r.deshmukh@maharashtra.gov.in
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td className="px-4 py-3 font-mono text-mono-sm text-on-surface whitespace-nowrap">
+                  JE-MIR-07
+                </td>
+                <td className="px-4 py-3 font-body text-body-md text-on-surface">
+                  Junior Engineer - Culverts
+                </td>
+                <td className="px-4 py-3 font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">
+                  +91 99XXXXXX88
+                </td>
+                <td className="px-4 py-3">
+                  <div className="flex flex-wrap gap-1">
+                    <span className="rounded-full bg-primary-container px-2 py-0.5 font-label text-label-sm text-on-primary-container">
+                      Wanlesswadi
+                    </span>
+                  </div>
+                </td>
+                <td className="px-4 py-3 font-title text-title-md text-on-surface tabular-nums">
+                  6
+                </td>
+                <td className="px-4 py-3 font-label text-label-md text-on-warning-container tabular-nums">
+                  86%
+                </td>
+                <td className="px-4 py-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-success-container px-2.5 py-0.5 font-label text-label-sm text-on-success-container">
+                    <span className="inline-block h-2 w-2 rounded-full bg-success" />
+                    On
+                  </span>
+                </td>
+                <td className="px-4 py-3 text-right">
+                  <div className="inline-flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => navigate("/office/officers/JE-MIR-07")}
+                      className="rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-label text-label-sm text-on-surface hover:bg-surface-container-low"
+                    >
+                      View
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              {/* Row 4 */}
+              <tr className="hover:bg-surface-container-low">
+                <td className="px-4 py-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary-container font-label text-label-md text-on-secondary-container">
+                      VJ
+                    </span>
+                    <div>
+                      <div className="font-title text-title-md text-on-surface">V. Jadhav</div>
+                      <div className="font-body text-body-sm text-on-surface-variant">
+                        v.jadhav@maharashtra.gov.in
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td className="px-4 py-3 font-mono text-mono-sm text-on-surface whitespace-nowrap">
+                  JE-MIR-12
+                </td>
+                <td className="px-4 py-3 font-body text-body-md text-on-surface">
+                  Junior Engineer - Roads
+                </td>
+                <td className="px-4 py-3 font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">
+                  +91 94XXXXXX31
+                </td>
+                <td className="px-4 py-3">
+                  <div className="flex flex-wrap gap-1">
+                    <span className="rounded-full bg-primary-container px-2 py-0.5 font-label text-label-sm text-on-primary-container">
+                      Bedag
+                    </span>
+                    <span className="rounded-full bg-secondary-container px-2 py-0.5 font-label text-label-sm text-on-secondary-container">
+                      Miraj Rural
+                    </span>
+                  </div>
+                </td>
+                <td className="px-4 py-3 font-title text-title-md text-on-surface tabular-nums">
+                  3
+                </td>
+                <td className="px-4 py-3 font-label text-label-md text-on-success-container tabular-nums">
+                  95%
+                </td>
+                <td className="px-4 py-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-success-container px-2.5 py-0.5 font-label text-label-sm text-on-success-container">
+                    <span className="inline-block h-2 w-2 rounded-full bg-success" />
+                    On
+                  </span>
+                </td>
+                <td className="px-4 py-3 text-right">
+                  <div className="inline-flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => navigate("/office/officers/JE-MIR-12")}
+                      className="rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-label text-label-sm text-on-surface hover:bg-surface-container-low"
+                    >
+                      View
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              {/* Row 5 */}
+              <tr className="hover:bg-surface-container-low">
+                <td className="px-4 py-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary-container font-label text-label-md text-on-secondary-container">
+                      RP
+                    </span>
+                    <div>
+                      <div className="font-title text-title-md text-on-surface">R. Pawar</div>
+                      <div className="font-body text-body-sm text-on-surface-variant">
+                        r.pawar@maharashtra.gov.in
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td className="px-4 py-3 font-mono text-mono-sm text-on-surface whitespace-nowrap">
+                  JE-MIR-15
+                </td>
+                <td className="px-4 py-3 font-body text-body-md text-on-surface">
+                  Junior Engineer - Drainage
+                </td>
+                <td className="px-4 py-3 font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">
+                  +91 96XXXXXX09
+                </td>
+                <td className="px-4 py-3">
+                  <div className="flex flex-wrap gap-1">
+                    <span className="rounded-full bg-primary-container px-2 py-0.5 font-label text-label-sm text-on-primary-container">
+                      Miraj Rural
+                    </span>
+                  </div>
+                </td>
+                <td className="px-4 py-3 font-title text-title-md text-on-surface tabular-nums">
+                  4
+                </td>
+                <td className="px-4 py-3 font-label text-label-md text-on-warning-container tabular-nums">
+                  83%
+                </td>
+                <td className="px-4 py-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-label-sm text-on-secondary-container">
+                    <span className="inline-block h-2 w-2 rounded-full bg-outline" />
+                    Off
+                  </span>
+                </td>
+                <td className="px-4 py-3 text-right">
+                  <div className="inline-flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => navigate("/office/officers/JE-MIR-15")}
+                      className="rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-label text-label-sm text-on-surface hover:bg-surface-container-low"
+                    >
+                      View
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              {/* Row 6 */}
+              <tr className="hover:bg-surface-container-low">
+                <td className="px-4 py-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary-container font-label text-label-md text-on-secondary-container">
+                      SM
+                    </span>
+                    <div>
+                      <div className="font-title text-title-md text-on-surface">S. Mane</div>
+                      <div className="font-body text-body-sm text-on-surface-variant">
+                        s.mane@maharashtra.gov.in
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td className="px-4 py-3 font-mono text-mono-sm text-on-surface whitespace-nowrap">
+                  JE-MIR-19
+                </td>
+                <td className="px-4 py-3 font-body text-body-md text-on-surface">
+                  Junior Engineer - Roads
+                </td>
+                <td className="px-4 py-3 font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">
+                  +91 95XXXXXX67
+                </td>
+                <td className="px-4 py-3">
+                  <div className="flex flex-wrap gap-1">
+                    <span className="rounded-full bg-primary-container px-2 py-0.5 font-label text-label-sm text-on-primary-container">
+                      Budhagaon CT
+                    </span>
+                  </div>
+                </td>
+                <td className="px-4 py-3 font-title text-title-md text-on-surface tabular-nums">
+                  2
+                </td>
+                <td className="px-4 py-3 font-label text-label-md text-on-success-container tabular-nums">
+                  96%
+                </td>
+                <td className="px-4 py-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-label-sm text-on-secondary-container">
+                    <span className="inline-block h-2 w-2 rounded-full bg-outline" />
+                    Off
+                  </span>
+                </td>
+                <td className="px-4 py-3 text-right">
+                  <div className="inline-flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => navigate("/office/officers/JE-MIR-19")}
+                      className="rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-label text-label-sm text-on-surface hover:bg-surface-container-low"
+                    >
+                      View
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </OfficeStitchLayout>
   );
 };

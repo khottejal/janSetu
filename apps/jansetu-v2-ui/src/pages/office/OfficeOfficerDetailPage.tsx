@@ -1,151 +1,290 @@
 import React from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Phone, Mail, ShieldCheck, CheckCircle2, Clock, ClipboardList, ArrowRight } from "lucide-react";
-import {
-  PageHeader,
-  StatCard,
-  StatusBadge,
-  Avatar,
-  issueStatusVariant,
-  priorityVariant,
-} from "../../components/ui/Primitives";
-import { CivicMap } from "../../components/shared/CivicMap";
-import { FIELD_OFFICERS, ISSUES } from "../../data/mockData";
+import { Link, useNavigate } from "react-router-dom";
+import { OfficeStitchLayout } from "./OfficeStitchLayout";
 
 export const OfficeOfficerDetailPage: React.FC = () => {
-  const { officerId } = useParams();
   const navigate = useNavigate();
-  const je = FIELD_OFFICERS.find((f) => f.id === officerId) ?? FIELD_OFFICERS[0];
-  const assignedIssues = ISSUES.filter((i) => i.assignedToId === je.id);
-
-  const statusTone =
-    je.status === "ON_SITE" ? "emerald" : je.status === "IN_TRANSIT" ? "blue" : "slate";
 
   return (
-    <div>
-      <button
-        onClick={() => navigate("/office/officers")}
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink mb-3"
-      >
-        <ArrowLeft className="w-3.5 h-3.5" /> Back to Field Officers
-      </button>
+    <OfficeStitchLayout
+      activeNav="officers"
+      breadcrumbParent="Field Officers"
+      breadcrumbParentTo="/office/officers"
+      breadcrumbCurrent="Amit Kulkarni"
+    >
+      {/* Main Workspace */}
+      <main className="p-gutter-xl flex flex-col gap-gutter-lg">
+        {/* Top Profile Header Card */}
+        <section className="rounded-lg border border-outline-variant bg-surface-container-lowest p-4 sm:p-gutter-xl flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-gutter-lg min-w-0">
+            <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary-container font-headline text-headline-md text-on-primary-container">
+              AK
+            </span>
+            <div className="flex flex-col gap-1 min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="font-headline text-headline-md text-on-surface">
+                  Amit Kulkarni
+                </h1>
+                <span className="inline-flex items-center rounded-full bg-primary-container px-2.5 py-0.5 font-label text-label-sm text-on-primary-container">
+                  FIELD_JE
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-success-container px-2.5 py-0.5 font-label text-label-sm text-on-success-container">
+                  <span className="inline-block h-2 w-2 rounded-full bg-success" />
+                  Online • Tracking Active
+                </span>
+              </div>
+              <p className="font-body text-body-sm text-on-surface-variant break-words">
+                <span className="font-mono text-mono-sm text-on-surface">MH-SAN-JE-042</span> •
+                Junior Engineer - Roads • +91 98XXXXXX45 • amit.kulkarni@maharashtra.gov.in
+              </p>
+            </div>
+          </div>
 
-      <PageHeader
-        title={je.name}
-        subtitle={`${je.role} · ${je.officeName}`}
-        badge={
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="mono-id whitespace-nowrap">{je.employeeId}</span>
-            <StatusBadge variant={statusTone} dot>{je.status.replace("_", " ")}</StatusBadge>
+          <div className="flex items-center gap-gutter-md shrink-0">
+            <button
+              type="button"
+              onClick={() => navigate("/office/issues")}
+              className="rounded bg-primary px-4 py-2 font-label text-label-lg text-on-primary hover:opacity-95"
+            >
+              Assign New Issue
+            </button>
           </div>
-        }
-      />
+        </section>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-6">
-        <div className="saas-card p-5 sm:p-6 space-y-4 min-w-0">
-          <div className="flex items-center gap-3.5 min-w-0">
-            <Avatar name={je.name} size="lg" />
-            <div className="min-w-0">
-              <div className="font-semibold text-ink truncate">{je.name}</div>
-              <div className="text-xs text-ink-muted">Last ping: {je.lastPing}</div>
-            </div>
-          </div>
-          <div className="space-y-2 text-sm text-ink-variant border-t border-line-subtle pt-4">
-            <div className="flex items-center gap-2 break-all">
-              <Phone className="w-4 h-4 text-ink-muted shrink-0" /> {je.phone}
-            </div>
-            <div className="flex items-center gap-2 break-all">
-              <Mail className="w-4 h-4 text-ink-muted shrink-0" /> {je.email}
-            </div>
-          </div>
-          <div className="grid grid-cols-2 gap-3 pt-2">
-            <div className="p-3 rounded-lg bg-canvas border border-line">
-              <div className="text-[11px] text-ink-muted">Battery</div>
-              <div className="text-base font-semibold tabular-nums">{je.batteryPct}%</div>
-            </div>
-            <div className="p-3 rounded-lg bg-canvas border border-line">
-              <div className="text-[11px] text-ink-muted">Geofence Pass</div>
-              <div className="text-base font-semibold tabular-nums text-success">{je.geofencePassRate}%</div>
-            </div>
-          </div>
-        </div>
+        {/* 3 KPI Cards */}
+        <section className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg items-stretch">
+          <article className="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-1">
+            <span className="font-label text-label-md text-on-surface-variant">
+              Assigned Active
+            </span>
+            <span className="font-headline text-headline-lg text-on-surface tabular-nums">
+              5
+            </span>
+          </article>
+          <article className="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-1">
+            <span className="font-label text-label-md text-on-surface-variant">
+              Closed (30d)
+            </span>
+            <span className="font-headline text-headline-lg text-on-surface tabular-nums">
+              18
+            </span>
+          </article>
+          <article className="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-1">
+            <span className="font-label text-label-md text-on-surface-variant">
+              Rejected Proofs
+            </span>
+            <span className="font-headline text-headline-lg text-error tabular-nums">1</span>
+          </article>
+        </section>
 
-        <div className="lg:col-span-2 space-y-4 min-w-0">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <StatCard label="Closed (Dec)" value={je.completedMonth} icon={CheckCircle2} tone="emerald" />
-            <StatCard label="SLA Rate" value={`${je.slaRate}%`} icon={ShieldCheck} tone="blue" />
-            <StatCard label="Avg Check-In" value={`${je.avgCheckInMin}m`} icon={Clock} tone="amber" />
-          </div>
-          <div className="saas-card p-3">
-            <div className="h-[240px] sm:h-[320px] w-full">
-              <CivicMap
-                center={[je.lat, je.lng]}
-                zoom={14}
-                height="100%"
-                pins={[
-                  { id: je.id, label: je.name, sublabel: je.lastLocation, lat: je.lat, lng: je.lng, color: "#059669", radius: 10 },
-                  ...assignedIssues.map((i) => ({
-                    id: i.id,
-                    label: i.semanticId,
-                    sublabel: i.title,
-                    lat: i.lat,
-                    lng: i.lng,
-                    color: i.priority === "CRITICAL" ? "#DC2626" : "#2563EB",
-                    radius: 7,
-                  })),
-                ]}
-              />
+        {/* Assigned Issues */}
+        <section className="grid grid-cols-12 gap-gutter-xl items-stretch">
+          <div className="col-span-12 rounded-lg border border-outline-variant bg-surface-container-lowest flex flex-col overflow-hidden">
+            <div className="border-b border-outline-variant px-4 sm:px-gutter-xl py-gutter-lg flex items-center justify-between gap-2">
+              <h2 className="font-title text-title-lg text-on-surface">Assigned Issues</h2>
+              <span className="font-label text-label-sm text-on-surface-variant">
+                4 active shown
+              </span>
             </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Currently Assigned Issues */}
-      <div className="saas-card overflow-hidden">
-        <div className="px-4 sm:px-5 py-4 border-b border-line flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <ClipboardList className="w-4 h-4 text-primary shrink-0" />
-            <h2 className="text-sm font-semibold text-ink">Currently Assigned Issues</h2>
-          </div>
-          <StatusBadge variant="blue">{assignedIssues.length} Linked</StatusBadge>
-        </div>
-        {assignedIssues.length === 0 ? (
-          <div className="px-6 py-10 text-center text-xs text-ink-muted">
-            No active issues are currently linked to {je.name}.
-          </div>
-        ) : (
-          <div className="divide-y divide-line-subtle">
-            {assignedIssues.map((iss) => (
-              <div
-                key={iss.id}
-                onClick={() => navigate(`/office/issues/${iss.id}`)}
-                className="px-4 sm:px-5 py-3.5 hover:bg-canvas cursor-pointer transition flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4"
-              >
-                <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
-                  <img
-                    src={iss.thumbnail}
-                    alt={iss.title}
-                    className="w-10 h-10 rounded-lg object-cover border border-line shrink-0"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5 flex-wrap mb-0.5">
-                      <span className="mono-id whitespace-nowrap">{iss.semanticId}</span>
-                      <StatusBadge variant={priorityVariant(iss.priority)}>{iss.priority}</StatusBadge>
-                    </div>
-                    <div className="text-sm font-medium text-ink line-clamp-2 sm:truncate">{iss.title}</div>
-                  </div>
+            <div className="divide-y divide-outline-variant">
+              <div className="px-4 sm:px-gutter-xl py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="font-mono text-mono-md text-on-surface">RD-SAN-0142</p>
+                  <p className="font-body text-body-sm text-on-surface-variant">
+                    Pothole • Budhagaon CT
+                  </p>
                 </div>
-                <div className="flex items-center justify-between sm:justify-end gap-3 pl-[52px] sm:pl-0 shrink-0">
-                  <StatusBadge variant={issueStatusVariant(iss.status)} dot>
-                    {iss.status.replace(/_/g, " ")}
-                  </StatusBadge>
-                  <ArrowRight className="w-4 h-4 text-ink-muted shrink-0" />
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="rounded-full bg-primary-container px-2.5 py-0.5 font-label text-label-sm text-on-primary-container">
+                    WORK_ASSIGNED
+                  </span>
+                  <span className="font-body text-body-sm text-on-surface tabular-nums">
+                    4h 15m
+                  </span>
+                  <Link
+                    to="/office/issues/RD-SAN-0142"
+                    className="font-label text-label-md text-primary hover:underline"
+                  >
+                    View
+                  </Link>
                 </div>
               </div>
-            ))}
+
+              <div className="px-4 sm:px-gutter-xl py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="font-mono text-mono-md text-on-surface">RD-SAN-0139</p>
+                  <p className="font-body text-body-sm text-on-surface-variant">
+                    Culvert • Kupwad
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="rounded-full bg-ai-info-container px-2.5 py-0.5 font-label text-label-sm text-on-ai-info-container">
+                    DLP_INSPECT
+                  </span>
+                  <span className="font-body text-body-sm text-on-surface tabular-nums">
+                    1d 6h
+                  </span>
+                  <Link
+                    to="/office/issues/RD-SAN-0139"
+                    className="font-label text-label-md text-primary hover:underline"
+                  >
+                    View
+                  </Link>
+                </div>
+              </div>
+
+              <div className="px-4 sm:px-gutter-xl py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="font-mono text-mono-md text-on-surface">RD-SAN-0134</p>
+                  <p className="font-body text-body-sm text-on-surface-variant">
+                    Road Patch • Budhagaon CT
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="rounded-full bg-primary-container px-2.5 py-0.5 font-label text-label-sm text-on-primary-container">
+                    IN_PROGRESS
+                  </span>
+                  <span className="font-body text-body-sm text-on-surface tabular-nums">
+                    9h 20m
+                  </span>
+                  <Link
+                    to="/office/issues/RD-SAN-0134"
+                    className="font-label text-label-md text-primary hover:underline"
+                  >
+                    View
+                  </Link>
+                </div>
+              </div>
+
+              <div className="px-4 sm:px-gutter-xl py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="font-mono text-mono-md text-on-surface">RD-SAN-0129</p>
+                  <p className="font-body text-body-sm text-on-surface-variant">
+                    Resurfacing • Kupwad
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-label-sm text-on-secondary-container">
+                    ACKNOWLEDGED
+                  </span>
+                  <span className="font-body text-body-sm text-on-surface tabular-nums">
+                    2d 1h
+                  </span>
+                  <Link
+                    to="/office/issues/RD-SAN-0129"
+                    className="font-label text-label-md text-primary hover:underline"
+                  >
+                    View
+                  </Link>
+                </div>
+              </div>
+            </div>
           </div>
-        )}
-      </div>
-    </div>
+        </section>
+
+        {/* Bottom Card: Recent AI Verification History */}
+        <section className="rounded-lg border border-outline-variant bg-surface-container-lowest overflow-hidden">
+          <div className="border-b border-outline-variant px-4 sm:px-gutter-xl py-gutter-lg">
+            <h2 className="font-title text-title-lg text-on-surface">
+              Recent AI Verification History
+            </h2>
+          </div>
+          <div className="w-full overflow-x-auto">
+            <table className="w-full min-w-[680px] border-collapse text-left">
+              <thead className="border-b border-outline-variant bg-surface-container-low">
+                <tr>
+                  <th scope="col" className="px-4 py-3 font-label text-label-md text-on-surface-variant">
+                    Issue ID
+                  </th>
+                  <th scope="col" className="px-4 py-3 font-label text-label-md text-on-surface-variant">
+                    Upload Timestamp
+                  </th>
+                  <th scope="col" className="px-4 py-3 font-label text-label-md text-on-surface-variant">
+                    GPS Distance
+                  </th>
+                  <th scope="col" className="px-4 py-3 font-label text-label-md text-on-surface-variant">
+                    Scene Match %
+                  </th>
+                  <th scope="col" className="px-4 py-3 font-label text-label-md text-on-surface-variant">
+                    Fix Confidence %
+                  </th>
+                  <th scope="col" className="px-4 py-3 font-label text-label-md text-on-surface-variant">
+                    Outcome
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-outline-variant">
+                <tr className="hover:bg-surface-container-low">
+                  <td className="px-4 py-3 font-mono text-mono-md text-on-surface whitespace-nowrap">
+                    RD-SAN-0142
+                  </td>
+                  <td className="px-4 py-3 font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">
+                    Oct 14, 04:18 PM
+                  </td>
+                  <td className="px-4 py-3 font-body text-body-md text-on-surface tabular-nums">
+                    14m
+                  </td>
+                  <td className="px-4 py-3 font-body text-body-md text-on-surface tabular-nums">
+                    92%
+                  </td>
+                  <td className="px-4 py-3 font-body text-body-md text-on-surface tabular-nums">
+                    88%
+                  </td>
+                  <td className="px-4 py-3">
+                    <span className="rounded-full bg-success-container px-2.5 py-0.5 font-label text-label-sm text-on-success-container whitespace-nowrap">
+                      AUTO-CLOSED
+                    </span>
+                  </td>
+                </tr>
+                <tr className="hover:bg-surface-container-low">
+                  <td className="px-4 py-3 font-mono text-mono-md text-on-surface whitespace-nowrap">
+                    RD-SAN-0138
+                  </td>
+                  <td className="px-4 py-3 font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">
+                    Oct 13, 01:05 PM
+                  </td>
+                  <td className="px-4 py-3 font-body text-body-md text-error tabular-nums">
+                    46m
+                  </td>
+                  <td className="px-4 py-3 font-body text-body-md text-error tabular-nums">
+                    28%
+                  </td>
+                  <td className="px-4 py-3 font-body text-body-md text-on-surface-variant tabular-nums">
+                    31%
+                  </td>
+                  <td className="px-4 py-3">
+                    <span className="rounded-full bg-error-container px-2.5 py-0.5 font-label text-label-sm text-on-error-container whitespace-nowrap">
+                      REJECTED
+                    </span>
+                  </td>
+                </tr>
+                <tr className="hover:bg-surface-container-low">
+                  <td className="px-4 py-3 font-mono text-mono-md text-on-surface whitespace-nowrap">
+                    RD-SAN-0115
+                  </td>
+                  <td className="px-4 py-3 font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">
+                    Oct 12, 06:42 PM
+                  </td>
+                  <td className="px-4 py-3 font-body text-body-md text-on-surface tabular-nums">
+                    19m
+                  </td>
+                  <td className="px-4 py-3 font-body text-body-md text-on-surface tabular-nums">
+                    78%
+                  </td>
+                  <td className="px-4 py-3 font-body text-body-md text-on-surface tabular-nums">
+                    64%
+                  </td>
+                  <td className="px-4 py-3">
+                    <span className="rounded-full bg-ai-info-container px-2.5 py-0.5 font-label text-label-sm text-on-ai-info-container whitespace-nowrap">
+                      PENDING VOTE
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </OfficeStitchLayout>
   );
 };

@@ -1,129 +1,273 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { ClipboardList, Users, Clock, CheckCircle2, ArrowRight, Plus, MapPin } from "lucide-react";
-import {
-  PageHeader,
-  StatCard,
-  StatusBadge,
-  Avatar,
-  issueStatusVariant,
-  priorityVariant,
-} from "../../components/ui/Primitives";
-import { ISSUES, FIELD_OFFICERS } from "../../data/mockData";
+import { OfficeStitchLayout } from "./OfficeStitchLayout";
 
 export const OfficeDashboardPage: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <div>
-      <PageHeader
-        title="Office Dashboard Overview"
-        subtitle="Andheri K-West Ward Office (MUM_KW) · Head: Priya Sharma"
-        badge={<StatusBadge variant="emerald" dot>16 Field JEs Active</StatusBadge>}
-        actions={
-          <>
-            <button onClick={() => navigate("/office/map")} className="saas-btn-secondary">
-              <MapPin className="w-4 h-4" />
-              Live Field Map
-            </button>
-            <button onClick={() => navigate("/office/officers/new")} className="saas-btn-primary">
-              <Plus className="w-4 h-4" />
-              Add Field JE
-            </button>
-          </>
-        }
-      />
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <StatCard label="Assigned Queue" value={34} delta="-4" trend="up" hint="since morning" icon={ClipboardList} tone="blue" />
-        <StatCard label="SLA At Risk (<6h)" value={5} delta="+2" trend="down" hint="needs dispatch" icon={Clock} tone="rose" />
-        <StatCard label="Field JEs On Duty" value="12 / 16" hint="3 on-site now" icon={Users} tone="emerald" />
-        <StatCard label="Resolved Today" value={11} delta="+22%" trend="up" hint="avg 15.2h" icon={CheckCircle2} tone="emerald" />
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        {/* Live Triage Queue */}
-        <div className="saas-card lg:col-span-2 overflow-hidden min-w-0">
-          <div className="px-4 sm:px-5 py-4 border-b border-line flex items-center justify-between gap-2">
-            <div className="min-w-0">
-              <h2 className="text-sm font-semibold text-ink">Priority Issues Queue</h2>
-              <p className="text-xs text-ink-muted truncate">Click any row to inspect AI verification &amp; assign a JE</p>
+    <OfficeStitchLayout
+      activeNav="dashboard"
+      breadcrumbParent="Office Dashboard"
+      breadcrumbCurrent="Overview"
+      profileLabel="Pravin Shinde • BDO - Office Head"
+      showHeaderSearch
+    >
+      {/* Main Operational Workspace */}
+      <main className="p-gutter-xl flex flex-col gap-gutter-xl">
+        {/* 1. Row of 4 KPI Cards */}
+        <section
+          aria-label="Key Performance Indicators"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch"
+        >
+          <article className="h-full rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-label text-label-md text-on-surface-variant">
+                Open / Reported
+              </span>
+              <span className="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">
+                assignment
+              </span>
             </div>
-            <button
-              onClick={() => navigate("/office/issues")}
-              className="text-xs font-medium text-primary hover:underline flex items-center gap-1 whitespace-nowrap shrink-0"
-            >
-              Open Full Queue <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-          <div className="divide-y divide-line-subtle">
-            {ISSUES.slice(0, 4).map((iss) => (
-              <div
-                key={iss.id}
-                onClick={() => navigate(`/office/issues/${iss.id}`)}
-                className="px-4 sm:px-5 py-3.5 hover:bg-canvas cursor-pointer transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-4"
-              >
-                <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
-                  <img
-                    src={iss.thumbnail}
-                    alt={iss.title}
-                    className="w-11 h-11 rounded-lg object-cover border border-line shrink-0"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5 flex-wrap mb-1">
-                      <span className="mono-id whitespace-nowrap">{iss.semanticId}</span>
-                      <StatusBadge variant={priorityVariant(iss.priority)}>{iss.priority}</StatusBadge>
-                    </div>
-                    <div className="text-sm font-medium text-ink line-clamp-2 sm:truncate">{iss.title}</div>
-                  </div>
-                </div>
-                <div className="flex items-center justify-between sm:block sm:text-right shrink-0 pl-14 sm:pl-0 sm:space-y-1 gap-2">
-                  <StatusBadge variant={issueStatusVariant(iss.status)}>
-                    {iss.status.replace(/_/g, " ")}
-                  </StatusBadge>
-                  <div className="text-[11px] text-ink-muted whitespace-nowrap">
-                    {iss.assignedToName ? `JE: ${iss.assignedToName}` : "Unassigned"}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="font-headline text-headline-lg text-on-surface tabular-nums">
+                12
+              </span>
+              <span className="font-label text-label-md text-primary">+2 today</span>
+            </div>
+          </article>
 
-        {/* Field Officers Pulse */}
-        <div className="saas-card overflow-hidden min-w-0">
-          <div className="px-4 sm:px-5 py-4 border-b border-line flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-ink">Field Officers Live</h2>
-            <button onClick={() => navigate("/office/officers")} className="text-xs text-primary hover:underline font-medium shrink-0">
-              Directory
-            </button>
-          </div>
-          <div className="divide-y divide-line-subtle">
-            {FIELD_OFFICERS.slice(0, 4).map((je) => (
-              <div
-                key={je.id}
-                onClick={() => navigate(`/office/officers/${je.id}`)}
-                className="p-4 hover:bg-canvas cursor-pointer transition flex items-center justify-between gap-3"
+          <article className="h-full rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-label text-label-md text-on-surface-variant">
+                In Progress
+              </span>
+              <span
+                className="material-symbols-outlined text-[18px] text-on-surface-variant"
+                aria-hidden="true"
               >
-                <div className="flex items-center gap-3 min-w-0 flex-1">
-                  <Avatar name={je.name} size="sm" />
-                  <div className="min-w-0 flex-1">
-                    <div className="text-sm font-medium text-ink truncate">{je.name}</div>
-                    <div className="text-xs text-ink-muted truncate">{je.lastLocation}</div>
-                  </div>
-                </div>
-                <StatusBadge
-                  variant={je.status === "ON_SITE" ? "emerald" : je.status === "IN_TRANSIT" ? "blue" : "slate"}
-                  dot
-                  className="shrink-0"
-                >
-                  {je.status.replace("_", " ")}
-                </StatusBadge>
+                construction
+              </span>
+            </div>
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="font-headline text-headline-lg text-on-surface tabular-nums">
+                9
+              </span>
+              <span className="font-body text-body-sm text-on-surface-variant">On track</span>
+            </div>
+          </article>
+
+          <article className="h-full rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-label text-label-md text-on-surface-variant">
+                Pending Vote / Dispute
+              </span>
+              <span className="material-symbols-outlined text-[18px] text-ai-info" aria-hidden="true">
+                how_to_vote
+              </span>
+            </div>
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="font-headline text-headline-lg text-on-surface tabular-nums">
+                3
+              </span>
+              <span className="font-label text-label-md text-ai-info">Requires attention</span>
+            </div>
+          </article>
+
+          <article className="h-full rounded-lg border border-error bg-error-container/40 p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-label text-label-md text-on-error-container">
+                SLA Breach Risk
+              </span>
+              <span className="material-symbols-outlined text-[18px] text-error" aria-hidden="true">
+                warning
+              </span>
+            </div>
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="font-headline text-headline-lg text-on-error-container tabular-nums">
+                2
+              </span>
+              <span className="font-label text-label-md text-on-error-container">
+                Overdue / critical
+              </span>
+            </div>
+          </article>
+        </section>
+
+        {/* 2. Priority Issues Requiring Triage */}
+        <section className="grid grid-cols-12 gap-gutter-xl items-stretch">
+          <div className="col-span-12 rounded-lg border border-outline-variant bg-surface-container-lowest flex flex-col overflow-hidden">
+            <div className="flex items-center justify-between gap-4 border-b border-outline-variant px-4 sm:px-gutter-xl py-gutter-lg">
+              <div>
+                <h2 className="font-title text-title-lg text-on-surface">
+                  Priority Issues Requiring Triage
+                </h2>
               </div>
-            ))}
+              <button
+                type="button"
+                onClick={() => navigate("/office/issues")}
+                className="inline-flex items-center gap-1.5 rounded border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-label text-label-md text-on-surface hover:bg-surface-container-low transition-colors duration-state-change shrink-0"
+              >
+                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                  filter_list
+                </span>
+                <span>Filter</span>
+              </button>
+            </div>
+
+            <div className="w-full overflow-x-auto">
+              <table className="w-full min-w-[720px] border-collapse text-left">
+                <thead className="border-b border-outline-variant bg-surface-container-low">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-label text-label-md text-on-surface-variant">
+                      Issue ID
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-label text-label-md text-on-surface-variant">
+                      Category
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-label text-label-md text-on-surface-variant">
+                      Village/City
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-label text-label-md text-on-surface-variant">
+                      Track
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-label text-label-md text-on-surface-variant">
+                      Status
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-label text-label-md text-on-surface-variant">
+                      SLA
+                    </th>
+                    <th scope="col" className="px-4 py-3 text-right font-label text-label-md text-on-surface-variant">
+                      Action
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-outline-variant">
+                  <tr className="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td className="px-4 py-3 font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap">
+                      RD-SAN-0142
+                    </td>
+                    <td className="px-4 py-3 font-body text-body-md text-on-surface">Pothole</td>
+                    <td className="px-4 py-3 font-body text-body-md text-on-surface-variant">
+                      Budhagaon CT
+                    </td>
+                    <td className="px-4 py-3 font-body text-body-md text-on-surface-variant">
+                      Routine
+                    </td>
+                    <td className="px-4 py-3">
+                      <span className="inline-flex items-center rounded-full bg-primary-container px-2.5 py-0.5 font-label text-label-sm text-on-primary-container">
+                        REPORTED
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">
+                      4h 15m
+                    </td>
+                    <td className="px-4 py-3 text-right">
+                      <button
+                        type="button"
+                        onClick={() => navigate("/office/issues/RD-SAN-0142")}
+                        className="rounded border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-label text-label-md text-on-surface hover:bg-surface-container-low"
+                      >
+                        Acknowledge
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr className="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td className="px-4 py-3 font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap">
+                      RD-SAN-0139
+                    </td>
+                    <td className="px-4 py-3 font-body text-body-md text-on-surface">Culvert</td>
+                    <td className="px-4 py-3 font-body text-body-md text-on-surface-variant">
+                      Kupwad
+                    </td>
+                    <td className="px-4 py-3 font-body text-body-md text-on-surface-variant">
+                      DLP
+                    </td>
+                    <td className="px-4 py-3">
+                      <span className="inline-flex items-center rounded-full bg-ai-info-container px-2.5 py-0.5 font-label text-label-sm text-on-ai-info-container">
+                        WORK_ASSIGNED
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">
+                      1d 6h
+                    </td>
+                    <td className="px-4 py-3 text-right">
+                      <button
+                        type="button"
+                        onClick={() => navigate("/office/issues/RD-SAN-0139")}
+                        className="rounded bg-primary px-3 py-1.5 font-label text-label-md text-on-primary hover:opacity-95"
+                      >
+                        Assign JE
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr className="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td className="px-4 py-3 font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap">
+                      RD-SAN-0136
+                    </td>
+                    <td className="px-4 py-3 font-body text-body-md text-on-surface">Drainage</td>
+                    <td className="px-4 py-3 font-body text-body-md text-on-surface-variant">
+                      Miraj Rural
+                    </td>
+                    <td className="px-4 py-3 font-body text-body-md text-on-surface-variant">
+                      Estimate
+                    </td>
+                    <td className="px-4 py-3">
+                      <span className="inline-flex items-center rounded-full bg-warning-container px-2.5 py-0.5 font-label text-label-sm text-on-warning-container">
+                        BLOCKED_DEPENDENCY
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">
+                      14h 30m
+                    </td>
+                    <td className="px-4 py-3 text-right">
+                      <button
+                        type="button"
+                        onClick={() => navigate("/office/issues/RD-SAN-0136")}
+                        className="rounded border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-label text-label-md text-on-surface hover:bg-surface-container-low"
+                      >
+                        Acknowledge
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr className="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td className="px-4 py-3 font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap">
+                      RD-SAN-0131
+                    </td>
+                    <td className="px-4 py-3 font-body text-body-md text-on-surface">Pothole</td>
+                    <td className="px-4 py-3 font-body text-body-md text-on-surface-variant">
+                      Kupwad
+                    </td>
+                    <td className="px-4 py-3 font-body text-body-md text-on-surface-variant">
+                      Routine
+                    </td>
+                    <td className="px-4 py-3">
+                      <span className="inline-flex items-center rounded-full bg-error-container px-2.5 py-0.5 font-label text-label-sm text-on-error-container">
+                        AI_REJECTED
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 font-label text-label-lg text-error tabular-nums whitespace-nowrap">
+                      1h 50m
+                    </td>
+                    <td className="px-4 py-3 text-right">
+                      <button
+                        type="button"
+                        onClick={() => navigate("/office/issues/RD-SAN-0131")}
+                        className="rounded bg-primary px-3 py-1.5 font-label text-label-md text-on-primary hover:opacity-95"
+                      >
+                        Assign JE
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
-      </div>
-    </div>
+        </section>
+      </main>
+    </OfficeStitchLayout>
   );
 };

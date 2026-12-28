@@ -1,189 +1,174 @@
-import React, { useState } from "react";
+import React from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, CheckCircle2, AlertCircle } from "lucide-react";
-import { PageHeader } from "../../components/ui/Primitives";
-
-interface FormState {
-  fullName: string;
-  employeeId: string;
-  role: string;
-  phone: string;
-  email: string;
-}
-
-const INITIAL_FORM: FormState = {
-  fullName: "",
-  employeeId: "",
-  role: "Junior Engineer (JE)",
-  phone: "",
-  email: "",
-};
+import { OfficeStitchLayout } from "./OfficeStitchLayout";
 
 export const OfficeAddOfficerPage: React.FC = () => {
   const navigate = useNavigate();
-  const [form, setForm] = useState<FormState>(INITIAL_FORM);
-  const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
-  const [savedOfficer, setSavedOfficer] = useState<FormState | null>(null);
-
-  const validate = (): boolean => {
-    const next: Partial<Record<keyof FormState, string>> = {};
-    if (form.fullName.trim().length < 3) {
-      next.fullName = "Enter the officer's full name (at least 3 characters).";
-    }
-    if (!/^JS-[A-Z]{2,4}-\d{3,6}$/.test(form.employeeId.trim().toUpperCase())) {
-      next.employeeId = "Use format JS-JE-4105 (letters + digits).";
-    }
-    const digits = form.phone.replace(/\D/g, "");
-    if (digits.length < 10) {
-      next.phone = "Enter a valid 10-digit mobile number.";
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      next.email = "Enter a valid official email address.";
-    }
-    setErrors(next);
-    return Object.keys(next).length === 0;
-  };
-
-  const updateField = <K extends keyof FormState>(key: K, value: FormState[K]) => {
-    setForm((prev) => ({ ...prev, [key]: value }));
-    if (errors[key]) {
-      setErrors((prev) => ({ ...prev, [key]: undefined }));
-    }
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!validate()) return;
-    setSavedOfficer({ ...form, employeeId: form.employeeId.trim().toUpperCase() });
-  };
-
-  const handleAddAnother = () => {
-    setForm(INITIAL_FORM);
-    setErrors({});
-    setSavedOfficer(null);
-  };
 
   return (
-    <div className="max-w-3xl">
-      <button
-        onClick={() => navigate("/office/officers")}
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink mb-3"
-      >
-        <ArrowLeft className="w-3.5 h-3.5" /> Back to Field Officers
-      </button>
+    <OfficeStitchLayout
+      activeNav="officers"
+      breadcrumbParent="Field Officers"
+      breadcrumbParentTo="/office/officers"
+      breadcrumbCurrent="Add New Field JE"
+    >
+      {/* Centered Form Card */}
+      <main className="p-gutter-xl flex justify-center">
+        <div className="w-full max-w-[840px] rounded-lg border border-outline-variant bg-surface-container-lowest p-4 sm:p-gutter-xl flex flex-col gap-gutter-xl">
+          <div className="border-b border-outline-variant pb-gutter-md">
+            <h1 className="font-headline text-headline-md text-on-surface">
+              Add Field JE / Sub-Officer
+            </h1>
+            <p className="font-body text-body-sm text-on-surface-variant">
+              Register a Junior Engineer under your office jurisdiction and send an OTP onboarding
+              invite.
+            </p>
+          </div>
 
-      <PageHeader
-        title="Add Field JE / Sub-Officer"
-        subtitle="Onboard a new field engineer to Andheri K-West Ward Office (MUM_KW)."
-      />
+          {/* 1. Auto-Fetched Department & Office Data */}
+          <section className="rounded-lg border border-outline-variant bg-primary-container/25 p-gutter-lg flex flex-col gap-gutter-md">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <h2 className="font-title text-title-md text-on-surface">
+                Auto-Fetched Department &amp; Office Data
+              </h2>
+              <span className="inline-flex items-center gap-1 rounded-full bg-surface-container-lowest border border-outline-variant px-2.5 py-0.5 font-label text-label-sm text-on-surface-variant">
+                <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
+                  lock
+                </span>
+                <span>Read-only</span>
+              </span>
+            </div>
 
-      {savedOfficer && (
-        <div className="mb-4 p-4 rounded-xl bg-success-soft border border-success-border space-y-3 text-sm text-success-dark">
-          <div className="flex items-start gap-2">
-            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
-            <div>
-              <div className="font-semibold">
-                Onboarding invite generated for {savedOfficer.fullName} ({savedOfficer.employeeId})
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <div>
+                <p className="font-label text-label-sm text-on-surface-variant">Department</p>
+                <p className="font-body text-body-md text-on-surface">Roads &amp; Bridges (RD)</p>
               </div>
-              <div className="text-xs text-success-dark/80 mt-0.5">
-                Credentials link queued for {savedOfficer.email} · Role: {savedOfficer.role}
+              <div className="sm:col-span-2">
+                <p className="font-label text-label-sm text-on-surface-variant">Office Name</p>
+                <p className="font-body text-body-md text-on-surface">
+                  Miraj Block Panchayat Samiti - Roads Cell (RD_SAN_MIR)
+                </p>
+              </div>
+              <div>
+                <p className="font-label text-label-sm text-on-surface-variant">State</p>
+                <p className="font-body text-body-md text-on-surface">Maharashtra (MH)</p>
+              </div>
+              <div>
+                <p className="font-label text-label-sm text-on-surface-variant">District</p>
+                <p className="font-body text-body-md text-on-surface">Sangli (SAN)</p>
+              </div>
+              <div>
+                <p className="font-label text-label-sm text-on-surface-variant">Area Type</p>
+                <p className="font-body text-body-md text-on-surface">BOTH (Urban + Rural)</p>
+              </div>
+              <div className="sm:col-span-3">
+                <p className="font-label text-label-sm text-on-surface-variant">Office Head</p>
+                <p className="font-body text-body-md text-on-surface">Pravin Shinde (BDO)</p>
               </div>
             </div>
-          </div>
-          <div className="flex flex-wrap gap-2 pl-6">
-            <button type="button" onClick={handleAddAnother} className="saas-btn-secondary">
-              Add Another Officer
-            </button>
-            <button type="button" onClick={() => navigate("/office/officers")} className="saas-btn-primary">
-              Back to Directory
-            </button>
-          </div>
-        </div>
-      )}
+          </section>
 
-      <form onSubmit={handleSubmit} noValidate className="saas-card p-5 sm:p-6 space-y-4">
-        <div className="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-xs font-medium text-ink-variant mb-1.5">Full Name *</label>
-            <input
-              value={form.fullName}
-              onChange={(e) => updateField("fullName", e.target.value)}
-              className={`saas-input ${errors.fullName ? "border-danger focus:ring-danger/20" : ""}`}
-              placeholder="e.g., Arjun Naik"
-            />
-            {errors.fullName && (
-              <p className="mt-1 text-xs text-danger flex items-center gap-1">
-                <AlertCircle className="w-3.5 h-3.5 shrink-0" /> {errors.fullName}
-              </p>
-            )}
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-ink-variant mb-1.5">Employee ID *</label>
-            <input
-              value={form.employeeId}
-              onChange={(e) => updateField("employeeId", e.target.value)}
-              className={`saas-input font-mono ${errors.employeeId ? "border-danger focus:ring-danger/20" : ""}`}
-              placeholder="JS-JE-4105"
-            />
-            {errors.employeeId && (
-              <p className="mt-1 text-xs text-danger flex items-center gap-1">
-                <AlertCircle className="w-3.5 h-3.5 shrink-0" /> {errors.employeeId}
-              </p>
-            )}
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-ink-variant mb-1.5">Role</label>
-            <select
-              value={form.role}
-              onChange={(e) => updateField("role", e.target.value)}
-              className="saas-input"
+          {/* 2. Field JE Details */}
+          <section className="flex flex-col gap-gutter-lg">
+            <h2 className="font-title text-title-lg text-on-surface">Field JE Details</h2>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="je-name" className="font-label text-label-md text-on-surface">
+                  Full Name
+                </label>
+                <input
+                  id="je-name"
+                  type="text"
+                  defaultValue="Amit Kulkarni"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="je-designation"
+                  className="font-label text-label-md text-on-surface"
+                >
+                  Designation
+                </label>
+                <input
+                  id="je-designation"
+                  type="text"
+                  defaultValue="Junior Engineer - Roads"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                />
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="je-empid" className="font-label text-label-md text-on-surface">
+                  Employee ID
+                </label>
+                <input
+                  id="je-empid"
+                  type="text"
+                  defaultValue="MH-SAN-JE-042"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-mono-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="je-role" className="font-label text-label-md text-on-surface">
+                  Role
+                </label>
+                <select
+                  id="je-role"
+                  defaultValue="FIELD_JE"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <option>FIELD_JE</option>
+                  <option>SUB_ENGINEER</option>
+                </select>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="je-email" className="font-label text-label-md text-on-surface">
+                  Official Email
+                </label>
+                <input
+                  id="je-email"
+                  type="email"
+                  defaultValue="amit.kulkarni@maharashtra.gov.in"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="je-mobile" className="font-label text-label-md text-on-surface">
+                  Mobile Number (OTP)
+                </label>
+                <input
+                  id="je-mobile"
+                  type="tel"
+                  defaultValue="+91 98XXXXXX45"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                />
+              </div>
+            </div>
+          </section>
+
+          {/* 3. Footer Actions */}
+          <div className="border-t border-outline-variant pt-gutter-lg flex flex-wrap items-center justify-end gap-gutter-md">
+            <button
+              type="button"
+              onClick={() => navigate("/office/officers")}
+              className="rounded border border-outline-variant bg-surface-container-lowest px-4 py-2 font-label text-label-lg text-on-surface hover:bg-surface-container-low"
             >
-              <option>Junior Engineer (JE)</option>
-              <option>Sub-Officer</option>
-              <option>Ward Inspector</option>
-              <option>Lineman Supervisor</option>
-            </select>
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-ink-variant mb-1.5">Mobile Number *</label>
-            <input
-              type="tel"
-              value={form.phone}
-              onChange={(e) => updateField("phone", e.target.value)}
-              className={`saas-input ${errors.phone ? "border-danger focus:ring-danger/20" : ""}`}
-              placeholder="+91 98XXX XXXXX"
-            />
-            {errors.phone && (
-              <p className="mt-1 text-xs text-danger flex items-center gap-1">
-                <AlertCircle className="w-3.5 h-3.5 shrink-0" /> {errors.phone}
-              </p>
-            )}
-          </div>
-          <div className="sm:col-span-2">
-            <label className="block text-xs font-medium text-ink-variant mb-1.5">Official Email *</label>
-            <input
-              type="email"
-              value={form.email}
-              onChange={(e) => updateField("email", e.target.value)}
-              className={`saas-input ${errors.email ? "border-danger focus:ring-danger/20" : ""}`}
-              placeholder="arjun.naik@jansetu.gov.in"
-            />
-            {errors.email && (
-              <p className="mt-1 text-xs text-danger flex items-center gap-1">
-                <AlertCircle className="w-3.5 h-3.5 shrink-0" /> {errors.email}
-              </p>
-            )}
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate("/office/officers")}
+              className="rounded bg-primary px-5 py-2 font-label text-label-lg text-on-primary hover:opacity-95"
+            >
+              Create Field JE &amp; Send OTP Invite
+            </button>
           </div>
         </div>
-        <div className="flex flex-wrap justify-end gap-2 pt-3 border-t border-line">
-          <button type="button" onClick={() => navigate("/office/officers")} className="saas-btn-secondary">
-            Cancel
-          </button>
-          <button type="submit" className="saas-btn-primary">
-            Send JE App Invite
-          </button>
-        </div>
-      </form>
-    </div>
+      </main>
+    </OfficeStitchLayout>
   );
 };
