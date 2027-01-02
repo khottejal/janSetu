@@ -44,3 +44,12 @@
 | **Field JE** | Roads (`RD_PUN_HAV`) | `MH-PUN-JE-910` (`sagar.yadav@maharashtra.gov.in`) | PIN: `1234` |
 | **Field JE** | Water (`WS_PUN_PNC`) | `MH-PUN-JE-801` (`aditya.rane@maharashtra.gov.in`) | PIN: `1234` |
 | **Field JE** | Solid Waste (`SW_PUN_PNC`) | `MH-PUN-JE-805` (`eknath.borude@maharashtra.gov.in`) | PIN: `1234` |
+
+---
+
+## Quick Test Flow
+
+1. **Citizen Report:** Open the Citizen Hub, sign in (`9876543210` / OTP `482910`), tap **Report Issue**, capture a live civic photo, and submit -> AI classifies and routes it to the matching Sangli/Pune office.
+2. **Office Head Assign:** Sign in on **Office Head** (`pravin.shinde@maharashtra.gov.in` / OTP `482910`), open **Issues Queue**, **Acknowledge**, and assign to Field JE (`MH-SAN-JE-042`).
+3. **Field JE Resolve:** Sign in on **Field JE** (`MH-SAN-JE-042` / PIN `1234`), open the task, capture a `<=30m` live After photo (or test **Report Spam / Fake Issue**), and tap **Verify with AI & Submit**.
+4. **Citizen & Admin Check:** View the updated Before/After photos & 48h **Approve / Reopen** options on Citizen `Issue Details`, and audit logs on **Admin** (`ankita.mehta@jansetu.in` / OTP `482910`).
