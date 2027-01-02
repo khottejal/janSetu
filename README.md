@@ -139,7 +139,7 @@ python -m pytest -q
 | Dataset / API | Source Link | Usage in JanSetu |
 | :--- | :--- | :--- |
 | **JanSetu Curated Civic & Governance Dataset** | [JanSetu Structured Dataset (Google Sheets)](https://docs.google.com/spreadsheets/d/1M71av6wpkoWMTht6grokWe3DJLEHWgHV/edit?usp=drive_link&ouid=117914118589593222418&rtpof=true&sd=true) | Synthetic governance hierarchy covering States, Districts, Talukas, Villages/Wards, Departments, Office Directories, and Civic Categories |
-| **OpenStreetMap Nominatim API (Reverse & Search)** | [nominatim.openstreetmap.org](https://nominatim.openstreetmap.org/) | Live GPS `(lat, lng)` reverse geocoding to State, District, Taluka, Village/City, and Urban/Rural detection |
+| **OpenStreetMap Nominatim API (Reverse & Search)** | [Nominatim API Docs](https://nominatim.org/release-docs/latest/api/Overview/) | Live GPS `(lat, lng)` reverse geocoding to State, District, Taluka, Village/City, and Urban/Rural detection |
 | **OpenStreetMap & Tile / Spatial Data** | [openstreetmap.org](https://www.openstreetmap.org/) | Interactive map tiles, district boundary polygons, Urban Wards, Rural Blocks, and PWD/NHAI Highway corridors (`Turf.js`) |
 | **Aaple Sarkar Portal (Taxonomy Reference)** | [aaplesarkar.mahaonline.gov.in](https://aaplesarkar.mahaonline.gov.in/) | Reference structure for Maharashtra civic departments, grievance subcategories, and SLA timelines |
 | **Google Gemini API** | [ai.google.dev](https://ai.google.dev/) | Multimodal civic classification, live camera framing hints, duplicate comparison, and Before/After fix/spam verification |
