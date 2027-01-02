@@ -3,6 +3,27 @@
 
 ---
 
+## Live Demo
+
+- **Citizen & Unified Portal Hub:** https://main.dezz54qem2gxz.amplifyapp.com/
+- **Operations Portal (Department Head / Office Head / Admin / Field JE):** https://main.dezz54qem2gxz.amplifyapp.com/ops/login
+
+> **Note:** All preloaded governance accounts, sample issues, and OTPs below are **clearly labelled synthetic demo data** (no real personal data or live SMS/payment charges).
+
+### Demo Credentials (Sangli / Miraj & Mumbai)
+
+| Portal | Login Identifier | OTP / PIN |
+| :--- | :--- | :--- |
+| **Citizen** | Any 10-digit Indian mobile number (e.g. `9876543210`) | OTP: `482910` |
+| **Field JE (Sangli Roads)** | Employee ID: `MH-SAN-JE-042` (`amit.kulkarni@maharashtra.gov.in`) | PIN: `1234` |
+| **Field JE (Sangli Water)** | Employee ID: `MH-SAN-WS-012` (`v.jadhav@maharashtra.gov.in`) | PIN: `1234` |
+| **Office Head (Sangli Roads)** | `pravin.shinde@maharashtra.gov.in` | OTP: `482910` |
+| **Office Head (Sangli Water)** | `sunita.patil@maharashtra.gov.in` | OTP: `482910` |
+| **Department Head (Roads)** | `rajesh.deshmukh@maharashtra.gov.in` | OTP: `482910` |
+| **State Admin** | `ankita.mehta@jansetu.in` | OTP: `482910` |
+
+---
+
 ## Project Overview
 
 JanSetu is an AI-powered, GIS-enabled civic grievance management platform that simplifies complaint registration, department allocation, and resolution verification.
@@ -81,14 +102,40 @@ git clone https://github.com/khottejal/janSetu.git
 cd janSetu
 ```
 
-### 2. Install Frontend Dependencies
+### 2. Install & Run Frontend Apps
 
+**Citizen PWA (`apps/jansetu-web`):**
 ```bash
 cd apps/jansetu-web
 npm install
+npm run dev
 ```
 
-### 3. Configure Environment Variables
+**Operations Portal (`apps/jansetu-v2-ui` — Admin, Dept Head, Office Head, Field JE):**
+```bash
+cd apps/jansetu-v2-ui
+npm install
+npm run dev
+```
+
+### 3. Install & Test Backend Services
+
+Each Node.js/TypeScript microservice (`services/workforce-service`, `services/issue-core-service`, `services/gis-service`, `services/iam-service`, etc.) can be built and tested independently:
+```bash
+cd services/workforce-service
+npm install
+npm run build
+npm test
+```
+
+For the Python AI Gateway (`services/ai-gateway-service`):
+```bash
+cd services/ai-gateway-service
+pip install -r requirements.txt
+python -m pytest -q
+```
+
+### 4. Configure Environment Variables
 
 Create a `.env` file using the environment variable template provided in the project, if available.
 
@@ -149,6 +196,17 @@ Infrastructure deployment is managed through AWS SAM templates in the `infra/` d
 - SQS Dead Letter Queues.
 - Geofenced resolution verification.
 - Admin-controlled fraud review and escalation.
+
+## Data Sources, Synthetic Data & Limitations
+
+### Data Sources & Generation
+- **Public GIS & Geographic Data:** District boundaries (`infra/seed-data/district_boundaries.json`), urban wards (`urban_wards.geojson`), rural blocks (`rural_blocks.geojson`), highway corridors (`highways_nhai_pwd.geojson`), and village/city lookups (`infra/seed-data/areas/`) were compiled from public administrative/OpenStreetMap references. Runtime reverse geocoding uses **OpenStreetMap Nominatim**.
+- **Synthetic Governance & Operational Data:** Department catalogs, office directories (`office_directory.json`, `infra/seed-data/aaple_sarkar/`), officer/Field JE profiles (`*.maharashtra.gov.in`, `*.jansetu.in`), and seeded civic complaints/audit logs are **synthetic datasets** generated for testing and demonstration. **No real citizen PII, real government credentials, or real payment/SMS transactions are used.**
+
+### Known Limitations
+- **Geographic Scope:** Seeded GIS polygons and office directories currently focus on selected Maharashtra districts (Sangli, Pune, Satara, Kolhapur, Mumbai City, and Mumbai Suburban), with Nominatim + AI fallback for other coordinates.
+- **Sandbox OTP & PIN:** Citizen and officer authentication uses demo OTP (`482910`) and PIN (`1234`) in sandbox mode rather than a paid live SMS gateway.
+- **AI Provider Quotas:** Multimodal vision checks (Amazon Bedrock / Google Gemini) depend on external API rate limits and fall back automatically between providers.
 
 ## Future Enhancements
 
