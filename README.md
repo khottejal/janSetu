@@ -141,16 +141,14 @@ python -m pytest -q
 
 ---
 
-## Data Sources & Synthetic Datasets
+## Data Sources & Datasets
 
-| Dataset / Service | Source / API Link | Repository Reference | Usage in JanSetu |
-| :--- | :--- | :--- | :--- |
-| **Reverse Geocoding & Address Lookup** | [OpenStreetMap Nominatim API](https://nominatim.openstreetmap.org/) | `apps/jansetu-web/src/services/geocodeApi.ts`, `services/gis-service` | Converts live GPS `(lat, lng)` into State, District, Taluka, Village/Ward, and Urban/Rural classification |
-| **Administrative & District Boundaries** | [OpenStreetMap](https://www.openstreetmap.org/) / Public Census References | [`infra/seed-data/district_boundaries.json`](infra/seed-data/district_boundaries.json), [`infra/seed-data/districts.json`](infra/seed-data/districts.json) | District spotlight masks & territory map boundaries |
-| **Urban Wards, Rural Blocks & Highways** | Public Municipal / Panchayat / NHAI Spatial References | [`urban_wards.geojson`](infra/seed-data/urban_wards.geojson), [`rural_blocks.geojson`](infra/seed-data/rural_blocks.geojson), [`highways_nhai_pwd.geojson`](infra/seed-data/highways_nhai_pwd.geojson) | Polygon GIS point-in-polygon jurisdiction routing (`Turf.js`) |
-| **Districts, Talukas & Villages Directory** | Public Maharashtra Revenue & Civic Structure | [`infra/seed-data/areas/`](infra/seed-data/areas/) | Cascading State -> District -> Taluka -> Village/City filters |
-| **Departments & Civic Categories** | Modeled on [Aaple Sarkar Portal](https://aaplesarkar.mahaonline.gov.in/) | [`infra/seed-data/aaple_sarkar/`](infra/seed-data/aaple_sarkar/), [`issue_map.json`](infra/seed-data/issue_map.json) | Department codes, subcategories, and SLA mapping |
-| **Officers, JEs, Issues & Audit Logs** | Clearly Labelled **Synthetic Demo Data** | [`office_directory.json`](infra/seed-data/office_directory.json), [`docs/TESTING_GUIDE.md`](docs/TESTING_GUIDE.md) | Mock government accounts (`*.maharashtra.gov.in`, `*.jansetu.in`), sandbox OTP (`482910`) / PIN (`1234`), and sample tickets (no real PII or payments) |
+| Dataset / Service | Source / Reference Link | Usage in JanSetu |
+| :--- | :--- | :--- |
+| **JanSetu Curated Civic & Governance Dataset** | [JanSetu Structured Dataset (Google Sheets)](https://docs.google.com/spreadsheets/d/1M71av6wpkoWMTht6grokWe3DJLEHWgHV/edit?usp=drive_link&ouid=117914118589593222418&rtpof=true&sd=true) | Synthetic governance hierarchy covering States, Districts, Talukas, Villages/Wards, Departments, Office Directories, and Civic Issue Categories |
+| **Reverse Geocoding & Address Lookup** | [OpenStreetMap Nominatim API](https://nominatim.openstreetmap.org/) | Converts live GPS `(lat, lng)` into State, District, Taluka, Village/Ward, and Urban/Rural classification |
+| **Administrative Boundaries & Spatial Polygons** | [OpenStreetMap](https://www.openstreetmap.org/) | District boundary masks, Urban Wards, Rural Blocks, and PWD/NHAI Highway corridors for polygon GIS routing |
+| **Department & Service Taxonomy** | [Aaple Sarkar Portal](https://aaplesarkar.mahaonline.gov.in/) | Reference structure for Maharashtra civic departments, grievance subcategories, and SLA timelines |
 
 ---
 
