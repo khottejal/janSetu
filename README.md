@@ -62,7 +62,7 @@
 | Layer | Technologies |
 | :--- | :--- |
 | **Frontend** | React 18, TypeScript, Vite, Tailwind CSS, Leaflet, React-Leaflet, Framer Motion |
-| **Backend Microservices** | Node.js 20 (TypeScript), Python 3.11 (FastAPI), Java 21 |
+| **Backend Microservices** | Node.js 20 (TypeScript), Python 3.11 (FastAPI) |
 | **AI & Computer Vision** | Amazon Bedrock, Google Gemini Flash, Amazon Rekognition |
 | **GIS & Spatial** | Turf.js, GeoJSON Polygons (Urban/Rural/Highways), OpenStreetMap Nominatim |
 | **AWS Infrastructure** | API Gateway, AWS Lambda, DynamoDB (Single-Table Design), Amazon S3, Cognito, EventBridge, SQS, SNS, AWS SAM, AWS Amplify |
@@ -90,7 +90,6 @@
 ### Prerequisites
 - Node.js 20+ & npm
 - Python 3.11+
-- Java 21 (for `voting-service` / `notification-social-service` if running locally)
 - AWS CLI & AWS SAM CLI (for backend deployment)
 
 ### 1. Clone the Repository
