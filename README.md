@@ -28,24 +28,17 @@
 
 ---
 
-## System Architecture
+## Architecture & Conceptual Flows
 
-```mermaid
-flowchart LR
-  C["Citizen PWA (React + Leaflet)"] -->|Live Photo + GPS| APIGW["Amazon API Gateway + JWT Authorizer"]
-  O["4-Role Ops Portal (Admin / Dept / Office / JE)"] -->|Role-Scoped APIs| APIGW
+> **Full Visual Architecture & Flow Diagrams:** [View Conceptual Flows Folder (Google Drive)](https://drive.google.com/drive/folders/1DOnwr4s2HonMmeySbWz0VxhAg__Gb_dC?usp=sharing)
 
-  APIGW --> IAM["IAM & Auth Service (Cognito)"]
-  APIGW --> MEDIA["Media Presigner & Worker (S3)"]
-  APIGW --> GIS["GIS Service (Turf.js + GeoJSON + Nominatim)"]
-  APIGW --> CORE["Issue Core Service (DynamoDB)"]
-  APIGW --> WF["Workforce Ops Service (Admin / Dept / Office / JE)"]
-  APIGW --> AI["AI Gateway (Bedrock + Gemini + Rekognition)"]
-
-  CORE -->|EventBridge| WF
-  WF -->|3-Gate Proof & Spam Check| AI
-  CORE -->|Escalations & Alerts| NOTIF["Notification & Social Escalation (SQS/SNS)"]
-```
+| Flow | End-to-End Conceptual Pipeline |
+| :--- | :--- |
+| **1. Citizen Live Capture & AI Gate** | Live Camera + GPS -> Real-time AI Civic Pre-Check & Duplicate Detection -> S3 Presigned Upload |
+| **2. Precision GIS & AI Routing** | Polygon GIS (`Urban` / `Rural` / `Highway`) + Nominatim Reverse Geocoding -> EventBridge -> Target Office Queue |
+| **3. Governance & Field Operations** | State Admin (Oversight) -> Dept Head (District Territory Map & Escalations) -> Office Head (JE Assignment & Dependencies) |
+| **4. 3-Gate AI Fix & Spam Verification** | Field JE `<=30m` Rear-Camera Proof -> Gate 1 (GPS + pHash + Clarity) -> Gate 2 (Before/After AI Vision) -> Gate 3 (Confidence Policy) |
+| **5. Citizen 48h Dispute & Closure** | Citizen Notification -> Before/After Comparison -> **Approve Fix** (`CLOSED`) or `<=30m` **Reopen Proof** |
 
 ---
 
@@ -141,14 +134,16 @@ python -m pytest -q
 
 ---
 
-## Data Sources & Datasets
+## Data Sources & External APIs
 
-| Dataset / Service | Source / Reference Link | Usage in JanSetu |
+| Dataset / API | Source Link | Usage in JanSetu |
 | :--- | :--- | :--- |
-| **JanSetu Curated Civic & Governance Dataset** | [JanSetu Structured Dataset (Google Sheets)](https://docs.google.com/spreadsheets/d/1M71av6wpkoWMTht6grokWe3DJLEHWgHV/edit?usp=drive_link&ouid=117914118589593222418&rtpof=true&sd=true) | Synthetic governance hierarchy covering States, Districts, Talukas, Villages/Wards, Departments, Office Directories, and Civic Issue Categories |
-| **Reverse Geocoding & Address Lookup** | [OpenStreetMap Nominatim API](https://nominatim.openstreetmap.org/) | Converts live GPS `(lat, lng)` into State, District, Taluka, Village/Ward, and Urban/Rural classification |
-| **Administrative Boundaries & Spatial Polygons** | [OpenStreetMap](https://www.openstreetmap.org/) | District boundary masks, Urban Wards, Rural Blocks, and PWD/NHAI Highway corridors for polygon GIS routing |
-| **Department & Service Taxonomy** | [Aaple Sarkar Portal](https://aaplesarkar.mahaonline.gov.in/) | Reference structure for Maharashtra civic departments, grievance subcategories, and SLA timelines |
+| **JanSetu Curated Civic & Governance Dataset** | [JanSetu Structured Dataset (Google Sheets)](https://docs.google.com/spreadsheets/d/1M71av6wpkoWMTht6grokWe3DJLEHWgHV/edit?usp=drive_link&ouid=117914118589593222418&rtpof=true&sd=true) | Synthetic governance hierarchy covering States, Districts, Talukas, Villages/Wards, Departments, Office Directories, and Civic Categories |
+| **OpenStreetMap Nominatim API (Reverse & Search)** | [nominatim.openstreetmap.org](https://nominatim.openstreetmap.org/) | Live GPS `(lat, lng)` reverse geocoding to State, District, Taluka, Village/City, and Urban/Rural detection |
+| **OpenStreetMap & Tile / Spatial Data** | [openstreetmap.org](https://www.openstreetmap.org/) | Interactive map tiles, district boundary polygons, Urban Wards, Rural Blocks, and PWD/NHAI Highway corridors (`Turf.js`) |
+| **Aaple Sarkar Portal (Taxonomy Reference)** | [aaplesarkar.mahaonline.gov.in](https://aaplesarkar.mahaonline.gov.in/) | Reference structure for Maharashtra civic departments, grievance subcategories, and SLA timelines |
+| **Google Gemini API** | [ai.google.dev](https://ai.google.dev/) | Multimodal civic classification, live camera framing hints, duplicate comparison, and Before/After fix/spam verification |
+| **Amazon Bedrock & Amazon Rekognition** | [aws.amazon.com/bedrock](https://aws.amazon.com/bedrock/) | Primary vision classification, content moderation, and non-civic image guardrails |
 
 ---
 
