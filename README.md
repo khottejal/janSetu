@@ -31,9 +31,32 @@ Civic complaints often get lost in manual department routing, flooded with dupli
 
 ---
 
-## Architecture & Conceptual Flows
+## Production-Standard Microservices Architecture
 
-> **Full Visual Architecture & Flow Diagrams:** [View Conceptual Flows Folder (Google Drive)](https://drive.google.com/drive/folders/1DOnwr4s2HonMmeySbWz0VxhAg__Gb_dC?usp=sharing)
+JanSetu is built on a **production-standard, serverless microservices architecture** on AWS — decoupling authentication, media processing, spatial GIS routing, AI vision, core issue state, workforce operations, and async notifications into **9 independently deployable services** behind Amazon API Gateway with JWT role-based isolation, EventBridge/SQS event-driven pipelines, DynamoDB single-table design, and multi-provider AI failover.
+
+```mermaid
+flowchart LR
+  C["Citizen PWA (React + Leaflet)"] -->|Live Photo + GPS| APIGW["Amazon API Gateway + JWT Authorizer"]
+  O["4-Role Ops Portal (Admin / Dept / Office / JE)"] -->|Role-Scoped APIs| APIGW
+
+  APIGW --> IAM["IAM & Auth Service (Cognito)"]
+  APIGW --> MEDIA["Media Presigner & Worker (S3)"]
+  APIGW --> GIS["GIS Service (Turf.js + GeoJSON + Nominatim)"]
+  APIGW --> CORE["Issue Core Service (DynamoDB)"]
+  APIGW --> WF["Workforce Ops Service (Admin / Dept / Office / JE)"]
+  APIGW --> AI["AI Gateway (Bedrock + Gemini + Rekognition)"]
+
+  CORE -->|EventBridge| WF
+  WF -->|3-Gate Proof & Spam Check| AI
+  CORE -->|Escalations & Alerts| NOTIF["Notification & Social Escalation (SQS/SNS)"]
+```
+
+---
+
+## Conceptual Flows
+
+> **Visual Flow Diagrams:** [View Conceptual Flows Folder (Google Drive)](https://drive.google.com/drive/folders/1DOnwr4s2HonMmeySbWz0VxhAg__Gb_dC?usp=sharing)
 
 | Flow | End-to-End Conceptual Pipeline |
 | :--- | :--- |
