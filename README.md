@@ -5,7 +5,10 @@
 [![AI](https://img.shields.io/badge/AI-Bedrock%20%7C%20Gemini%20%7C%20Rekognition-059669?style=flat-square)](https://aws.amazon.com/bedrock/)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-AWS%20Amplify-0F172A?style=flat-square)](https://main.dezz54qem2gxz.amplifyapp.com/)
 
-**JanSetu** is an end-to-end civic grievance redressal and accountability platform that connects citizens with urban, rural, and highway government offices using **live camera verification**, **multimodal AI**, and **polygon GIS routing**.
+**JanSetu** (*"Bridge for Citizens"*) is an end-to-end civic grievance redressal and accountability platform that connects citizens with urban, rural, and highway government offices using **live camera verification**, **multimodal AI**, and **polygon GIS routing**.
+
+### Why JanSetu?
+Civic complaints often get lost in manual department routing, flooded with duplicate/fake reports, or closed on paper without real repair work. JanSetu closes this trust gap by ensuring every issue is **verified at capture, routed automatically to the right authority, repaired at the exact GPS location, and confirmed by both AI and citizens before final closure**.
 
 ---
 
