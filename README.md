@@ -141,16 +141,18 @@ python -m pytest -q
 
 ---
 
-## Data Sources, Synthetic Data & Limitations
+## Data Sources & Synthetic Datasets
 
-### Data Sources & Generation
-- **Public GIS & Location Data:** District boundaries (`infra/seed-data/district_boundaries.json`), urban wards (`urban_wards.geojson`), rural blocks (`rural_blocks.geojson`), highway corridors (`highways_nhai_pwd.geojson`), and village/city lookups (`infra/seed-data/areas/`) are derived from public administrative/OpenStreetMap references. Runtime reverse geocoding uses **OpenStreetMap Nominatim**.
-- **Clearly Labelled Synthetic Governance Data:** Department catalogs, office directories (`office_directory.json`, `infra/seed-data/aaple_sarkar/`), officer/Field JE profiles (`*.maharashtra.gov.in`, `*.jansetu.in`), and seeded civic complaints/audit records are **synthetic datasets** created for testing and demonstration. **No real citizen PII, real government credentials, or live payment/SMS billing are used.**
+| Dataset / Service | Source / API Link | Repository Reference | Usage in JanSetu |
+| :--- | :--- | :--- | :--- |
+| **Reverse Geocoding & Address Lookup** | [OpenStreetMap Nominatim API](https://nominatim.openstreetmap.org/) | `apps/jansetu-web/src/services/geocodeApi.ts`, `services/gis-service` | Converts live GPS `(lat, lng)` into State, District, Taluka, Village/Ward, and Urban/Rural classification |
+| **Administrative & District Boundaries** | [OpenStreetMap](https://www.openstreetmap.org/) / Public Census References | [`infra/seed-data/district_boundaries.json`](infra/seed-data/district_boundaries.json), [`infra/seed-data/districts.json`](infra/seed-data/districts.json) | District spotlight masks & territory map boundaries |
+| **Urban Wards, Rural Blocks & Highways** | Public Municipal / Panchayat / NHAI Spatial References | [`urban_wards.geojson`](infra/seed-data/urban_wards.geojson), [`rural_blocks.geojson`](infra/seed-data/rural_blocks.geojson), [`highways_nhai_pwd.geojson`](infra/seed-data/highways_nhai_pwd.geojson) | Polygon GIS point-in-polygon jurisdiction routing (`Turf.js`) |
+| **Districts, Talukas & Villages Directory** | Public Maharashtra Revenue & Civic Structure | [`infra/seed-data/areas/`](infra/seed-data/areas/) | Cascading State -> District -> Taluka -> Village/City filters |
+| **Departments & Civic Categories** | Modeled on [Aaple Sarkar Portal](https://aaplesarkar.mahaonline.gov.in/) | [`infra/seed-data/aaple_sarkar/`](infra/seed-data/aaple_sarkar/), [`issue_map.json`](infra/seed-data/issue_map.json) | Department codes, subcategories, and SLA mapping |
+| **Officers, JEs, Issues & Audit Logs** | Clearly Labelled **Synthetic Demo Data** | [`office_directory.json`](infra/seed-data/office_directory.json), [`docs/TESTING_GUIDE.md`](docs/TESTING_GUIDE.md) | Mock government accounts (`*.maharashtra.gov.in`, `*.jansetu.in`), sandbox OTP (`482910`) / PIN (`1234`), and sample tickets (no real PII or payments) |
 
-### Known Limitations
-- **Geographic Coverage:** Seeded GIS polygons and office directories focus on selected Maharashtra districts (Sangli, Pune, Satara, Kolhapur, Mumbai City, and Mumbai Suburban), with Nominatim + AI fallback elsewhere.
-- **Sandbox Authentication:** Citizen OTP (`482910`) and Field JE PIN (`1234`) operate in demo/sandbox mode instead of a paid live SMS gateway.
-- **AI Provider Quotas:** Multimodal vision checks (Bedrock / Gemini) depend on external API rate limits and fail over automatically between providers.
+---
 
 ---
 
