@@ -50,10 +50,12 @@
 ## Quick Test Flow
 
 > **End-to-End Flow:** `Citizen Report` → `Office Head Assign` → `Field JE Resolve` → `Citizen Verify & Admin Audit`
+>
+> Use **any 10-digit mobile number** for Citizen, and **any matching Sangli (Miraj) or Pune credential from the tables above** for Office Head / Field JE / Dept Head (example shown below for Roads).
 
 | Step | Portal | Login | Action | Expected Result |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Report Issue** | [Citizen Hub](https://main.dezz54qem2gxz.amplifyapp.com/) | `9876543210` / OTP `482910` | Tap **Report Issue**, capture a live civic photo, and submit | AI classifies defect & routes it to the matching Sangli/Pune office |
-| **2. Assign JE** | [Ops Portal](https://main.dezz54qem2gxz.amplifyapp.com/ops/login) (**Office Head**) | `pravin.shinde@maharashtra.gov.in` / OTP `482910` | Open **Issues Queue**, click **Acknowledge**, and assign to `MH-SAN-JE-042` | Issue moves to `WORK_ASSIGNED` under Field JE |
-| **3. Resolve / Flag** | [Ops Portal](https://main.dezz54qem2gxz.amplifyapp.com/ops/login) (**Field JE**) | `MH-SAN-JE-042` / PIN `1234` | Open task, capture `<=30m` live After photo (or **Report Spam**), and tap **Verify with AI & Submit** | AI verifies repair (`CLOSED_AI_VERIFIED`) or flags spam (`RED_FLAGGED`) |
+| **1. Report Issue** | [Citizen Hub](https://main.dezz54qem2gxz.amplifyapp.com/) | Any 10-digit mobile / OTP `482910` | Tap **Report Issue**, capture a live civic photo, and submit | AI classifies defect & routes it to the matching Sangli/Pune office |
+| **2. Assign JE** | [Ops Portal](https://main.dezz54qem2gxz.amplifyapp.com/ops/login) (**Office Head**) | Matching Office Head above (e.g. `pravin.shinde@maharashtra.gov.in`) / OTP `482910` | Open **Issues Queue**, click **Acknowledge**, and assign to a Field JE | Issue moves to `WORK_ASSIGNED` under Field JE |
+| **3. Resolve / Flag** | [Ops Portal](https://main.dezz54qem2gxz.amplifyapp.com/ops/login) (**Field JE**) | Assigned Field JE ID above (e.g. `MH-SAN-JE-042`) / PIN `1234` | Open task, capture `<=30m` live After photo (or **Report Spam**), and tap **Verify with AI & Submit** | AI verifies repair (`CLOSED_AI_VERIFIED`) or flags spam (`RED_FLAGGED`) |
 | **4. Verify & Audit** | Citizen Hub & **Admin** | Citizen / `ankita.mehta@jansetu.in` (`482910`) | Check **Issue Details** (Before/After + 48h **Approve / Reopen**) and **Admin → AI Monitor** | Live timeline, Before/After photos, and AI audit log update |
