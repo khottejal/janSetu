@@ -56,9 +56,15 @@ flowchart LR
 
 ## Conceptual Flows
 
-> **Visual Flow Diagrams:** [View Conceptual Flows Folder (Google Drive)](https://drive.google.com/drive/folders/1DOnwr4s2HonMmeySbWz0VxhAg__Gb_dC?usp=sharing)
+### Visual Flow Diagrams
+| Flow Diagram | Description | Link |
+| :--- | :--- | :--- |
+| **Citizen / User Flow** | End-to-end citizen live reporting, tracking, and 48h verification journey | [View User Flow](https://drive.google.com/file/d/1DwhnZ_C0UN7j6PCMrjvG4zBz4-LGJhFE/view?usp=sharing) |
+| **Departmental & Operations Flow** | State Admin, Department Head, Office Head, and Field JE operational workflow | [View Departmental Flow](https://drive.google.com/file/d/1abpogxEYkFsWy1zl0O050FuSNRJpzY4C/view?usp=sharing) |
+| **Agentic AI Verification Flow** | Autonomous 3-gate AI fix verification, framing hints, and spam detection pipeline | [View Agentic Verification Flow](https://drive.google.com/file/d/1odaVlG_NtTXmaqU1gWD91EPlskwIxzZf/view?usp=sharing) |
 
-| Flow | End-to-End Conceptual Pipeline |
+### End-to-End Conceptual Pipeline
+| Flow | Pipeline Stages |
 | :--- | :--- |
 | **1. Citizen Live Capture & AI Gate** | Live Camera + GPS -> Real-time AI Civic Pre-Check & Duplicate Detection -> S3 Presigned Upload |
 | **2. Precision GIS & AI Routing** | Polygon GIS (`Urban` / `Rural` / `Highway`) + Nominatim Reverse Geocoding -> EventBridge -> Target Office Queue |
