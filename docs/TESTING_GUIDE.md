@@ -49,7 +49,11 @@
 
 ## Quick Test Flow
 
-1. **Citizen Report:** Open the Citizen Hub, sign in (`9876543210` / OTP `482910`), tap **Report Issue**, capture a live civic photo, and submit -> AI classifies and routes it to the matching Sangli/Pune office.
-2. **Office Head Assign:** Sign in on **Office Head** (`pravin.shinde@maharashtra.gov.in` / OTP `482910`), open **Issues Queue**, **Acknowledge**, and assign to Field JE (`MH-SAN-JE-042`).
-3. **Field JE Resolve:** Sign in on **Field JE** (`MH-SAN-JE-042` / PIN `1234`), open the task, capture a `<=30m` live After photo (or test **Report Spam / Fake Issue**), and tap **Verify with AI & Submit**.
-4. **Citizen & Admin Check:** View the updated Before/After photos & 48h **Approve / Reopen** options on Citizen `Issue Details`, and audit logs on **Admin** (`ankita.mehta@jansetu.in` / OTP `482910`).
+> **End-to-End Flow:** `Citizen Report` → `Office Head Assign` → `Field JE Resolve` → `Citizen Verify & Admin Audit`
+
+| Step | Portal | Login | Action | Expected Result |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Report Issue** | [Citizen Hub](https://main.dezz54qem2gxz.amplifyapp.com/) | `9876543210` / OTP `482910` | Tap **Report Issue**, capture a live civic photo, and submit | AI classifies defect & routes it to the matching Sangli/Pune office |
+| **2. Assign JE** | [Ops Portal](https://main.dezz54qem2gxz.amplifyapp.com/ops/login) (**Office Head**) | `pravin.shinde@maharashtra.gov.in` / OTP `482910` | Open **Issues Queue**, click **Acknowledge**, and assign to `MH-SAN-JE-042` | Issue moves to `WORK_ASSIGNED` under Field JE |
+| **3. Resolve / Flag** | [Ops Portal](https://main.dezz54qem2gxz.amplifyapp.com/ops/login) (**Field JE**) | `MH-SAN-JE-042` / PIN `1234` | Open task, capture `<=30m` live After photo (or **Report Spam**), and tap **Verify with AI & Submit** | AI verifies repair (`CLOSED_AI_VERIFIED`) or flags spam (`RED_FLAGGED`) |
+| **4. Verify & Audit** | Citizen Hub & **Admin** | Citizen / `ankita.mehta@jansetu.in` (`482910`) | Check **Issue Details** (Before/After + 48h **Approve / Reopen**) and **Admin → AI Monitor** | Live timeline, Before/After photos, and AI audit log update |
